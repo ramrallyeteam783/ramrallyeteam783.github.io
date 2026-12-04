@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T00:08:33.097Z",
+ "updated": "2026-12-04T01:33:00.222Z",
  "products": [
   {
    "id": "488481763",
@@ -174,6 +174,34 @@
      "hex": "#304029",
      "img": [
       "https://files.cdn.printful.com/files/c57/c57c2a8f2dd125a60b1b7ef7c6b20f68_preview.png"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "503055549",
+   "name": "La tuque à RAM",
+   "thumb": "https://files.cdn.printful.com/files/b5d/b5dc47c1e8c8488836af27734b04d067_preview.png",
+   "price": 30.5,
+   "currency": "CAD",
+   "sizes": [],
+   "variants": [
+    {
+     "sv": 5687200296,
+     "vid": 13238,
+     "color": "Black",
+     "size": "One size",
+     "price": 30.5,
+     "img": "https://files.cdn.printful.com/files/b5d/b5dc47c1e8c8488836af27734b04d067_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#0a0a0a",
+     "img": [
+      "https://files.cdn.printful.com/files/b5d/b5dc47c1e8c8488836af27734b04d067_preview.png"
      ]
     }
    ]
