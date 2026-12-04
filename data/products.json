@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:24:32.908Z",
+ "updated": "2026-12-04T19:34:24.358Z",
  "products": [
   {
    "id": "488481763",
@@ -581,7 +581,7 @@
    "colors": [
     {
      "sq": "Black Heather",
-     "n": "Black Heather",
+     "n": "Noir chiné",
      "hex": "#0e0e0e",
      "img": [
       "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
@@ -613,7 +613,7 @@
     },
     {
      "sq": "Heather Forest",
-     "n": "Heather Forest",
+     "n": "Vert forêt chiné",
      "hex": "#28332e",
      "img": [
       "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
@@ -621,7 +621,7 @@
     },
     {
      "sq": "Dark Grey Heather",
-     "n": "Dark Grey Heather",
+     "n": "Gris foncé chiné",
      "hex": "#3e3c3d",
      "img": [
       "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
@@ -629,7 +629,7 @@
     },
     {
      "sq": "True Royal",
-     "n": "True Royal",
+     "n": "Bleu royal",
      "hex": "#0a4690",
      "img": [
       "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
@@ -637,7 +637,7 @@
     },
     {
      "sq": "Heather Navy",
-     "n": "Heather Navy",
+     "n": "Marine chiné",
      "hex": "#44495b",
      "img": [
       "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
