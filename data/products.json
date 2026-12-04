@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-03T01:44:39.101Z",
+ "updated": "2026-12-04T00:08:33.097Z",
  "products": [
   {
    "id": "488481763",
@@ -179,17 +179,35 @@
    ]
   },
   {
-   "id": "488375753",
+   "id": "502969273",
    "name": "Le sticker de la #783",
-   "thumb": "https://files.cdn.printful.com/files/f8a/f8a071e08c52328157681bce8a8af314_preview.png",
-   "price": 7,
+   "thumb": "https://files.cdn.printful.com/files/7d0/7d052a7c7ef1fe6e488f2ada4cf3496a_preview.png",
+   "price": 5,
    "currency": "CAD",
    "sizes": [
+    "3″×3″",
+    "4″×4″",
     "5.5″×5.5″"
    ],
    "variants": [
     {
-     "sv": 5613820801,
+     "sv": 5686944496,
+     "vid": 10163,
+     "color": "White",
+     "size": "3″×3″",
+     "price": 5,
+     "img": "https://files.cdn.printful.com/files/7d0/7d052a7c7ef1fe6e488f2ada4cf3496a_preview.png"
+    },
+    {
+     "sv": 5686944497,
+     "vid": 10164,
+     "color": "White",
+     "size": "4″×4″",
+     "price": 6,
+     "img": "https://files.cdn.printful.com/files/e6d/e6d59a58789ae35c4638b0243f34e5f7_preview.png"
+    },
+    {
+     "sv": 5686944498,
      "vid": 10165,
      "color": "White",
      "size": "5.5″×5.5″",
@@ -203,7 +221,7 @@
      "n": "Blanc",
      "hex": "#ffffff",
      "img": [
-      "https://files.cdn.printful.com/files/9ee/9ee6de1f65ed737456f442d6f49f3d68_preview.png"
+      "https://files.cdn.printful.com/files/7d0/7d052a7c7ef1fe6e488f2ada4cf3496a_preview.png"
      ]
     }
    ]
