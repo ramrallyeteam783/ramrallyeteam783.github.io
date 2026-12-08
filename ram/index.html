@@ -24,7 +24,7 @@ button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;ba
 <script>
 {
 /* Page de départ de RAM pour iPhone : RAM est crypté (ram.bin, AES-GCM). La clé vient de la passe de rallye, signée par RAM (ECDSA P-256). */
-const KEYS=[{"kty": "EC", "crv": "P-256", "x": "9EX27t7jdUxSy8DyFPn_Qryn1a1g7EGgAGI1uopoZjs", "y": "kos49vpIB1PKRtBpt_Lxv2p0m28ytQ5OYiLX0O2n9to"}];
+const KEYS=[{"kty": "EC", "crv": "P-256", "x": "K8q4K-Jl_NBrimST1PIFsHy1-5zNl530CohGuZavbn0", "y": "CpFurVKwMYfF50CsMobZIdr8qw4mAhidwL6QNvjkvus"}];
 const $=id=>document.getElementById(id);
 const b64=x=>{ x=String(x).replace(/-/g,'+').replace(/_/g,'/'); while(x.length%4) x+='='; return Uint8Array.from(atob(x),c=>c.charCodeAt(0)); };
 const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
