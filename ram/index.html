@@ -1,0 +1,50 @@
+<!doctype html><html lang="fr" translate="no"><head><meta charset=utf8>
+<meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RAM"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../suivi-192.png">
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RAM</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b0c0d;color:#ece6d8;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+main{width:min(480px,100%)}h1{margin:0;font-size:44px;letter-spacing:.04em;color:#ffc21a}.sub{margin:0 0 18px;color:#a39b8c;font-size:15px}
+textarea{width:100%;min-height:96px;border-radius:10px;border:1px solid #5d6168;background:#16181b;color:#ece6d8;font:14px ui-monospace,Menlo,monospace;padding:10px;word-break:break-all}
+button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;background:#ffc21a;color:#000;font-size:19px;font-weight:800}
+#msg{min-height:1.4em;margin:12px 0 6px;font-weight:700;color:#ff7a5c}.small{color:#a39b8c;font-size:14px}#wait{color:#a39b8c}
+</style></head><body>
+<p id="wait">Ouverture de RAM…</p>
+<main id="box" hidden>
+<h1>RAM</h1><p class="sub">Rallye Assist Master</p>
+<p>Colle le code de ta passe de rallye pour installer RAM sur cet appareil.</p>
+<textarea id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle le code ici" aria-label="Code de la passe"></textarea>
+<button id="go" type="button">Ouvrir RAM</button>
+<p id="msg" role="status"></p>
+<p class="small">RAM se garde ensuite sur cet appareil et marche sans réseau. Les nouvelles versions arrivent toutes seules quand il y a du réseau.</p>
+</main>
+<script>
+{
+/* Page de départ de RAM pour iPhone : RAM est crypté (ram.bin, AES-GCM). La clé vient de la passe de rallye, signée par RAM (ECDSA P-256). */
+const KEYS=[{"kty": "EC", "crv": "P-256", "x": "9EX27t7jdUxSy8DyFPn_Qryn1a1g7EGgAGI1uopoZjs", "y": "kos49vpIB1PKRtBpt_Lxv2p0m28ytQ5OYiLX0O2n9to"}];
+const $=id=>document.getElementById(id);
+const b64=x=>{ x=String(x).replace(/-/g,'+').replace(/_/g,'/'); while(x.length%4) x+='='; return Uint8Array.from(atob(x),c=>c.charCodeAt(0)); };
+const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const put=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+async function check(code){ try{ const [a,b]=String(code||'').replace(/\s+/g,'').split('.'); if(!a||!b) return null; const data=b64(a), p=JSON.parse(new TextDecoder().decode(data));
+  for(const k of KEYS){ const key=await crypto.subtle.importKey('jwk',k,{name:'ECDSA',namedCurve:'P-256'},false,['verify']); if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64(b),data)) return p; } }catch(e){} return null; }
+function ask(m){ $('wait').hidden=true; $('box').hidden=false; $('msg').textContent=m||''; }
+async function openRam(p){
+  let buf; try{ const r=await fetch('ram.bin',{cache:'no-cache'}); if(!r.ok) throw 0; buf=new Uint8Array(await r.arrayBuffer()); }catch(e){ ask("Pas de réseau : ouvre RAM une première fois avec du réseau."); return; }
+  if(new TextDecoder().decode(buf.slice(0,4))!=='RAM1'){ ask('Fichier de RAM abîmé : réessaie avec du réseau.'); return; }
+  let html; try{ const key=await crypto.subtle.importKey('raw',b64(p.k),'AES-GCM',false,['decrypt']);
+    html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(4,16),additionalData:new TextEncoder().encode('RAM1')},key,buf.slice(16))); }
+  catch(e){ ask("Ce code n'ouvre pas cette version de RAM."); return; }
+  document.open(); document.write(html); document.close(); }
+async function start(){ const c=get('ramweb.code'); if(!c){ ask(''); return; } const p=await check(c); if(!p||!p.k){ ask('Colle un code de passe valide.'); return; } openRam(p); }
+$('go').onclick=async()=>{ const c=$('code').value.replace(/\s+/g,''); if(!c){ ask('Colle le code de ta passe.'); return; } const p=await check(c);
+  if(!p){ ask('Code invalide.'); return; } if(!p.k){ ask("Ce code ne contient pas la clé de la version iPhone : demande un nouveau code."); return; }
+  put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); $('box').hidden=true; $('wait').hidden=false; openRam(p); };
+try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+start();
+}
+</script>
+</body></html>
