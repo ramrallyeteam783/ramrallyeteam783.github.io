@@ -2,7 +2,7 @@
   "id": "suivi-app",
   "name": "Suivre l'auto · RAM",
   "short_name": "Suivre l'auto",
-  "description": "Suivez en direct une auto de rallye pendant le rallye (RAM, R.A.M. Rallye Team).",
+  "description": "Suivez en direct les autos de rallye pendant le rallye (RAM).",
   "lang": "fr-CA",
   "start_url": "suivi.html?app=1",
   "scope": "suivi",
