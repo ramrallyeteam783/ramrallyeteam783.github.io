@@ -39,10 +39,24 @@ async function openRam(p){
     html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(4,16),additionalData:new TextEncoder().encode('RAM1')},key,buf.slice(16))); }
   catch(e){ ask("Ce code n'ouvre pas cette version de RAM."); return; }
   document.open(); document.write(html); document.close(); }
-async function start(){ const c=get('ramweb.code'); if(!c){ ask(''); return; } const p=await check(c); if(!p||!p.k){ ask('Colle un code de passe valide.'); return; } openRam(p); }
+/* 426 : la passe s'attache à l'appareil. La 1re fois (réseau), le serveur la lie à cet appareil (cap.devId, même signature que RAM) ;
+   revérifiée à chaque ouverture avec du réseau : refusée ailleurs, ou libérée puis activée sur un autre appareil = plus d'accès ici. */
+const SRV='https://ram-passes.ramrallyeteam783.workers.dev';
+function devId(){ let i=''; try{ i=JSON.parse(get('cap.devId')||'""'); }catch(e){} if(!i){ i=Math.random().toString(36).slice(2,10); put('cap.devId',JSON.stringify(i)); } return i; }
+async function activer(c,p){ try{ const r=await fetch(SRV+'/activer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,code:c,app:devId(),nom:'iPhone'})});
+    const j=await r.json().catch(()=>({})); if(r.ok&&j.ok){ put('ramweb.act',p.id); put('cap.passAct',JSON.stringify(p.id)); return 'ok'; }
+    if(j.erreur==='deja'||j.erreur==='inconnue'||j.erreur==='annulee'){ put('ramweb.act',''); put('cap.passAct','""');
+      return j.erreur==='deja'?"Cette passe est déjà utilisée sur un autre appareil. Tu changes d'appareil ? Écris à l'équipe RAM pour la libérer.":j.erreur==='annulee'?'Cette passe a été annulée.':"Cette passe n'est pas reconnue par le serveur."; }
+    return 'reseau'; }catch(e){ return 'reseau'; } }
+async function start(){ const c=get('ramweb.code'); if(!c){ ask(''); return; } const p=await check(c); if(!p||!p.k){ ask('Colle un code de passe valide.'); return; }
+  const a=await activer(c,p); if(a==='ok'||(a==='reseau'&&get('ramweb.act')===p.id)){ openRam(p); return; }
+  if(a==='reseau'){ ask("Il faut du réseau pour activer ta passe sur cet iPhone la première fois."); return; }
+  put('ramweb.code',''); ask(a); }
 $('go').onclick=async()=>{ const c=$('code').value.replace(/\s+/g,''); if(!c){ ask('Colle le code de ta passe.'); return; } const p=await check(c);
   if(!p){ ask('Code invalide.'); return; } if(!p.k){ ask("Ce code ne contient pas la clé de la version iPhone : demande un nouveau code."); return; }
-  put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); $('box').hidden=true; $('wait').hidden=false; openRam(p); };
+  $('box').hidden=true; $('wait').hidden=false; const a=await activer(c,p);
+  if(a!=='ok'){ ask(a==='reseau'?"Il faut du réseau pour activer ta passe sur cet iPhone la première fois.":a); return; }
+  put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); openRam(p); };
 try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 start();
 }
