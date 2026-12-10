@@ -10,15 +10,25 @@ body{margin:0;min-height:100vh;background:#0b0c0d;color:#ece6d8;font:17px/1.45 -
 main{width:min(480px,100%)}h1{margin:0;font-size:44px;letter-spacing:.04em;color:#ffc21a}.sub{margin:0 0 18px;color:#a39b8c;font-size:15px}
 textarea{width:100%;min-height:96px;border-radius:10px;border:1px solid #5d6168;background:#16181b;color:#ece6d8;font:14px ui-monospace,Menlo,monospace;padding:10px;word-break:break-all}
 button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;background:#ffc21a;color:#000;font-size:19px;font-weight:800}
-#msg{min-height:1.4em;margin:12px 0 6px;font-weight:700;color:#ff7a5c}.small{color:#a39b8c;font-size:14px}#wait{color:#a39b8c}
+#msg{min-height:1.4em;margin:12px 0 6px;font-weight:700;color:#ff7a5c}button.g{background:#2a2d31;color:#ece6d8;font-size:16px;min-height:46px}ol{padding-left:22px}ol li{margin:8px 0}.lcode{min-height:70px;font-size:12px}.small{color:#a39b8c;font-size:14px}a.bt{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:8px;border-radius:12px;background:#2a2d31;color:#ece6d8;font-size:17px;font-weight:700;text-decoration:none}#wait{color:#a39b8c}
 </style></head><body>
 <p id="wait">Ouverture de RAM…</p>
+<main id="lien" hidden><h1>RAM</h1><p class="sub">Ta passe est prête</p>
+<div id="lSafari" hidden><ol><li>Touche <b>Partager</b> (le carré avec la flèche ⬆️) en bas de Safari.</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>RAM</b> depuis ton écran d’accueil : ta passe s’installe toute seule.</li></ol>
+<p class="small">Tu ne vois pas « Sur l’écran d’accueil » ? Ouvre ce lien dans Safari. RAM est déjà sur ton écran d’accueil ? Copie le code, ouvre RAM et colle-le.</p>
+<button id="lCopie" class="g" type="button">Copier le code</button><button id="lIci" class="g" type="button">Ou : utiliser RAM ici, dans Safari</button>
+<p class="small">Choisis une seule façon : l’écran d’accueil ou Safari. La passe va sur le premier que tu ouvres.</p></div>
+<div id="lAutre" hidden><p>Ce lien doit s’ouvrir dans <b>Safari</b> : touche <b>⋯</b> (ou ⎙) puis <b>« Ouvrir dans Safari »</b> ou <b>« Ouvrir dans le navigateur »</b>.</p><button id="lCopieLien" type="button">Copier le lien</button><p class="small">Puis colle-le dans Safari.</p></div>
+<div id="lAndroid" hidden><p><b>Android :</b> installe RAM, puis dans RAM : Réglages &gt; Passe, et colle ce code.</p><textarea id="lCode" class="lcode" readonly aria-label="Code de la passe"></textarea><button id="lCopie2" type="button">Copier le code</button>
+<p class="small">iPhone : ouvre ce lien sur ton iPhone, dans Safari.</p></div>
+<p id="lMsg" class="small" role="status"></p></main>
 <main id="box" hidden>
 <h1>RAM</h1><p class="sub">Rallye Assist Master</p>
 <p>Colle le code de ta passe de rallye pour installer RAM sur cet appareil.</p>
 <textarea id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle le code ici" aria-label="Code de la passe"></textarea>
 <button id="go" type="button">Ouvrir RAM</button>
 <p id="msg" role="status"></p>
+<p class="small" style="margin:18px 0 0">Pas encore de passe ?</p><a id="achete" class="bt" href="https://ram-paiement.ramrallyeteam783.workers.dev/acheter?retour=iphone">Acheter une passe</a>
 <p class="small">RAM se garde ensuite sur cet appareil et marche sans réseau. Les nouvelles versions arrivent toutes seules quand il y a du réseau.</p>
 </main>
 <script>
@@ -53,13 +63,28 @@ async function start(){ const c=get('ramweb.code'); if(!c){ ask(''); return; } c
   const a=await activer(c,p); if(a==='ok'||(a==='reseau'&&get('ramweb.act')===p.id)){ openRam(p); return; }
   if(a==='reseau'){ ask("Il faut du réseau pour activer ta passe sur cet iPhone la première fois."); return; }
   if(!/pause/.test(a)) put('ramweb.code',''); ask(a); }
-$('go').onclick=async()=>{ const c=$('code').value.replace(/\s+/g,''); if(!c){ ask('Colle le code de ta passe.'); return; } const p=await check(c);
+async function installer(c){ $('lien').hidden=true; const p=await check(c);
   if(!p){ ask('Code invalide.'); return; } if(!p.k){ ask("Ce code ne contient pas la clé de la version iPhone : demande un nouveau code."); return; }
   $('box').hidden=true; $('wait').hidden=false; const a=await activer(c,p);
   if(a!=='ok'){ ask(a==='reseau'?"Il faut du réseau pour activer ta passe sur cet iPhone la première fois.":a); return; }
-  put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); openRam(p); };
+  put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); openRam(p); }
+$('go').onclick=()=>{ const c=$('code').value.replace(/\s+/g,''); if(!c){ ask('Colle le code de ta passe.'); return; } installer(c); };
+/* 428 : la passe arrive par un lien …/ram/#passe=CODE (429 : aussi au retour de l'achat, page Merci de ram-paiement > Installer RAM sur cet iPhone) */
+const UA=navigator.userAgent||'', IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SOLO=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const APPWEB=/FBAN|FBAV|FBIOS|Instagram|Messenger|GSA\/|CriOS|FxiOS|EdgiOS|OPiOS|Line\//.test(UA);
+function lienCode(){ try{ const h=new URLSearchParams(location.hash.slice(1)); return (h.get('passe')||'').replace(/\s+/g,''); }catch(e){ return ''; } }
+function copier(t,b){ const ok=()=>{ $('lMsg').textContent='Copié.'; }; try{ navigator.clipboard.writeText(t).then(ok,()=>{ prompt('Copie ceci :',t); }); }catch(e){ prompt('Copie ceci :',t); } }
+async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien').hidden=false;
+  if(!IOS){ $('lAndroid').hidden=false; $('lCode').value=c; $('lCopie2').onclick=()=>copier(c); return; }
+  if(APPWEB){ $('lAutre').hidden=false; $('lCopieLien').onclick=()=>copier(location.href); return; }
+  $('lSafari').hidden=false; $('lCopie').onclick=()=>copier(c); $('lIci').onclick=()=>{ $('lMsg').textContent=''; installer(c); }; }
 try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
-start();
+const LC=lienCode();
+if(!LC) start();
+else if(IOS&&SOLO){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} if(get('ramweb.code')===LC&&get('ramweb.act')) start(); else installer(LC); }
+else if(IOS&&!APPWEB&&get('ramweb.code')===LC&&get('ramweb.act')) start();
+else lienVoir(LC);
 }
 </script>
 </body></html>
