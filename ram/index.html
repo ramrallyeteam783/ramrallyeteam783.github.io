@@ -22,13 +22,16 @@ details.autres{margin-top:16px}details.autres summary{color:#a39b8c;font-size:15
 #fleche svg{width:46px;height:46px}#fleche.bas{bottom:calc(6px + env(safe-area-inset-bottom,0px))}#fleche.bas.droite{right:8px}#fleche.bas.centre{left:50%;margin-left:-23px}#fleche.haut{top:6px;right:16px}#fleche.haut svg{transform:rotate(180deg)}#fleche[hidden]{display:none}
 @keyframes bond{0%,100%{translate:0 0}50%{translate:0 9px}}#fleche.haut{animation-name:bondH}@keyframes bondH{0%,100%{translate:0 0}50%{translate:0 -9px}}
 main#lien{padding-bottom:70px}
+.aOpt{display:block;width:100%;text-align:left;margin:8px 0 0;padding:12px 14px;border-radius:12px;border:2px solid #2a2d31;background:#16181b;color:#ece6d8;font-size:16px;font-weight:400;min-height:0}
+.aOpt.on{border-color:#ffc21a}.aOpt b{font-size:17px}.aOpt .p{float:right;font-weight:800;color:#ffc21a}.aOpt small{color:#a39b8c}
+.aSu{display:flex;gap:10px;align-items:center;margin:14px 0 4px;font-size:15px}.aSu input{width:22px;height:22px}#aTot{font-weight:800;margin:10px 0 0}#aPay{background:#fff;border-radius:12px;margin-top:10px;min-height:200px}#aEtat{font-weight:700;color:#ffc21a}
 </style></head><body>
 <p id="wait">Ouverture de RAM…</p>
-<main id="lien" hidden><h1>RAM</h1><p class="sub">Ta passe est prête</p>
+<main id="lien" hidden><h1>RAM</h1><p class="sub" id="lSub">Ta passe est prête</p>
 <div id="lSafari" hidden><p class="gros">Installe RAM sur ton iPhone :</p>
 <ol class="et"><li><span class="no">1</span><span id="lE1"></span></li>
 <li><span class="no">2</span><span>Descends et touche <b>Sur l’écran d’accueil</b> <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i>, puis <b>Ajouter</b>.</span></li>
-<li><span class="no">3</span><span>Ouvre <b>RAM</b> sur ton écran d’accueil. C’est tout : ta passe s’active toute seule.</span></li></ol>
+<li><span class="no">3</span><span id="lE3">Ouvre <b>RAM</b> sur ton écran d’accueil. C’est tout : ta passe s’active toute seule.</span></li></ol>
 <details class="autres"><summary>Autres façons</summary>
 <p class="small">Tu ne vois pas « Sur l’écran d’accueil » ? Ouvre ce lien dans Safari. RAM est déjà sur ton écran d’accueil ? Ouvre RAM et touche « Scanner le QR » (ou copie le code ici et colle-le dans RAM).</p>
 <button id="lCopie" class="g" type="button">Copier le code</button><button id="lIci" class="g" type="button">Utiliser RAM ici, dans Safari</button>
@@ -47,17 +50,26 @@ main#lien{padding-bottom:70px}
 <p>Scanne le QR de ta passe de rallye pour ouvrir RAM.</p>
 <button id="scan" type="button">📷 Scanner le QR</button>
 <button id="photo" class="g" type="button">Choisir la photo du QR</button><input id="photoF" type="file" accept="image/*" hidden>
-<p class="small">Le QR est sur cet iPhone (texto, courriel) ? Fais une capture d’écran, puis « Choisir la photo du QR ».</p>
+<p class="small">Le QR est sur <span id="ceTel">cet iPhone</span> (texto, courriel) ? Fais une capture d’écran, puis « Choisir la photo du QR ».</p>
 <p class="small" style="margin-top:18px">Ou colle le code (ou le lien) de ta passe :</p>
 <textarea id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle le code ici" aria-label="Code de la passe"></textarea>
 <button id="go" class="g" type="button">Ouvrir RAM</button>
-<p class="small" style="margin:18px 0 0">Pas encore de passe ?</p><a id="achete" class="bt" href="https://ram-paiement.ramrallyeteam783.workers.dev/acheter?retour=iphone">Acheter une passe</a>
+<p class="small" style="margin:18px 0 0">Pas encore de passe ?</p><button id="achete" class="g" type="button">Acheter une passe</button>
 <p class="small">RAM se garde ensuite sur cet appareil et marche sans réseau. Les nouvelles versions arrivent toutes seules quand il y a du réseau.</p>
 </main>
+<main id="achat" hidden><h1>RAM</h1><p class="sub">Acheter une passe</p>
+<div id="aChoix"><p id="aMsg" class="small">Chargement des offres…</p><div id="aListe" role="radiogroup" aria-label="Passes"></div>
+<label class="aSu"><input type="checkbox" id="aSuivi"> Suivi de l’auto (position en direct pour l’équipe) <b id="aSuiviP"></b></label>
+<p id="aTot"></p><button id="aPayer" type="button" disabled>Payer</button></div>
+<div id="aPay" hidden></div><p id="aEtat" role="status"></p>
+<button id="aRetour" class="g" type="button">Retour</button></main>
 <div id="qrScan" hidden role="dialog" aria-modal="true" aria-label="Scanner le QR de la passe"><video id="qrV" muted playsinline autoplay></video><div id="qrCadre"></div><p id="qrMsg">Vise le QR de la passe</p><button id="qrStop" class="g" type="button">Annuler</button></div>
 <script>
 {
-/* Page de départ de RAM pour iPhone : RAM est crypté (ram.bin, AES-GCM). La clé vient de la passe de rallye, signée par RAM (ECDSA P-256). */
+/* Page de départ de RAM pour iPhone : RAM est crypté (ram.bin, AES-GCM). La clé vient de la passe de rallye, signée par RAM (ECDSA P-256).
+   435 (Simon, 11 déc. 2026 : « code caché ») : la même page sert aussi dans l'APK Android (window.CapAndroid) : l'APK ne contient plus RAM lisible,
+   seulement cette page et ram.bin. Sur Android, la passe gardée par RAM (cap.pass) ouvre RAM toute seule, et c'est RAM qui active la passe (comme avant). */
+const APK=!!window.CapAndroid;
 const KEYS=[{"kty": "EC", "crv": "P-256", "x": "K8q4K-Jl_NBrimST1PIFsHy1-5zNl530CohGuZavbn0", "y": "CpFurVKwMYfF50CsMobZIdr8qw4mAhidwL6QNvjkvus"}];
 const $=id=>document.getElementById(id);
 const b64=x=>{ x=String(x).replace(/-/g,'+').replace(/_/g,'/'); while(x.length%4) x+='='; return Uint8Array.from(atob(x),c=>c.charCodeAt(0)); };
@@ -66,35 +78,101 @@ const put=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
 async function check(code){ try{ const [a,b]=String(code||'').replace(/\s+/g,'').split('.'); if(!a||!b) return null; const data=b64(a), p=JSON.parse(new TextDecoder().decode(data));
   for(const k of KEYS){ const key=await crypto.subtle.importKey('jwk',k,{name:'ECDSA',namedCurve:'P-256'},false,['verify']); if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64(b),data)) return p; } }catch(e){} return null; }
 function ask(m){ $('wait').hidden=true; $('box').hidden=false; $('msg').textContent=m||''; }
-async function openRam(p){
-  let buf; try{ const r=await fetch('ram.bin',{cache:'no-cache'}); if(!r.ok) throw 0; buf=new Uint8Array(await r.arrayBuffer()); }catch(e){ ask("Pas de réseau : ouvre RAM une première fois avec du réseau."); return; }
+async function openBin(k){
+  let buf; try{ const r=await fetch('ram.bin',{cache:'no-cache'}); if(!r.ok) throw 0; buf=new Uint8Array(await r.arrayBuffer()); }catch(e){ ask(APK?"RAM est abîmée sur cet appareil : réinstalle l'app.":"Pas de réseau : ouvre RAM une première fois avec du réseau."); return; }
   if(new TextDecoder().decode(buf.slice(0,4))!=='RAM1'){ ask('Fichier de RAM abîmé : réessaie avec du réseau.'); return; }
-  let html; try{ const key=await crypto.subtle.importKey('raw',b64(p.k),'AES-GCM',false,['decrypt']);
+  let html; try{ const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
     html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(4,16),additionalData:new TextEncoder().encode('RAM1')},key,buf.slice(16))); }
-  catch(e){ ask("Ce code n'ouvre pas cette version de RAM."); return; }
+  catch(e){ ask("Impossible d'ouvrir cette version de RAM sur cet appareil."); return; }
   document.open(); document.write(html); document.close(); }
 /* 426 : la passe s'attache à l'appareil. La 1re fois (réseau), le serveur la lie à cet appareil (cap.devId, même signature que RAM) ;
    revérifiée à chaque ouverture avec du réseau : refusée ailleurs, ou libérée puis activée sur un autre appareil = plus d'accès ici. */
 const SRV='https://ram-passes.ramrallyeteam783.workers.dev';
 function devId(){ let i=''; try{ i=JSON.parse(get('cap.devId')||'""'); }catch(e){} if(!i){ i=Math.random().toString(36).slice(2,10); put('cap.devId',JSON.stringify(i)); } return i; }
-async function activer(c,p){ try{ const r=await fetch(SRV+'/activer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,code:c,app:devId(),nom:'iPhone'})});
-    const j=await r.json().catch(()=>({})); if(r.ok&&j.ok){ put('ramweb.act',p.id); put('cap.passAct',JSON.stringify(p.id)); return 'ok'; }
-    if(j.erreur==='pause'){ return "Cette passe est en pause. Écris à l'équipe RAM."; }
-    if(j.erreur==='deja'||j.erreur==='inconnue'||j.erreur==='annulee'){ put('ramweb.act',''); put('cap.passAct','""');
-      return j.erreur==='deja'?"Cette passe est déjà utilisée sur un autre appareil. Tu changes d'appareil ? Écris à l'équipe RAM pour la libérer.":j.erreur==='annulee'?'Cette passe a été annulée.':"Cette passe n'est pas reconnue par le serveur."; }
-    return 'reseau'; }catch(e){ return 'reseau'; } }
-async function start(){ const c=get('ramweb.code'); if(!c){ ask(''); return; } const p=await check(c); if(!p||!p.k){ ask('Colle un code de passe valide.'); return; }
-  const a=await activer(c,p); if(a==='ok'||(a==='reseau'&&get('ramweb.act')===p.id)){ openRam(p); return; }
-  if(a==='reseau'){ ask("Il faut du réseau pour activer ta passe sur cet iPhone la première fois."); return; }
-  if(!/pause/.test(a)) put('ramweb.code',''); ask(a); }
-async function installer(c){ $('lien').hidden=true; const p=await check(c);
-  if(!p){ ask('Code invalide.'); return; } if(!p.k){ ask("Ce code ne contient pas la clé de la version iPhone : demande un nouveau code."); return; }
-  $('box').hidden=true; $('wait').hidden=false; const a=await activer(c,p); if(a!=='reseau') put('ramweb.lienVu',c);
-  if(a!=='ok'){ ask(a==='reseau'?"Il faut du réseau pour activer ta passe sur cet iPhone la première fois.":a); return; }
-  put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); openRam(p); }
+/* 436 (Simon : « la clé liée à l'appareil, pas dans le fichier ») : la clé qui ouvre RAM (ram.bin) n'est plus dans la passe.
+   1er lancement (réseau) : l'appareil fabrique une paire ECDH non-extractible (IndexedDB) ; le serveur /cle renvoie la clé chiffrée juste pour cet appareil.
+   Gardée chiffrée (cap.kblob), re-dérivée à chaque ouverture, elle marche hors ligne. Copiée sur un autre appareil : pas de clé privée, pas d'accès. */
+function idbOuvre(){ return new Promise((ok,ko)=>{ let r; try{ r=indexedDB.open('ram-cle',1); }catch(e){ return ko(e); } r.onupgradeneeded=()=>r.result.createObjectStore('k'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error); }); }
+function idbGet(k){ return idbOuvre().then(d=>new Promise((ok,ko)=>{ const t=d.transaction('k').objectStore('k').get(k); t.onsuccess=()=>ok(t.result); t.onerror=()=>ko(t.error); })); }
+function idbPut(k,v){ return idbOuvre().then(d=>new Promise((ok,ko)=>{ const t=d.transaction('k','readwrite'); t.objectStore('k').put(v,k); t.oncomplete=()=>ok(); t.onerror=()=>ko(t.error); })); }
+let devPair=null;
+async function devKey(){ if(devPair) return devPair; try{ const v=await idbGet('dev'); if(v&&v.privateKey) devPair=v; }catch(e){}
+  if(!devPair){ devPair=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']); try{ await idbPut('dev',devPair); }catch(e){} }
+  return devPair; }
+async function kramDeBlob(blob){ const dp=await devKey(); const epub=await crypto.subtle.importKey('jwk',blob.epub,{name:'ECDH',namedCurve:'P-256'},false,[]);
+  const aes=await crypto.subtle.deriveKey({name:'ECDH',public:epub},dp.privateKey,{name:'AES-GCM',length:256},false,['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(blob.iv)},aes,b64(blob.ct))); }
+async function kramCache(){ let b=null; try{ b=JSON.parse(get('cap.kblob')||'null'); }catch(e){} if(!b) return null; try{ return await kramDeBlob(b); }catch(e){ return null; } }
+async function cle(c,p){ try{ const dp=await devKey(); const pub=await crypto.subtle.exportKey('jwk',dp.publicKey);
+    const r=await fetch(SRV+'/cle',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,code:c,app:devId(),nom:APK?'Android':'iPhone',pub})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok&&j.ct){ put('ramweb.act',p.id); put('cap.passAct',JSON.stringify(p.id)); const blob={epub:j.epub,iv:j.iv,ct:j.ct}; put('cap.kblob',JSON.stringify(blob));
+      try{ return {etat:'ok',k:await kramDeBlob(blob)}; }catch(e){ return {etat:'reseau'}; } }
+    if(j.erreur==='pause') return {etat:'pause'}; if(j.erreur==='deja') return {etat:'deja'};
+    if(j.erreur==='annulee'){ put('ramweb.act',''); put('ramweb.code',''); return {etat:'annulee'}; }
+    if(j.erreur==='inconnue'){ put('ramweb.act',''); put('ramweb.code',''); return {etat:'inconnue'}; }
+    return {etat:'reseau'}; }catch(e){ return {etat:'reseau'}; } }
+function msgEtat(e){ return e==='pause'?"Cette passe est en pause. Écris à l'équipe RAM."
+  :e==='deja'?"Cette passe est déjà utilisée sur un autre appareil. Tu changes d'appareil ? Écris à l'équipe RAM pour la libérer."
+  :e==='annulee'?'Cette passe a été annulée.'
+  :e==='inconnue'?"Cette passe n'est pas reconnue par le serveur."
+  :"Il faut du réseau pour activer ta passe sur cet appareil la première fois."; }
+/* En ligne : /cle vérifie la passe, lie l'appareil, donne la clé. Hors ligne : la clé gardée (cap.kblob) si l'appareil était déjà activé pour cette passe. */
+async function ouvre(p,c,horsLigneOk){ const r=await cle(c,p);
+  if(r.etat==='ok'){ openBin(r.k); return; }
+  if(r.etat==='reseau'){ const k=(horsLigneOk&&get('ramweb.act')===p.id)?await kramCache():null; if(k){ openBin(k); return; } }
+  ask(msgEtat(r.etat)); }
+function passeRam(){ try{ const v=JSON.parse(get('cap.pass')||'""'); return typeof v==='string'?v.replace(/\s+/g,''):''; }catch(e){ return ''; } }
+async function start(){ let c=APK?(passeRam()||get('ramweb.code')):get('ramweb.code'); if(!c){ ask(''); return; } const p=await check(c);
+  if(!p){ if(APK) put('ramweb.code',''); ask(APK?'':'Colle un code de passe valide.'); return; }
+  if(APK) put('ramweb.code',c); $('wait').hidden=false; $('box').hidden=true; ouvre(p,c,true); }
+async function installer(c){ $('lien').hidden=true; $('achat').hidden=true; const p=await check(c);
+  if(!p){ ask('Code invalide.'); return; }
+  $('box').hidden=true; $('wait').hidden=false; put('ramweb.lienVu',c); put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c));
+  ouvre(p,c,false); }
 /* 431 (Simon : « c'est trop compliqué pour les papis ») : scanner le QR de la passe (caméra ou photo) dans la page de départ ; le QR est un lien …/ram/#passe=CODE, et le lien se colle aussi dans la case. */
 function codeDe(t){ t=String(t||'').trim(); const m=t.match(/[#?&]passe=([^&#\s]+)/); if(m){ try{ t=decodeURIComponent(m[1]); }catch(e){ t=m[1]; } } return t.replace(/\s+/g,''); }
 const estPasse=t=>/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(t);
+/* 435 : achat de la passe dans la page de départ (iPhone et Android) : Stripe intégré (ram-paiement, mode intégré) ;
+   la passe arrive par GET /achat/<id> quand Stripe dit « payé », puis s'installe toute seule. Achat en cours gardé (ramweb.achat) si l'app se ferme. */
+const PAY='https://ram-paiement.ramrallyeteam783.workers.dev';
+let aO=null, aSel=null, aCk=null, aStr=null, aPoll=0;
+const money=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',')+' $';
+const jourDe=t=>{ try{ return new Date(t).toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return ''; } };
+function aTax(b,m){ if(m==='ajoutees'){ const t=Math.round(b*5)/100, q=Math.round(b*9.975)/100; return {t:Math.round((b+t+q)*100)/100,txt:' ('+money(b)+' + TPS '+money(t)+' + TVQ '+money(q)+')'}; } return {t:b,txt:m==='incluses'?' (taxes incluses)':''}; }
+async function achatOuvre(){ qrStop(); $('box').hidden=true; $('lien').hidden=true; $('wait').hidden=true; $('achat').hidden=false; $('aChoix').hidden=false; $('aPay').hidden=true; $('aEtat').textContent='';
+  $('aMsg').textContent='Chargement des offres…'; $('aListe').textContent=''; $('aPayer').disabled=true; if(get('ramweb.achat')) achatAttend();
+  try{ const r=await fetch(PAY+'/offres',{cache:'no-store'}); if(!r.ok) throw 0; aO=await r.json(); achatDessine(); }
+  catch(e){ $('aMsg').textContent="Pas de réseau, ou la boutique ne répond pas : réessaie avec Internet."; } }
+function achatDessine(){ const O=aO, L=(O.rallyes||[]).map(x=>({k:'r:'+x.r,offre:'rallye',r:x.r,t:x.n,s:"Jusqu'à la fin du rallye ("+jourDe(x.f)+')',p:x.prix,sp:O.suivi.rallye}))
+    .concat([{k:'annee',offre:'annee',r:null,t:'Passe 12 mois',s:"Tous les rallyes, 12 mois après l'achat",p:O.annee.prix,sp:O.suivi.annee}]);
+  if(!aSel||!L.some(x=>x.k===aSel.k)) aSel=L[0];
+  $('aMsg').textContent=(O.rallyes||[]).length?'Choisis ta passe :':"Aucun rallye en vente pour l'instant : la passe 12 mois les couvre tous.";
+  const B=$('aListe'); B.textContent='';
+  L.forEach(x=>{ const b=document.createElement('button'), on=x.k===aSel.k; b.type='button'; b.className='aOpt'+(on?' on':''); b.setAttribute('role','radio'); b.setAttribute('aria-checked',on?'true':'false');
+    const a=document.createElement('b'), p=document.createElement('span'), m=document.createElement('small'); a.textContent=x.t; p.className='p'; p.textContent=money(x.p); m.textContent=x.s;
+    b.append(p,a,document.createElement('br'),m); b.onclick=()=>{ aSel=x; achatDessine(); }; B.append(b); });
+  achatTotal(); }
+function achatTotal(){ if(!aSel||!aO) return; const su=$('aSuivi').checked, t=aTax(aSel.p+(su?aSel.sp:0),aO.taxes);
+  $('aSuiviP').textContent='+'+money(aSel.sp); $('aTot').textContent='Total : '+money(t.t)+t.txt; $('aPayer').disabled=false; }
+$('aSuivi').onchange=achatTotal;
+function stripeJs(){ return new Promise((ok,ko)=>{ if(window.Stripe) return ok(); const x=document.createElement('script'); x.src='https://js.stripe.com/v3/'; x.onload=()=>ok(); x.onerror=()=>ko(new Error('Stripe ne charge pas')); document.head.append(x); }); }
+$('aPayer').onclick=async()=>{ if(!aSel) return; $('aPayer').disabled=true; $('aEtat').textContent='Préparation du paiement…';
+  try{ const r=await fetch(PAY+'/achat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({offre:aSel.offre,r:aSel.r,suivi:$('aSuivi').checked,mode:'integre',retour:IOS?'iphone':null})});
+    const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.erreur||('erreur '+r.status)); if(!j.pk||!j.client_secret) throw new Error('boutique pas prête');
+    put('ramweb.achat',j.id); await stripeJs(); if(!aStr) aStr=Stripe(j.pk); if(aCk){ try{ aCk.destroy(); }catch(e){} aCk=null; }
+    aCk=await aStr.initEmbeddedCheckout({fetchClientSecret:async()=>j.client_secret,onComplete:()=>{ $('aEtat').textContent='Paiement reçu : je prépare ta passe…'; achatAttend(); }});
+    $('aChoix').hidden=true; $('aPay').hidden=false; aCk.mount('#aPay'); $('aEtat').textContent=''; achatAttend(); }
+  catch(e){ $('aEtat').textContent='Paiement impossible : '+((e&&e.message)||'pas de réseau'); $('aPayer').disabled=false; } };
+async function achatAttend(){ const id=get('ramweb.achat'); if(!id||aPoll) return; aPoll=1; const t0=Date.now();
+  while(get('ramweb.achat')===id&&Date.now()-t0<45*60000){
+    try{ const r=await fetch(PAY+'/achat/'+encodeURIComponent(id),{cache:'no-store'}); const j=await r.json().catch(()=>({}));
+      if(j.etat==='paye'&&j.code){ put('ramweb.achat',''); aPoll=0; try{ aCk&&aCk.destroy(); }catch(e){} aCk=null; $('aEtat').textContent='Ta passe est prête : ouverture de RAM…'; installer(j.code); return; }
+      if(j.etat==='rembourse'||j.etat==='expire'||j.etat==='inconnu'){ put('ramweb.achat',''); break; } }catch(e){}
+    await new Promise(z=>setTimeout(z,2500)); }
+  aPoll=0; }
+$('achete').onclick=()=>achatOuvre();
+$('aRetour').onclick=()=>{ try{ aCk&&aCk.destroy(); }catch(e){} aCk=null; $('achat').hidden=true; ask(''); };
 $('go').onclick=()=>{ const c=codeDe($('code').value); if(!c){ ask('Colle le code de ta passe.'); return; } installer(c); };
 var RamQR=(function(){
 'use strict';
@@ -324,7 +402,7 @@ $('photoF').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.va
     if(!t){ ask('Aucun QR trouvé dans cette photo : essaie une photo plus nette, le QR bien droit.'); return; } if(!qrTexte(t)) ask("Ce QR n'est pas une passe RAM."); };
   im.onerror=()=>{ URL.revokeObjectURL(u); ask("Cette photo n'a pas pu être lue."); }; im.src=u; };
 
-/* 432 : guide d'installation iPhone avec flèche, code aussi dans ?passe=. 431 : Scanner le QR dans la page de départ. 430 : bouton « Ouvrir RAM et activer ma passe » pour Android. 428 : la passe arrive par un lien …/ram/#passe=CODE (429 : aussi au retour de l'achat, page Merci de ram-paiement > Installer RAM sur cet iPhone) */
+/* 436 : la clé de RAM vient du serveur, liée à l'appareil (plus dans la passe). 435 : page commune iPhone et APK Android (code caché), achat dans la page, guide sans passe. 432 : guide d'installation iPhone avec flèche, code aussi dans ?passe=. 431 : Scanner le QR dans la page de départ. 430 : bouton « Ouvrir RAM et activer ma passe » pour Android. 428 : la passe arrive par un lien …/ram/#passe=CODE (429 : aussi au retour de l'achat, page Merci de ram-paiement > Installer RAM sur cet iPhone) */
 const UA=navigator.userAgent||'', IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const SOLO=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 const APPWEB=/FBAN|FBAV|FBIOS|Instagram|Messenger|GSA\/|CriOS|FxiOS|EdgiOS|OPiOS|Line\//.test(UA);
@@ -334,6 +412,8 @@ const SAFV=+((UA.match(/Version\/(\d+)/)||[])[1]||0), IPAD=!/iPhone|iPod/.test(U
 const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 function copier(t,b){ const ok=()=>{ $('lMsg').textContent='Copié.'; }; try{ navigator.clipboard.writeText(t).then(ok,()=>{ prompt('Copie ceci :',t); }); }catch(e){ prompt('Copie ceci :',t); } }
 async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien').hidden=false;
+  /* 435 : sans passe (iPhone qui arrive du site) : le même guide, puis l'achat ou la passe se font dans RAM, sur l'écran d'accueil. */
+  if(!c){ $('lSub').textContent='Installe RAM sur ton iPhone'; $('lE3').innerHTML='Ouvre <b>RAM</b> sur ton écran d’accueil : achète ta passe ou entre ton code.'; $('lCopie').hidden=true; }
   if(!IOS){ $('lAndroid').hidden=false; $('lCode').value=c; $('lCopie2').onclick=()=>copier(c);
     /* 430 : sur Android, le bouton ouvre l'APK 1.42+ (ramrallye://passe/CODE), qui active la passe ; sans RAM (ou trop vieille), Chrome revient ici avec ?pasram=1 */
     if(/Android/i.test(UA)){ const fb=location.origin+location.pathname+'?pasram=1#passe='+encodeURIComponent(c);
@@ -343,17 +423,23 @@ async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien
     else $('lAnd').hidden=true;
     return; }
   if(APPWEB){ $('lAutre').hidden=false; $('lCopieLien').onclick=()=>copier(location.href); return; }
-  $('lSafari').hidden=false; $('lCopie').onclick=()=>copier(c); $('lIci').onclick=()=>{ $('lMsg').textContent=''; $('fleche').hidden=true; installer(c); };
+  $('lSafari').hidden=false; $('lCopie').onclick=()=>copier(c); $('lIci').onclick=()=>{ $('lMsg').textContent=''; $('fleche').hidden=true; if(c) installer(c); else { $('lien').hidden=true; ask(''); } };
   /* 432 (Simon : « mon client n'a rien d'autre à faire ») : Apple ne laisse pas un site s'installer tout seul ; on montre où toucher. iOS 26 : Partager est dans le menu ⋯. */
-  try{ history.replaceState(null,'',location.pathname+'?passe='+encodeURIComponent(c)+'#passe='+encodeURIComponent(c)); }catch(e){}
+  if(c){ try{ history.replaceState(null,'',location.pathname+'?passe='+encodeURIComponent(c)+'#passe='+encodeURIComponent(c)); }catch(e){} }
   const f=$('fleche');
   if(IPAD){ $('lE1').innerHTML='Touche <b>Partager</b> <i class="ic">'+SHARE+'</i> en haut de Safari'+(SAFV>=26?' (ou <i class="ic">⋯</i> puis <b>Partager</b>)':'')+'.'; f.className='haut'; }
   else if(SAFV>=26){ $('lE1').innerHTML='Touche <i class="ic">⋯</i> en bas à droite, puis <b>Partager</b> <i class="ic">'+SHARE+'</i>.'; f.className='bas droite'; }
   else { $('lE1').innerHTML='Touche <b>Partager</b> <i class="ic">'+SHARE+'</i> en bas de Safari.'; f.className='bas centre'; }
   f.hidden=false; }
-try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
-const LC=lienCode();
-if(!LC) start();
+try{ if(!APK&&'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+if(APK){ $('ceTel').textContent='ce téléphone';
+  /* Lien de passe reçu par l'APK (ramrallye://passe/CODE, APK 1.42+) : la page le prend avant RAM. */
+  window.ramPasseLien=function(){ let c=''; try{ c=CapAndroid.passeLien?String(CapAndroid.passeLien()||''):''; }catch(e){} c=codeDe(c); if(c){ qrStop(); installer(c); } }; }
+const LC=APK?'':lienCode();
+let LA=''; if(APK){ try{ LA=codeDe(CapAndroid.passeLien?String(CapAndroid.passeLien()||''):''); }catch(e){} }
+if(get('ramweb.achat')) achatAttend();
+if(LA) installer(LA);
+else if(!LC){ if(IOS&&!SOLO&&!get('ramweb.code')) lienVoir(''); else start(); }
 else if(IOS&&SOLO){ try{ history.replaceState(null,'',location.pathname); }catch(e){} if(get('ramweb.lienVu')===LC||(get('ramweb.code')===LC&&get('ramweb.act'))) start(); else installer(LC); }
 else if(IOS&&!APPWEB&&get('ramweb.code')===LC&&get('ramweb.act')) start();
 else lienVoir(LC);
