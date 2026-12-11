@@ -14,13 +14,25 @@ button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;ba
 #qrScan{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}#qrScan[hidden]{display:none}
 #qrV{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#qrCadre{position:relative;width:min(70vw,70vh);aspect-ratio:1;border:3px solid #ffc21a;border-radius:14px;box-shadow:0 0 0 100vmax #0008}
 #qrMsg{position:relative;color:#fff;font-weight:700;margin:16px 0 10px;text-shadow:0 1px 3px #000;text-align:center;padding:0 12px}#qrStop{position:relative;width:auto;min-width:180px;padding:0 24px}
+.gros{font-size:21px;font-weight:800;margin:4px 0 6px}.et{list-style:none;padding:0;margin:0}.et li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;padding:12px;border-radius:12px;background:#16181b;border:1px solid #2a2d31;font-size:18px;line-height:1.4}
+.et .no{flex:none;width:34px;height:34px;border-radius:50%;background:#ffc21a;color:#000;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
+.ic{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:28px;padding:0 6px;border-radius:8px;background:#2a2d31;color:#fff;font-weight:900;vertical-align:middle;font-style:normal}.ic svg{width:20px;height:20px}
+details.autres{margin-top:16px}details.autres summary{color:#a39b8c;font-size:15px;padding:8px 0}
+#fleche{position:fixed;z-index:20;pointer-events:none;display:flex;flex-direction:column;align-items:center;color:#ffc21a;font-weight:900;font-size:15px;text-shadow:0 1px 3px #000;animation:bond 1s ease-in-out infinite}
+#fleche svg{width:46px;height:46px}#fleche.bas{bottom:calc(6px + env(safe-area-inset-bottom,0px))}#fleche.bas.droite{right:8px}#fleche.bas.centre{left:50%;margin-left:-23px}#fleche.haut{top:6px;right:16px}#fleche.haut svg{transform:rotate(180deg)}#fleche[hidden]{display:none}
+@keyframes bond{0%,100%{translate:0 0}50%{translate:0 9px}}#fleche.haut{animation-name:bondH}@keyframes bondH{0%,100%{translate:0 0}50%{translate:0 -9px}}
+main#lien{padding-bottom:70px}
 </style></head><body>
 <p id="wait">Ouverture de RAM…</p>
 <main id="lien" hidden><h1>RAM</h1><p class="sub">Ta passe est prête</p>
-<div id="lSafari" hidden><ol><li>Touche <b>Partager</b> (le carré avec la flèche ⬆️) en bas de Safari.</li><li>Choisis <b>« Sur l’écran d’accueil »</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>RAM</b> depuis ton écran d’accueil : ta passe s’installe toute seule.</li></ol>
+<div id="lSafari" hidden><p class="gros">Installe RAM sur ton iPhone :</p>
+<ol class="et"><li><span class="no">1</span><span id="lE1"></span></li>
+<li><span class="no">2</span><span>Descends et touche <b>Sur l’écran d’accueil</b> <i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></i>, puis <b>Ajouter</b>.</span></li>
+<li><span class="no">3</span><span>Ouvre <b>RAM</b> sur ton écran d’accueil. C’est tout : ta passe s’active toute seule.</span></li></ol>
+<details class="autres"><summary>Autres façons</summary>
 <p class="small">Tu ne vois pas « Sur l’écran d’accueil » ? Ouvre ce lien dans Safari. RAM est déjà sur ton écran d’accueil ? Ouvre RAM et touche « Scanner le QR » (ou copie le code ici et colle-le dans RAM).</p>
-<button id="lCopie" class="g" type="button">Copier le code</button><button id="lIci" class="g" type="button">Ou : utiliser RAM ici, dans Safari</button>
-<p class="small">Choisis une seule façon : l’écran d’accueil ou Safari. La passe va sur le premier que tu ouvres.</p></div>
+<button id="lCopie" class="g" type="button">Copier le code</button><button id="lIci" class="g" type="button">Utiliser RAM ici, dans Safari</button>
+<p class="small">Choisis une seule façon : l’écran d’accueil ou Safari. La passe va sur le premier que tu ouvres.</p></details></div>
 <div id="lAutre" hidden><p>Ce lien doit s’ouvrir dans <b>Safari</b> : touche <b>⋯</b> (ou ⎙) puis <b>« Ouvrir dans Safari »</b> ou <b>« Ouvrir dans le navigateur »</b>.</p><button id="lCopieLien" type="button">Copier le lien</button><p class="small">Puis colle-le dans Safari.</p></div>
 <div id="lAndroid" hidden><div id="lAnd"><a id="lOuvre" class="bt" style="background:#ffc21a;color:#000;font-size:19px;font-weight:800;min-height:54px" href="#">Ouvrir RAM et activer ma passe</a>
 <p class="small">Il faut RAM pour Android, version 1.42 ou plus.</p>
@@ -28,6 +40,7 @@ button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;ba
 <p id="lAutreAnd"><b>Android :</b> installe RAM, puis dans RAM : Réglages &gt; Passe, et colle ce code.</p><textarea id="lCode" class="lcode" readonly aria-label="Code de la passe"></textarea><button id="lCopie2" class="g" type="button">Copier le code</button>
 <p class="small">iPhone : ouvre ce lien sur ton iPhone, dans Safari.</p></div>
 <p id="lMsg" class="small" role="status"></p></main>
+<div id="fleche" hidden aria-hidden="true"><span>Ici</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17"/><path d="M5 13l7 7 7-7"/></svg></div>
 <main id="box" hidden>
 <h1>RAM</h1><p class="sub">Rallye Assist Master</p>
 <p id="msg" role="status"></p>
@@ -76,7 +89,7 @@ async function start(){ const c=get('ramweb.code'); if(!c){ ask(''); return; } c
   if(!/pause/.test(a)) put('ramweb.code',''); ask(a); }
 async function installer(c){ $('lien').hidden=true; const p=await check(c);
   if(!p){ ask('Code invalide.'); return; } if(!p.k){ ask("Ce code ne contient pas la clé de la version iPhone : demande un nouveau code."); return; }
-  $('box').hidden=true; $('wait').hidden=false; const a=await activer(c,p);
+  $('box').hidden=true; $('wait').hidden=false; const a=await activer(c,p); if(a!=='reseau') put('ramweb.lienVu',c);
   if(a!=='ok'){ ask(a==='reseau'?"Il faut du réseau pour activer ta passe sur cet iPhone la première fois.":a); return; }
   put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); openRam(p); }
 /* 431 (Simon : « c'est trop compliqué pour les papis ») : scanner le QR de la passe (caméra ou photo) dans la page de départ ; le QR est un lien …/ram/#passe=CODE, et le lien se colle aussi dans la case. */
@@ -311,11 +324,14 @@ $('photoF').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.va
     if(!t){ ask('Aucun QR trouvé dans cette photo : essaie une photo plus nette, le QR bien droit.'); return; } if(!qrTexte(t)) ask("Ce QR n'est pas une passe RAM."); };
   im.onerror=()=>{ URL.revokeObjectURL(u); ask("Cette photo n'a pas pu être lue."); }; im.src=u; };
 
-/* 431 : Scanner le QR dans la page de départ. 430 : bouton « Ouvrir RAM et activer ma passe » pour Android. 428 : la passe arrive par un lien …/ram/#passe=CODE (429 : aussi au retour de l'achat, page Merci de ram-paiement > Installer RAM sur cet iPhone) */
+/* 432 : guide d'installation iPhone avec flèche, code aussi dans ?passe=. 431 : Scanner le QR dans la page de départ. 430 : bouton « Ouvrir RAM et activer ma passe » pour Android. 428 : la passe arrive par un lien …/ram/#passe=CODE (429 : aussi au retour de l'achat, page Merci de ram-paiement > Installer RAM sur cet iPhone) */
 const UA=navigator.userAgent||'', IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const SOLO=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 const APPWEB=/FBAN|FBAV|FBIOS|Instagram|Messenger|GSA\/|CriOS|FxiOS|EdgiOS|OPiOS|Line\//.test(UA);
-function lienCode(){ try{ const h=new URLSearchParams(location.hash.slice(1)); return (h.get('passe')||'').replace(/\s+/g,''); }catch(e){ return ''; } }
+/* 432 : le code est aussi mis dans ?passe= (l'adresse gardée par « Sur l'écran d'accueil »), au cas où iOS laisserait tomber le #. */
+function lienCode(){ try{ const c=new URLSearchParams(location.hash.slice(1)).get('passe')||new URLSearchParams(location.search).get('passe'); return (c||'').replace(/\s+/g,''); }catch(e){ return ''; } }
+const SAFV=+((UA.match(/Version\/(\d+)/)||[])[1]||0), IPAD=!/iPhone|iPod/.test(UA);
+const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 function copier(t,b){ const ok=()=>{ $('lMsg').textContent='Copié.'; }; try{ navigator.clipboard.writeText(t).then(ok,()=>{ prompt('Copie ceci :',t); }); }catch(e){ prompt('Copie ceci :',t); } }
 async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien').hidden=false;
   if(!IOS){ $('lAndroid').hidden=false; $('lCode').value=c; $('lCopie2').onclick=()=>copier(c);
@@ -327,11 +343,18 @@ async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien
     else $('lAnd').hidden=true;
     return; }
   if(APPWEB){ $('lAutre').hidden=false; $('lCopieLien').onclick=()=>copier(location.href); return; }
-  $('lSafari').hidden=false; $('lCopie').onclick=()=>copier(c); $('lIci').onclick=()=>{ $('lMsg').textContent=''; installer(c); }; }
+  $('lSafari').hidden=false; $('lCopie').onclick=()=>copier(c); $('lIci').onclick=()=>{ $('lMsg').textContent=''; $('fleche').hidden=true; installer(c); };
+  /* 432 (Simon : « mon client n'a rien d'autre à faire ») : Apple ne laisse pas un site s'installer tout seul ; on montre où toucher. iOS 26 : Partager est dans le menu ⋯. */
+  try{ history.replaceState(null,'',location.pathname+'?passe='+encodeURIComponent(c)+'#passe='+encodeURIComponent(c)); }catch(e){}
+  const f=$('fleche');
+  if(IPAD){ $('lE1').innerHTML='Touche <b>Partager</b> <i class="ic">'+SHARE+'</i> en haut de Safari'+(SAFV>=26?' (ou <i class="ic">⋯</i> puis <b>Partager</b>)':'')+'.'; f.className='haut'; }
+  else if(SAFV>=26){ $('lE1').innerHTML='Touche <i class="ic">⋯</i> en bas à droite, puis <b>Partager</b> <i class="ic">'+SHARE+'</i>.'; f.className='bas droite'; }
+  else { $('lE1').innerHTML='Touche <b>Partager</b> <i class="ic">'+SHARE+'</i> en bas de Safari.'; f.className='bas centre'; }
+  f.hidden=false; }
 try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 const LC=lienCode();
 if(!LC) start();
-else if(IOS&&SOLO){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} if(get('ramweb.code')===LC&&get('ramweb.act')) start(); else installer(LC); }
+else if(IOS&&SOLO){ try{ history.replaceState(null,'',location.pathname); }catch(e){} if(get('ramweb.lienVu')===LC||(get('ramweb.code')===LC&&get('ramweb.act'))) start(); else installer(LC); }
 else if(IOS&&!APPWEB&&get('ramweb.code')===LC&&get('ramweb.act')) start();
 else lienVoir(LC);
 }
