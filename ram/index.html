@@ -19,7 +19,10 @@ button{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;ba
 <button id="lCopie" class="g" type="button">Copier le code</button><button id="lIci" class="g" type="button">Ou : utiliser RAM ici, dans Safari</button>
 <p class="small">Choisis une seule façon : l’écran d’accueil ou Safari. La passe va sur le premier que tu ouvres.</p></div>
 <div id="lAutre" hidden><p>Ce lien doit s’ouvrir dans <b>Safari</b> : touche <b>⋯</b> (ou ⎙) puis <b>« Ouvrir dans Safari »</b> ou <b>« Ouvrir dans le navigateur »</b>.</p><button id="lCopieLien" type="button">Copier le lien</button><p class="small">Puis colle-le dans Safari.</p></div>
-<div id="lAndroid" hidden><p><b>Android :</b> installe RAM, puis dans RAM : Réglages &gt; Passe, et colle ce code.</p><textarea id="lCode" class="lcode" readonly aria-label="Code de la passe"></textarea><button id="lCopie2" type="button">Copier le code</button>
+<div id="lAndroid" hidden><div id="lAnd"><a id="lOuvre" class="bt" style="background:#ffc21a;color:#000;font-size:19px;font-weight:800;min-height:54px" href="#">Ouvrir RAM et activer ma passe</a>
+<p class="small">Il faut RAM pour Android, version 1.42 ou plus.</p>
+<p id="lPasRam" hidden><b>RAM ne s’est pas ouvert.</b> Installe RAM pour Android (1.42 ou plus) avec le lien reçu avec ta passe, puis touche de nouveau « Ouvrir RAM et activer ma passe ».</p></div>
+<p id="lAutreAnd"><b>Android :</b> installe RAM, puis dans RAM : Réglages &gt; Passe, et colle ce code.</p><textarea id="lCode" class="lcode" readonly aria-label="Code de la passe"></textarea><button id="lCopie2" class="g" type="button">Copier le code</button>
 <p class="small">iPhone : ouvre ce lien sur ton iPhone, dans Safari.</p></div>
 <p id="lMsg" class="small" role="status"></p></main>
 <main id="box" hidden>
@@ -69,14 +72,21 @@ async function installer(c){ $('lien').hidden=true; const p=await check(c);
   if(a!=='ok'){ ask(a==='reseau'?"Il faut du réseau pour activer ta passe sur cet iPhone la première fois.":a); return; }
   put('ramweb.code',c); if(!get('cap.pass')||get('cap.pass')==='""') put('cap.pass',JSON.stringify(c)); openRam(p); }
 $('go').onclick=()=>{ const c=$('code').value.replace(/\s+/g,''); if(!c){ ask('Colle le code de ta passe.'); return; } installer(c); };
-/* 428 : la passe arrive par un lien …/ram/#passe=CODE (429 : aussi au retour de l'achat, page Merci de ram-paiement > Installer RAM sur cet iPhone) */
+/* 430 : bouton « Ouvrir RAM et activer ma passe » pour Android. 428 : la passe arrive par un lien …/ram/#passe=CODE (429 : aussi au retour de l'achat, page Merci de ram-paiement > Installer RAM sur cet iPhone) */
 const UA=navigator.userAgent||'', IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const SOLO=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
 const APPWEB=/FBAN|FBAV|FBIOS|Instagram|Messenger|GSA\/|CriOS|FxiOS|EdgiOS|OPiOS|Line\//.test(UA);
 function lienCode(){ try{ const h=new URLSearchParams(location.hash.slice(1)); return (h.get('passe')||'').replace(/\s+/g,''); }catch(e){ return ''; } }
 function copier(t,b){ const ok=()=>{ $('lMsg').textContent='Copié.'; }; try{ navigator.clipboard.writeText(t).then(ok,()=>{ prompt('Copie ceci :',t); }); }catch(e){ prompt('Copie ceci :',t); } }
 async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien').hidden=false;
-  if(!IOS){ $('lAndroid').hidden=false; $('lCode').value=c; $('lCopie2').onclick=()=>copier(c); return; }
+  if(!IOS){ $('lAndroid').hidden=false; $('lCode').value=c; $('lCopie2').onclick=()=>copier(c);
+    /* 430 : sur Android, le bouton ouvre l'APK 1.42+ (ramrallye://passe/CODE), qui active la passe ; sans RAM (ou trop vieille), Chrome revient ici avec ?pasram=1 */
+    if(/Android/i.test(UA)){ const fb=location.origin+location.pathname+'?pasram=1#passe='+encodeURIComponent(c);
+      $('lOuvre').href='intent://passe/'+encodeURIComponent(c)+'#Intent;scheme=ramrallye;package=com.caprallye.app;S.browser_fallback_url='+encodeURIComponent(fb)+';end';
+      $('lAutreAnd').textContent='Ou copie le code : dans RAM, Réglages > Passe, colle-le.';
+      if(/[?&]pasram=1/.test(location.search)) $('lPasRam').hidden=false; }
+    else $('lAnd').hidden=true;
+    return; }
   if(APPWEB){ $('lAutre').hidden=false; $('lCopieLien').onclick=()=>copier(location.href); return; }
   $('lSafari').hidden=false; $('lCopie').onclick=()=>copier(c); $('lIci').onclick=()=>{ $('lMsg').textContent=''; installer(c); }; }
 try{ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
