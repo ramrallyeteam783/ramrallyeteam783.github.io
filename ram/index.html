@@ -37,9 +37,11 @@ main#lien{padding-bottom:70px}
 <button id="lCopie" class="g" type="button">Copier le code</button><button id="lIci" class="g" type="button">Utiliser RAM ici, dans Safari</button>
 <p class="small">Choisis une seule façon : l’écran d’accueil ou Safari. La passe va sur le premier que tu ouvres.</p></details></div>
 <div id="lAutre" hidden><p>Ce lien doit s’ouvrir dans <b>Safari</b> : touche <b>⋯</b> (ou ⎙) puis <b>« Ouvrir dans Safari »</b> ou <b>« Ouvrir dans le navigateur »</b>.</p><button id="lCopieLien" type="button">Copier le lien</button><p class="small">Puis colle-le dans Safari.</p></div>
-<div id="lAndroid" hidden><div id="lAnd"><a id="lOuvre" class="bt" style="background:#ffc21a;color:#000;font-size:19px;font-weight:800;min-height:54px" href="#">Ouvrir RAM et activer ma passe</a>
-<p class="small">Il faut RAM pour Android, version 1.42 ou plus.</p>
-<p id="lPasRam" hidden><b>RAM ne s’est pas ouvert.</b> Installe RAM pour Android (1.42 ou plus) avec le lien reçu avec ta passe, puis touche de nouveau « Ouvrir RAM et activer ma passe ».</p></div>
+<div id="lAndroid" hidden>
+<a id="lApk" class="bt" style="background:#ffc21a;color:#000;font-size:19px;font-weight:800;min-height:54px" href="RAM.apk" download>📥 Télécharger RAM pour Android</a>
+<p class="small">Ouvre le fichier téléchargé pour l’installer. Android va demander d’autoriser l’installation d’une app comme celle-ci : accepte. Puis ouvre RAM : ta passe s’active toute seule.</p>
+<div id="lAnd"><p class="small" style="margin-top:14px">Tu as déjà RAM sur ce téléphone ?</p><a id="lOuvre" class="g" style="display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;text-decoration:none;font-weight:700" href="#">Ouvrir RAM et activer ma passe</a>
+<p id="lPasRam" hidden><b>RAM ne s’est pas ouvert.</b> Touche d’abord « Télécharger RAM pour Android » plus haut, installe-la, puis reviens ici.</p></div>
 <p id="lAutreAnd"><b>Android :</b> installe RAM, puis dans RAM : Réglages &gt; Passe, et colle ce code.</p><textarea id="lCode" class="lcode" readonly aria-label="Code de la passe"></textarea><button id="lCopie2" class="g" type="button">Copier le code</button>
 <p class="small">iPhone : ouvre ce lien sur ton iPhone, dans Safari.</p></div>
 <p id="lMsg" class="small" role="status"></p></main>
