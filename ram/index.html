@@ -419,7 +419,7 @@ function copier(t,b){ const ok=()=>{ $('lMsg').textContent='Copié.'; }; try{ na
 async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien').hidden=false;
   /* 435 : sans passe (iPhone qui arrive du site) : le même guide, puis l'achat ou la passe se font dans RAM, sur l'écran d'accueil. */
   if(!c){ $('lSub').textContent='Installe RAM sur ton iPhone'; $('lE3').innerHTML='Ouvre <b>RAM</b> sur ton écran d’accueil : achète ta passe ou entre ton code.'; $('lCopie').hidden=true; }
-  if(!IOS){ $('lAndroid').hidden=false; { const lb=$('lCopieLien2'); if(lb) lb.onclick=()=>copier(location.href); const ap=$('lApk'); if(ap) ap.onclick=()=>{ try{ navigator.clipboard&&navigator.clipboard.writeText(c); }catch(e){} }; }
+  if(!IOS){ $('lAndroid').hidden=false; { const lb=$('lCopieLien2'); if(lb) lb.onclick=()=>copier(location.href); }
     /* 430 : sur Android, le bouton ouvre l'APK 1.42+ (ramrallye://passe/CODE), qui active la passe ; sans RAM (ou trop vieille), Chrome revient ici avec ?pasram=1 */
     if(/Android/i.test(UA)){ const fb=location.origin+location.pathname+'?pasram=1#passe='+encodeURIComponent(c);
       $('lOuvre').href='intent://passe/'+encodeURIComponent(c)+'#Intent;scheme=ramrallye;package=com.caprallye.app;S.browser_fallback_url='+encodeURIComponent(fb)+';end';
@@ -444,7 +444,7 @@ let LA=''; if(APK){ try{ LA=codeDe(CapAndroid.passeLien?String(CapAndroid.passeL
 if(get('ramweb.achat')) achatAttend();
 (async()=>{
   /* 437 (Android) : la passe arrive par le presse-papiers (le bouton « Télécharger RAM » de la page a copié le code). Lu une seule fois, au tout premier démarrage sans passe. */
-  if(APK&&!LA&&!passeRam()&&!get('cap.clipVu')){ put('cap.clipVu','1'); try{ let cc=''; try{ cc=CapAndroid.clip?String(CapAndroid.clip()||''):''; }catch(e){} cc=codeDe(cc); if(cc&&estPasse(cc)&&await check(cc)) LA=cc; }catch(e){} }
+  /* presse-papiers retire (11 dec.) */
   if(LA){ installer(LA); return; }
   if(!LC){ if(IOS&&!SOLO&&!get('ramweb.code')) lienVoir(''); else start(); return; }
   if(IOS&&SOLO){ try{ history.replaceState(null,'',location.pathname); }catch(e){} if(get('ramweb.lienVu')===LC||(get('ramweb.code')===LC&&get('ramweb.act'))) start(); else installer(LC); return; }
