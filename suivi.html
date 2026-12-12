@@ -67,6 +67,9 @@ header h1 b{color:var(--orange)}
 #liste a.eq.vieux i{background:#8a9399}
 #liste a.eq b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #liste a.eq small{color:var(--muted);white-space:nowrap}
+.eqCol{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.eqCol b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq .fi{color:var(--muted);font-size:12px;white-space:normal;line-height:1.25}
 #liste p{color:var(--muted);margin:8px 4px}
 #car{position:absolute;min-width:44px;height:44px;margin:-22px 0 0 -22px;padding:0 6px;border-radius:22px;background:var(--orange);border:3px solid #fff;box-shadow:0 2px 8px #000a;display:grid;place-items:center;font:italic 800 16px/1 "Barlow Condensed",sans-serif;color:#111;pointer-events:none}
 #car[hidden]{display:none}
@@ -229,15 +232,21 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
     const W=map.clientWidth-90, H=map.clientHeight-90; let nz=14;
     for(;nz>4;nz--){ const xs=EQ.map(e=>wx(e.lon,nz)), ys=EQ.map(e=>wy(e.lat,nz)); if(Math.max(...xs)-Math.min(...xs)<=W&&Math.max(...ys)-Math.min(...ys)<=H) break; }
     z=nz; const xs=EQ.map(e=>wx(e.lon,z)), ys=EQ.map(e=>wy(e.lat,z)); cx=(Math.max(...xs)+Math.min(...xs))/2; cy=(Math.max(...ys)+Math.min(...ys))/2; draw(); }
+  const numEq=e=>e&&(e.num||(String(e.nom||'').match(/#\s*([A-Za-z0-9]+)/)||[])[1]||'');
   function peindreListe(now){
     const L=$('liste'), C=$('cars'); L.textContent=''; C.textContent='';
     const h=document.createElement('h2'); h.textContent=EQ.length?`Équipes en direct (${EQ.length})`:'Équipes en direct'; L.appendChild(h);
     if(!EQ.length){ const p=document.createElement('p'); p.textContent='Aucune équipe n\u2019est suivie en direct en ce moment. Les équipes apparaissent ici pendant un rallye, quand leur suivi est actif.'; L.appendChild(p); }
     for(const e of EQ){ const age=now-(e.t||0), vieux=age>(e.st==='ss'?120:240), cl=vieux?'vieux':e.st==='ss'?'ss':'';
       const etatT=vieux?`Signal perdu · ${ago(age)}`:e.st==='ss'?`En spéciale · ${e.ss||'SS'}`:'En route';
+      const num=numEq(e), nomEq=e.nom||e.auto;
+      const fiche=[e.pil&&('Pilote : '+e.pil), e.cop&&('Copilote : '+e.cop), e.typ].filter(Boolean).join(' · ');
       const a=document.createElement('a'); a.className='eq '+cl; a.href=lienEq(e.auto);
-      const i=document.createElement('i'), b=document.createElement('b'), s=document.createElement('small'); b.textContent=e.nom||e.auto; s.textContent=etatT; a.append(i,b,s); L.appendChild(a);
-      const m=document.createElement('div'); m.className='mk '+cl; m.textContent=court(e.nom||e.auto); m.title=(e.nom||e.auto)+' · '+etatT; m.dataset.lat=e.lat; m.dataset.lon=e.lon;
+      const i=document.createElement('i'), col=document.createElement('div'), b=document.createElement('b'), s=document.createElement('small');
+      col.className='eqCol'; b.textContent=(num?'#'+num+' ':'')+nomEq; col.appendChild(b);
+      if(fiche){ const f=document.createElement('small'); f.className='fi'; f.textContent=fiche; col.appendChild(f); }
+      s.textContent=etatT; a.append(i,col,s); L.appendChild(a);
+      const m=document.createElement('div'); m.className='mk '+cl; m.textContent=num||court(nomEq); m.title=(num?'#'+num+' ':'')+nomEq+' · '+etatT; m.dataset.lat=e.lat; m.dataset.lon=e.lon;
       m.onclick=()=>{ location.href=lienEq(e.auto); }; C.appendChild(m); } }
   async function pollListe(){
     try{ const r=await fetch(WURL+'/autos',{cache:'no-store'}); if(!r.ok) throw 0; const d=await r.json();
