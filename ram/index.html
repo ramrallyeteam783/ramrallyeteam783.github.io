@@ -109,13 +109,15 @@ async function kramDeBlob(blob){ const dp=await devKey(); const epub=await crypt
   return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(blob.iv)},aes,b64(blob.ct))); }
 async function kramCache(){ let b=null; try{ b=JSON.parse(get('cap.kblob')||'null'); }catch(e){} if(!b) return null; try{ return await kramDeBlob(b); }catch(e){ return null; } }
 async function cle(c,p){ try{ const dp=await devKey(); const pub=await crypto.subtle.exportKey('jwk',dp.publicKey);
-    const r=await fetch(SRV+'/cle',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,code:c,app:devId(),nom:APK?'Android':'iPhone',pub})});
-    const j=await r.json().catch(()=>({}));
+    /* 460 : le serveur a 6 s pour répondre ; après, comme sans réseau (la clé gardée). */
+    const ac=typeof AbortController==='function'?new AbortController():null, to=ac?setTimeout(()=>{ try{ ac.abort(); }catch(e){} },6000):0; let r, j;
+    try{ r=await fetch(SRV+'/cle',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,code:c,app:devId(),nom:APK?'Android':'iPhone',pub}),signal:ac?ac.signal:undefined});
+      j=await r.json().catch(()=>({})); } finally { clearTimeout(to); }
     if(r.ok&&j.ok&&j.ct){ put('ramweb.act',p.id); put('cap.passAct',JSON.stringify(p.id)); const blob={epub:j.epub,iv:j.iv,ct:j.ct}; put('cap.kblob',JSON.stringify(blob));
       try{ return {etat:'ok',k:await kramDeBlob(blob)}; }catch(e){ return {etat:'reseau'}; } }
     if(j.erreur==='pause') return {etat:'pause'}; if(j.erreur==='deja') return {etat:'deja'};
     if(j.erreur==='annulee'){ put('ramweb.act',''); put('ramweb.code',''); return {etat:'annulee'}; }
-    if(j.erreur==='inconnue'){ put('ramweb.act',''); put('ramweb.code',''); return {etat:'inconnue'}; }
+    if(j.erreur==='inconnue') return {etat:'inconnue'}; /* 460 : passe signée que le serveur ne trouve plus = panne du serveur : rien n'est effacé */
     return {etat:'reseau'}; }catch(e){ return {etat:'reseau'}; } }
 function msgEtat(e){ return e==='pause'?"Cette passe est en pause. Écris à l'équipe RAM."
   :e==='deja'?"Cette passe est déjà utilisée sur un autre appareil. Tu changes d'appareil ? Écris à l'équipe RAM pour la libérer."
@@ -125,7 +127,7 @@ function msgEtat(e){ return e==='pause'?"Cette passe est en pause. Écris à l'�
 /* En ligne : /cle vérifie la passe, lie l'appareil, donne la clé. Hors ligne : la clé gardée (cap.kblob) si l'appareil était déjà activé pour cette passe. */
 async function ouvre(p,c,horsLigneOk){ const r=await cle(c,p);
   if(r.etat==='ok'){ openBin(r.k); return; }
-  if(r.etat==='reseau'){ const k=(horsLigneOk&&get('ramweb.act')===p.id)?await kramCache():null; if(k){ openBin(k); return; } }
+  if(r.etat==='reseau'||r.etat==='inconnue'){ const k=(horsLigneOk&&get('ramweb.act')===p.id)?await kramCache():null; if(k){ openBin(k); return; } } /* 460 : « inconnue » aussi */
   ask(msgEtat(r.etat)); }
 function passeRam(){ try{ const v=JSON.parse(get('cap.pass')||'""'); return typeof v==='string'?v.replace(/\s+/g,''):''; }catch(e){ return ''; } }
 async function start(){ let c=APK?(passeRam()||get('ramweb.code')):get('ramweb.code'); if(!c){ ask(''); return; } const p=await check(c);
