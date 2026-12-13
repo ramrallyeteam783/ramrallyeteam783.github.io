@@ -28,6 +28,9 @@
    Accès payé par rallye (Stripe) ou invitation de l'équipe (?p=…), attaché au premier appareil (suivi.dev). La carte reste gratuite.
    v6 (22 nov.) : lecteur sans preload=auto (bloquait le direct sur cell) ; « Accès équipe » en bas : la clé de l'équipe (gardée sur l'appareil) voit sans payer.
    v7 (22 nov.) : plus de qualité « Auto » (Simon) : vidéo lue par hls.js, fixée à la qualité la plus haute du direct (celle choisie dans RAM) ; se relance toute seule si le direct n'a pas commencé.
+   v10 (13 déc. 2026, Simon : « quand je clique Suivre l'auto je veux pas une autre page, je veux que ça reste sur la page toutes les équipes ») :
+   une seule page. Toucher une équipe (liste ou carte) la sélectionne sans changer de page : la carte suit son auto, son trajet s'affiche,
+   et « Voir l'intérieur » est pour l'auto sélectionnée. suivi.html?auto=<code> = la même page, avec cette auto déjà sélectionnée.
    v8 (22 nov.) : l'orange devient le jaune or de RAM (#ffc21a), aussi le trait des spéciales (Simon : « change l'orange pour le jaune or de l'app, la même partout »). */
 :root{--bg:#0d0f10;--panel:#171a1c;--line:#2a2f33;--fg:#f2f2f2;--muted:#9aa3a8;--teal:#1fb5a6;--orange:#ffc21a}
 *{box-sizing:border-box}
@@ -65,6 +68,7 @@ header h1 b{color:var(--orange)}
 #liste a.eq i{flex:none;width:12px;height:12px;border-radius:50%;background:#3aa0ff}
 #liste a.eq.ss i{background:var(--orange)}
 #liste a.eq.vieux i{background:#8a9399}
+#liste a.eq.sel{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
 #liste a.eq b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #liste a.eq small{color:var(--muted);white-space:nowrap}
 .eqCol{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
@@ -138,18 +142,17 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   let AUTO=Q.has('liste')?'':net(Q.get('auto'));
   if(AUTO){ try{ localStorage.setItem('suivi.auto',AUTO); }catch(e){} }
   else if(!Q.has('liste')&&(Q.has('app')||SOLO())){ try{ AUTO=net(localStorage.getItem('suivi.auto')); }catch(e){} }
-  const LISTE=!AUTO;
   let nomVu='', err='';
   /* v5 : direct vidéo. dev = cet appareil (au hasard, gardé) ; pass = l'accès (invitation ou achat) de cette auto sur cet appareil. */
   const WURL=API.replace(/\/pos$/,'');
   let DEV=''; try{ DEV=localStorage.getItem('suivi.dev')||''; if(!/^[a-z0-9]{32}$/.test(DEV)){ DEV=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''); localStorage.setItem('suivi.dev',DEV); } }catch(e){ DEV=DEV||'x'.repeat(32); }
   /* v6 : accès équipe (admin) : la clé de l'équipe, entrée une fois sur cet appareil, voit le direct sans payer. */
   let ADM=''; try{ ADM=localStorage.getItem('suivi.adm')||''; }catch(e){}
-  const pKey='suivi.p.'+AUTO; let PASS=String(Q.get('p')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,30);
+  const pKeyOf=()=>'suivi.p.'+AUTO; let pKey=pKeyOf(); let PASS=String(Q.get('p')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,30);
   if(PASS){ try{ localStorage.setItem(pKey,PASS); }catch(e){} } else { try{ PASS=localStorage.getItem(pKey)||''; }catch(e){} }
   let vid=null, vidOpen=false, vidExp=0, vidBusy=false;
   /* 13 déc. 2026 (Simon : « je vois le code de l'auto à la place du # ») : le numéro de la fiche (num, serveur v9) passe avant le code de l'auto. */
-  function setNom(n,nu){ n=String(n||AUTO); nu=String(nu||'').replace(/^#/,'').trim().slice(0,8); const kk=n+'|'+nu; if(kk===nomVu) return; nomVu=kk; const aff=(nu&&!/#/.test(n)?'#'+nu+' ':'')+n; $('nom').textContent=aff; document.getElementById('car').textContent=nu||(n.match(/#\s*([A-Za-z0-9]+)/)||[])[1]||AUTO.slice(0,6); n=aff; document.title=`Suivre l'auto ${n} · RAM`; }
+  function setNom(n,nu){ if(!AUTO){ nomVu=''; $('nom').textContent=''; document.title="RAM · Suivre l'auto"; return; } n=String(n||AUTO); nu=String(nu||'').replace(/^#/,'').trim().slice(0,8); const kk=n+'|'+nu; if(kk===nomVu) return; nomVu=kk; const aff=(nu&&!/#/.test(n)?'#'+nu+' ':'')+n; $('nom').textContent=aff; document.getElementById('car').textContent=nu||(n.match(/#\s*([A-Za-z0-9]+)/)||[])[1]||AUTO.slice(0,6); n=aff; document.title=`Suivre l'auto ${n} · RAM`; }
   const TILE=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
   const $=id=>document.getElementById(id), map=$('map'), tiles=$('tiles'), trailL=$('trailL'), trailS=$('trailS'), car=$('car');
   let z=8, cx=0, cy=0, follow=true, pts=[], etat=null, since=0, lastSince=null, srvSkew=0, dragAt=0;
@@ -172,14 +175,14 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
       if(p[4]){ dS+=(q&&q[4]?' L':' M')+(q&&!q[4]?`${sx(q[2]).toFixed(1)},${sy(q[1]).toFixed(1)} L`:'')+xy; } else { dL+=(q&&!q[4]?' L':' M')+(q&&q[4]?`${sx(q[2]).toFixed(1)},${sy(q[1]).toFixed(1)} L`:'')+xy; } }
     trailL.setAttribute('d',dL.trim()); trailS.setAttribute('d',dS.trim());
     const last=pts[pts.length-1]||(etat&&etat.lat!=null?[etat.t,etat.lat,etat.lon,etat.v]:null);
-    car.hidden=LISTE||!last; if(last&&!LISTE){ car.style.left=sx(last[2])+'px'; car.style.top=sy(last[1])+'px'; }
-    if(LISTE){ for(const m of $('cars').children){ m.style.left=sx(+m.dataset.lon)+'px'; m.style.top=sy(+m.dataset.lat)+'px'; } }
-    $('empty').hidden=LISTE?EQ.length>0:!!last;
+    car.hidden=!AUTO||!last; if(last&&AUTO){ car.style.left=sx(last[2])+'px'; car.style.top=sy(last[1])+'px'; }
+    for(const m of $('cars').children){ m.hidden=!!(AUTO&&last&&m.dataset.a===AUTO); m.style.left=sx(+m.dataset.lon)+'px'; m.style.top=sy(+m.dataset.lat)+'px'; }
+    $('empty').hidden=EQ.length>0||!!last;
   }
   function zoomTo(nz,fx,fy){ nz=Math.max(4,Math.min(18,nz)); if(nz===z) return; const W=map.clientWidth,H=map.clientHeight; fx=fx??W/2; fy=fy??H/2;
     const k=2**(nz-z), px=cx-W/2+fx, py=cy-H/2+fy; cx=px*k-fx+W/2; cy=py*k-fy+H/2; z=nz; draw(); }
   function setFollow(on){ follow=on; $('follow').classList.toggle('on',on); if(on) recenter(); }
-  function recenter(){ if(LISTE){ cadrer(); return; } const last=pts[pts.length-1]||(etat&&etat.lat!=null?[0,etat.lat,etat.lon]:null); if(last){ center(last[1],last[2]); } draw(); }
+  function recenter(){ if(!AUTO){ cadrer(); return; } const last=pts[pts.length-1]||(etat&&etat.lat!=null?[0,etat.lat,etat.lon]:null); if(last){ center(last[1],last[2]); } draw(); }
   $('zin').onclick=()=>zoomTo(z+1); $('zout').onclick=()=>zoomTo(z-1); $('follow').onclick=()=>setFollow(true);
   map.addEventListener('wheel',e=>{ e.preventDefault(); const r=map.getBoundingClientRect(); zoomTo(z+(e.deltaY<0?1:-1),e.clientX-r.left,e.clientY-r.top); },{passive:false});
   /* Glisser (1 doigt ou souris) et pincer (2 doigts). */
@@ -196,7 +199,7 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   const hm=t=>new Date(t*1000).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'});
   function ago(s){ s=Math.max(0,Math.round(s)); return s<5?'à l\u2019instant':s<60?`il y a ${s} s`:s<3600?`il y a ${Math.round(s/60)} min`:`à ${hm(Date.now()/1000-s)}`; }
   function status(){
-    const chip=$('chip'), T=$('chipT'), I=$('info'); const now=Date.now()/1000+srvSkew;
+    if(!AUTO) return; const chip=$('chip'), T=$('chipT'), I=$('info'); const now=Date.now()/1000+srvSkew;
     if(err==='auto'){ chip.className=''; T.textContent='Auto inconnue'; I.textContent='Ce code d’auto n’existe pas : vérifie le lien reçu de l’équipe.'; return; }
     if(err==='abonnement'){ chip.className=''; T.textContent='Suivi pas actif'; I.textContent='Le suivi n’est pas actif pour cette auto en ce moment.'; return; }
     if(!etat){ chip.className=''; T.textContent='Pas de position'; I.textContent='Rien pour l’instant : le suivi n’est pas activé.'; return; }
@@ -207,8 +210,9 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
     I.innerHTML=`Dernière position <b>${ago(age)}</b>${v!=null?` · <b>${v} km/h</b>`:''}`;
   }
   async function poll(){
+    const A=AUTO; if(!A) return;
     try{
-      const r=await fetch(API+`?auto=${AUTO}`+(since?`&since=${since}`:''),{cache:'no-store'}); if(!r.ok&&r.status!==404) throw 0; const d=await r.json();
+      const r=await fetch(API+`?auto=${AUTO}`+(since?`&since=${since}`:''),{cache:'no-store'}); if(!r.ok&&r.status!==404) throw 0; const d=await r.json(); if(A!==AUTO) return;
       err=d.err||''; setNom(d.nom||AUTO,d.num); vid=d.vid||null;
       if(d.now) srvSkew=d.now-Date.now()/1000;
       etat=d.etat;
@@ -223,12 +227,23 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   }
   /* Aux 15 s en spéciale, aux 60 s sinon ; rien quand l'onglet est caché (on reprend tout de suite en revenant). */
   let timer=0; function next(){ clearTimeout(timer); timer=setTimeout(loop,etat&&etat.st==='ss'?15000:60000); }
-  async function loop(){ if(document.hidden) return; await poll(); next(); }
-  document.addEventListener('visibilitychange',()=>{ if(LISTE) return; if(!document.hidden) loop(); else clearTimeout(timer); });
+  async function loop(){ clearTimeout(timer); if(document.hidden||!AUTO) return; await poll(); next(); }
+  document.addEventListener('visibilitychange',()=>{ if(!AUTO) return; if(!document.hidden) loop(); else clearTimeout(timer); });
   /* v9 : la liste des équipes en direct (celles qui ont choisi d'être visibles ; GET /autos), sur la carte et en liste. */
   let EQ=[], dejaCadre=false;
   const court=n=>(String(n).match(/#\s*([A-Za-z0-9]+)/)||[])[1]||String(n).slice(0,6);
   const lienEq=a=>'suivi.html?auto='+encodeURIComponent(a);
+  /* v10 : sélectionner une équipe sans changer de page (retoucher l'auto sélectionnée = la recentrer). */
+  function choisir(a){ a=net(a); if(!a) return; if(a===AUTO){ setFollow(true); return; }
+    if(vidOpen) vidClose(); $('vidBox').hidden=true;
+    AUTO=a; try{ localStorage.setItem('suivi.auto',AUTO); }catch(e){} try{ history.replaceState(null,'',lienEq(a)); }catch(e){}
+    pKey=pKeyOf(); try{ PASS=localStorage.getItem(pKey)||''; }catch(e){ PASS=''; }
+    pts=[]; since=0; lastSince=null; etat=null; err=''; vid=null; nomVu=''; vidUpd();
+    const e=EQ.find(x=>x.auto===a); setNom(e?(e.nom||a):a, e?numEq(e):'');
+    $('leg').style.display=''; follow=true; $('follow').classList.add('on'); $('follow').title="Suivre l'auto"; $('follow').setAttribute('aria-label',"Suivre l'auto");
+    if(e){ center(e.lat,e.lon); if(z<12) z=14; }
+    peindreListe(Date.now()/1000+srvSkew); draw(); $('chipT').textContent='Recherche…'; $('chip').className=''; $('info').textContent='';
+    loop(); }
   function cadrer(){ if(!EQ.length){ center(46.8,-71.5); z=Math.min(z,7); draw(); return; }
     const W=map.clientWidth-90, H=map.clientHeight-90; let nz=14;
     for(;nz>4;nz--){ const xs=EQ.map(e=>wx(e.lon,nz)), ys=EQ.map(e=>wy(e.lat,nz)); if(Math.max(...xs)-Math.min(...xs)<=W&&Math.max(...ys)-Math.min(...ys)<=H) break; }
@@ -242,35 +257,34 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
       const etatT=vieux?`Signal perdu · ${ago(age)}`:e.st==='ss'?`En spéciale · ${e.ss||'SS'}`:'En route';
       const num=numEq(e), nomEq=e.nom||e.auto;
       const fiche=[e.pil&&('Pilote : '+e.pil), e.cop&&('Copilote : '+e.cop), e.typ].filter(Boolean).join(' · ');
-      const a=document.createElement('a'); a.className='eq '+cl; a.href=lienEq(e.auto);
+      const a=document.createElement('a'); a.className='eq '+cl+(e.auto===AUTO?' sel':''); a.href=lienEq(e.auto); a.onclick=ev=>{ ev.preventDefault(); choisir(e.auto); };
       const i=document.createElement('i'), col=document.createElement('div'), b=document.createElement('b'), s=document.createElement('small');
       col.className='eqCol'; b.textContent=(num?'#'+num+' ':'')+nomEq; col.appendChild(b);
       if(fiche){ const f=document.createElement('small'); f.className='fi'; f.textContent=fiche; col.appendChild(f); }
       s.textContent=etatT; a.append(i,col,s); L.appendChild(a);
-      const m=document.createElement('div'); m.className='mk '+cl; m.textContent=num||court(nomEq); m.title=(num?'#'+num+' ':'')+nomEq+' · '+etatT; m.dataset.lat=e.lat; m.dataset.lon=e.lon;
-      m.onclick=()=>{ location.href=lienEq(e.auto); }; C.appendChild(m); } }
+      const m=document.createElement('div'); m.className='mk '+cl; m.textContent=num||court(nomEq); m.title=(num?'#'+num+' ':'')+nomEq+' · '+etatT; m.dataset.lat=e.lat; m.dataset.lon=e.lon; m.dataset.a=e.auto;
+      m.onclick=()=>{ choisir(e.auto); }; C.appendChild(m); } }
   async function pollListe(){
     try{ const r=await fetch(WURL+'/autos',{cache:'no-store'}); if(!r.ok) throw 0; const d=await r.json();
       if(d.now) srvSkew=d.now-Date.now()/1000;
       EQ=(d.autos||[]).filter(e=>e&&e.auto&&e.lat!=null&&e.lon!=null);
       const now=Date.now()/1000+srvSkew; peindreListe(now);
-      $('chip').className=EQ.length?'on':''; $('chipT').textContent=EQ.length?`${EQ.length} en direct`:'Personne en direct';
-      $('info').textContent=EQ.length?'Touche une équipe pour suivre son auto.':'';
-      if(!dejaCadre||follow){ dejaCadre=true; cadrer(); } else draw();
+      if(!AUTO){ $('chip').className=EQ.length?'on':''; $('chipT').textContent=EQ.length?`${EQ.length} en direct`:'Personne en direct';
+        $('info').textContent=EQ.length?'Touche une équipe pour suivre son auto.':'';
+        if(!dejaCadre||follow){ dejaCadre=true; cadrer(); } else draw(); }
+      else { const e=EQ.find(x=>x.auto===AUTO); if(e&&!nomVu) setNom(e.nom||AUTO,numEq(e)); draw(); }
     }catch(e){ $('info').textContent='Connexion au serveur impossible pour le moment, on réessaie…'; }
   }
   let timerL=0; async function loopListe(){ clearTimeout(timerL); if(document.hidden) return; await pollListe(); timerL=setTimeout(loopListe,30000); }
   /* le lien du haut : la #783 retourne à son site ; une autre équipe (ou l'app installée) va à toutes les équipes */
   const back=$('back');
   if(AUTO==='783'&&!SOLO()&&!Q.has('app')){ back.hidden=false; }
-  else if(!LISTE){ back.hidden=false; back.href='suivi.html?liste=1'; back.textContent='← Toutes les équipes'; }
-  if(LISTE){
-    $('nom').textContent=''; $('liste').hidden=false; $('leg').style.display='none'; $('follow').title='Voir toutes les équipes'; $('follow').setAttribute('aria-label','Voir toutes les équipes');
-    const adm=$('adm'); if(adm) adm.hidden=true;
-    $('empty').textContent='Aucune équipe en direct pour le moment.';
-    center(46.8,-71.5); z=7; draw(); loopListe();
-    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loopListe(); else clearTimeout(timerL); });
-  } else { setNom(AUTO==='783'?'#783':AUTO); center(46.8,-71.5); draw(); loop(); setInterval(status,5000); }
+  /* v10 : toujours la page de toutes les équipes ; avec ?auto=, cette auto est déjà sélectionnée. */
+  $('liste').hidden=false; $('empty').textContent='Aucune équipe en direct pour le moment.';
+  if(!AUTO){ $('nom').textContent=''; $('leg').style.display='none'; $('follow').title='Voir toutes les équipes'; $('follow').setAttribute('aria-label','Voir toutes les équipes'); }
+  else setNom(AUTO==='783'?'#783':AUTO);
+  center(46.8,-71.5); z=7; draw(); loopListe(); if(AUTO) loop(); setInterval(status,5000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loopListe(); else clearTimeout(timerL); });
   /* ----- v5 : Voir l'intérieur ----- */
   const money=c=>(c/100).toFixed(2).replace('.',',')+' $';
   function vidUpd(){ const b=$('vidBtn'), on=!!(vid&&vid.on)&&!err;
@@ -338,8 +352,8 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   if(iOS&&!SOLO()) inst.hidden=false;
   inst.onclick=async()=>{
     if(bip){ const e=bip; bip=null; e.prompt(); try{ await e.userChoice; }catch(x){} inst.hidden=true; return; }
-    $('instTxt').textContent=iOS?'Touche le bouton Partager (le carré avec une flèche vers le haut), puis « Sur l\u2019écran d\u2019accueil ». L\u2019app s\u2019ouvre ensuite sur '+(LISTE?'toutes les équipes.':'cette auto.')
-      :'Ouvre le menu du navigateur (⋮), puis « Installer l\u2019app » ou « Ajouter à l\u2019écran d\u2019accueil ». L\u2019app s\u2019ouvre ensuite sur '+(LISTE?'toutes les équipes.':'cette auto.');
+    $('instTxt').textContent=iOS?'Touche le bouton Partager (le carré avec une flèche vers le haut), puis « Sur l\u2019écran d\u2019accueil ». L\u2019app s\u2019ouvre ensuite sur toutes les équipes.'
+      :'Ouvre le menu du navigateur (⋮), puis « Installer l\u2019app » ou « Ajouter à l\u2019écran d\u2019accueil ». L\u2019app s\u2019ouvre ensuite sur toutes les équipes.';
     help.hidden=false; };
   $('instOk').onclick=()=>{ help.hidden=true; }; help.onclick=e=>{ if(e.target===help) help.hidden=true; };
   if('serviceWorker' in navigator) navigator.serviceWorker.register('suivi-sw.js',{scope:'./suivi'}).catch(()=>{});
