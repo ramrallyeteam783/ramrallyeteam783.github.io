@@ -148,7 +148,8 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   const pKey='suivi.p.'+AUTO; let PASS=String(Q.get('p')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,30);
   if(PASS){ try{ localStorage.setItem(pKey,PASS); }catch(e){} } else { try{ PASS=localStorage.getItem(pKey)||''; }catch(e){} }
   let vid=null, vidOpen=false, vidExp=0, vidBusy=false;
-  function setNom(n){ n=String(n||AUTO); if(n===nomVu) return; nomVu=n; $('nom').textContent=n; document.getElementById('car').textContent=(n.match(/#\s*([A-Za-z0-9]+)/)||[])[1]||AUTO.slice(0,6); document.title=`Suivre l'auto ${n} · RAM`; }
+  /* 13 déc. 2026 (Simon : « je vois le code de l'auto à la place du # ») : le numéro de la fiche (num, serveur v9) passe avant le code de l'auto. */
+  function setNom(n,nu){ n=String(n||AUTO); nu=String(nu||'').replace(/^#/,'').trim().slice(0,8); const kk=n+'|'+nu; if(kk===nomVu) return; nomVu=kk; const aff=(nu&&!/#/.test(n)?'#'+nu+' ':'')+n; $('nom').textContent=aff; document.getElementById('car').textContent=nu||(n.match(/#\s*([A-Za-z0-9]+)/)||[])[1]||AUTO.slice(0,6); n=aff; document.title=`Suivre l'auto ${n} · RAM`; }
   const TILE=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
   const $=id=>document.getElementById(id), map=$('map'), tiles=$('tiles'), trailL=$('trailL'), trailS=$('trailS'), car=$('car');
   let z=8, cx=0, cy=0, follow=true, pts=[], etat=null, since=0, lastSince=null, srvSkew=0, dragAt=0;
@@ -208,7 +209,7 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   async function poll(){
     try{
       const r=await fetch(API+`?auto=${AUTO}`+(since?`&since=${since}`:''),{cache:'no-store'}); if(!r.ok&&r.status!==404) throw 0; const d=await r.json();
-      err=d.err||''; setNom(d.nom||AUTO); vid=d.vid||null;
+      err=d.err||''; setNom(d.nom||AUTO,d.num); vid=d.vid||null;
       if(d.now) srvSkew=d.now-Date.now()/1000;
       etat=d.etat;
       /* Nouveau suivi (ou 1re lecture) : on repart à zéro ; la réponse contient déjà le trajet depuis le début du suivi. */
