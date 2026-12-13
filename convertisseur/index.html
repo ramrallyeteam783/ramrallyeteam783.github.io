@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RAM Convertisseur : télécharger</title>
+<link rel="icon" href="ram-192.png">
+<style>
+:root{--asphalt:#141414;--steel:#2B2A28;--chalk:#F2EFEA;--dust:#A39E96;--teal:#18BE9F;--teal-dark:#0E9A80;--orange:#F27A1F;--line:#3A3835}
+*{box-sizing:border-box}
+body{margin:0;background:var(--asphalt);color:var(--chalk);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:36px 20px 60px}
+.tete{display:flex;align-items:center;gap:16px}
+.tete img{width:72px;height:72px;border-radius:16px}
+h1{font-size:28px;margin:0}
+.sous{color:var(--dust);margin:4px 0 0}
+.bouton{display:block;margin:28px 0 8px;padding:18px 20px;border-radius:12px;background:var(--teal);color:#08110F;text-decoration:none;text-align:center;font-weight:700;font-size:20px}
+.bouton:hover{background:var(--teal-dark)}
+.bouton small{display:block;font-weight:500;font-size:14px;opacity:.8}
+.bouton.gris{background:var(--steel);color:var(--dust);pointer-events:none}
+.note{color:var(--dust);font-size:14px;text-align:center;margin:0 0 26px}
+.cell{display:none;border:1px solid var(--orange);border-radius:10px;padding:12px 14px;margin:22px 0 0;color:var(--chalk)}
+h2{font-size:19px;margin:30px 0 8px;color:var(--teal)}
+ol{padding-left:22px;margin:0}
+li{margin:7px 0}
+b{color:#fff}
+.boite{background:var(--steel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:26px;font-size:15px;color:var(--dust)}
+</style>
+</head>
+<body>
+<main>
+  <div class="tete"><img src="ram-192.png" alt=""><div><h1>RAM Convertisseur</h1><p class="sous">Ton road book PDF en GPX pour l'app RAM, sur ton ordinateur.</p></div></div>
+  <p class="cell" id="cell">📱 Tu es sur un cell : ouvre cette page sur ton <b>ordinateur</b> pour télécharger le convertisseur.</p>
+
+  <a class="bouton" id="win" href="https://ram-passes.ramrallyeteam783.workers.dev/convertisseur/windows">Télécharger pour Windows<small id="win-i">Windows 10 ou 11</small></a>
+  <a class="bouton gris" id="mac" href="https://ram-passes.ramrallyeteam783.workers.dev/convertisseur/mac">Mac : bientôt<small id="mac-i">Apple Silicon (M1 et plus récents)</small></a>
+  <p class="note">Il faut une passe RAM (rallye, 12 mois ou illimitée) : sans passe, le convertisseur ne s'ouvre pas.</p>
+
+  <h2>Installer (Windows)</h2>
+  <ol>
+    <li>Ouvre le fichier téléchargé.</li>
+    <li>Si Windows affiche « Windows a protégé votre ordinateur » : clique <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</li>
+    <li>Clique <b>Suivant</b> jusqu'à la fin. Rien d'autre à installer.</li>
+  </ol>
+
+  <h2>La 1re fois : activer</h2>
+  <ol>
+    <li>Ouvre <b>RAM Convertisseur</b> (menu Démarrer ou bureau). Il te montre un code de 6 lettres.</li>
+    <li>Sur ton cell, dans RAM : <b>Réglages &gt; Passe &gt; Activer le convertisseur</b>, tape ce code.</li>
+    <li>Le convertisseur s'ouvre tout seul en 1 minute environ. C'est prêt.</li>
+  </ol>
+
+  <h2>Convertir</h2>
+  <ol>
+    <li>Choisis ton road book PDF (et les traces des spéciales si tu les as).</li>
+    <li>Clique <b>Convertir</b>. Le GPX arrive dans le dossier RAM_GPX, à côté de ton PDF.</li>
+    <li>Lis la liste à vérifier avant de rouler.</li>
+  </ol>
+
+  <div class="boite">Convertis seulement un road book que tu as reçu toi-même, pour ton équipe. La carte couvre le Québec.<br>R.A.M. Rallye Team #783</div>
+</main>
+<script>
+(function(){
+  var S='https://ram-passes.ramrallyeteam783.workers.dev/convertisseur/';
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) document.getElementById('cell').style.display='block';
+  function mo(n){return Math.round(n/1048576)+' Mo';}
+  function v(nom){var m=/-(v\d+)/.exec(nom||'');return m?m[1]+' · ':'';}
+  fetch(S+'infos').then(function(r){return r.json();}).then(function(i){
+    if(i.windows) document.getElementById('win-i').textContent='Windows 10 ou 11 · '+v(i.windows.nom)+mo(i.windows.taille);
+    else { var w=document.getElementById('win'); w.className='bouton gris'; w.firstChild.textContent='Windows : bientôt'; }
+    if(i.mac){ var m=document.getElementById('mac'); m.className='bouton'; m.firstChild.textContent='Télécharger pour Mac';
+      document.getElementById('mac-i').textContent='Apple Silicon (M1 et plus récents) · '+v(i.mac.nom)+mo(i.mac.taille); }
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
