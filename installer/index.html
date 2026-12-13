@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Installer RAM</title>
+<link rel="icon" href="../convertisseur/ram-192.png">
+<style>
+:root{--asphalt:#141414;--steel:#2B2A28;--chalk:#F2EFEA;--dust:#A39E96;--teal:#18BE9F;--teal-dark:#0E9A80;--orange:#F27A1F;--line:#3A3835}
+*{box-sizing:border-box}
+body{margin:0;background:var(--asphalt);color:var(--chalk);font:17px/1.55 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:32px 20px 60px;display:flex;flex-direction:column}
+.tete{display:flex;align-items:center;gap:16px}
+.tete img{width:72px;height:72px;border-radius:16px}
+h1{font-size:28px;margin:0}
+.sous{color:var(--dust);margin:4px 0 0}
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 6px}
+.choix a{display:block;padding:16px 10px;border-radius:12px;background:var(--steel);border:1px solid var(--line);color:var(--chalk);text-decoration:none;text-align:center;font-weight:700;font-size:19px}
+.choix a small{display:block;font-weight:500;font-size:14px;color:var(--dust)}
+.choix a.moi{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+section{background:#1c1b1a;border:1px solid var(--line);border-radius:14px;padding:18px 18px 8px;margin-top:22px}
+section.moi{border-color:var(--teal)}
+h2{font-size:22px;margin:0 0 4px;color:var(--teal)}
+.ton{display:none;font-size:13px;font-weight:700;color:#08110F;background:var(--teal);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+section.moi .ton{display:inline-block}
+.bouton{display:block;margin:14px 0 6px;padding:16px 18px;border-radius:12px;background:var(--teal);color:#08110F;text-decoration:none;text-align:center;font-weight:700;font-size:19px}
+.bouton:hover{background:var(--teal-dark)}
+.bouton small{display:block;font-weight:500;font-size:14px;opacity:.8}
+.bouton.gris{background:var(--steel);color:var(--chalk);border:1px solid var(--line)}
+ol{padding-left:22px;margin:10px 0 14px}
+li{margin:8px 0}
+b{color:#fff}
+.note{color:var(--dust);font-size:14px;margin:6px 0 12px}
+.alerte{border-left:4px solid var(--orange);background:#2a1f15;padding:10px 12px;border-radius:0 8px 8px 0;font-size:15px;margin:10px 0}
+.pc{display:none;background:var(--steel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:18px 0 0;font-size:15px}
+.pc b{color:var(--teal);font-size:18px;word-break:break-all}
+.ensuite{margin-top:26px;font-size:15px;color:var(--dust)}
+.ensuite a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+  <div class="tete"><img src="../convertisseur/ram-192.png" alt=""><div><h1>Installer RAM</h1><p class="sous">Le road book, la carte et tes temps de rallye, sur ton cell ou ta tablette.</p></div></div>
+
+  <p class="pc" id="pc">📱 Fais ça sur ton <b>cell</b> (ou ta tablette). Ouvre cette adresse dessus :<br><b>ramrallyeteam783.github.io/installer</b></p>
+
+  <div class="choix">
+    <a href="#android" id="cA">Android<small>Samsung, Pixel, Motorola…</small></a>
+    <a href="#iphone" id="cI">iPhone<small>et iPad</small></a>
+  </div>
+
+  <section id="android">
+    <h2>Android <span class="ton">ton cell</span></h2>
+    <a class="bouton" href="../ram/RAM.apk" download="RAM.apk">Télécharger RAM<small>pour Android, 1 fichier (RAM.apk)</small></a>
+    <ol>
+      <li>Si Chrome dit que le fichier peut être dangereux : touche <b>Télécharger quand même</b>.</li>
+      <li>Ouvre le fichier : touche <b>Ouvrir</b> en bas de l'écran (ou va dans <b>Fichiers &gt; Téléchargements</b>).</li>
+      <li>Android dit qu'il ne peut pas installer d'applis de cette source : touche <b>Paramètres</b>, active <b>Autoriser cette source</b>, puis reviens en arrière.</li>
+      <li>Touche <b>Installer</b>. Si Play Protect avertit : touche <b>Plus de détails</b>, puis <b>Installer quand même</b>.</li>
+      <li>Ouvre <b>RAM</b>.</li>
+    </ol>
+    <p class="alerte"><b>Samsung :</b> si un message parle du <b>Bloqueur automatique</b>, va dans <b>Paramètres &gt; Sécurité et confidentialité &gt; Bloqueur automatique</b> et désactive-le, puis recommence. Tu pourras le remettre après.</p>
+    <p><b>Ta passe :</b> dans RAM, touche <b>Menu &gt; Passe</b>. Touche <b>Acheter une passe</b>, ou colle le code que tu as reçu, puis <b>Activer</b>.</p>
+  </section>
+
+  <section id="iphone">
+    <h2>iPhone <span class="ton">ton cell</span></h2>
+    <p class="note">Sur iPhone, RAM s'ouvre avec ta passe : achète-la d'abord. Fais tout dans <b>Safari</b> (pas dans Facebook ni Messenger).</p>
+    <a class="bouton" href="https://ram-paiement.ramrallyeteam783.workers.dev/acheter?retour=iphone">Acheter ma passe<small>par carte, avec Stripe</small></a>
+    <ol>
+      <li>Choisis ta passe et paie.</li>
+      <li>À la fin, touche <b>Installer RAM sur cet iPhone</b>, puis <b>Autoriser</b>.</li>
+      <li>Tout de suite après, ouvre <b>Réglages</b> : touche <b>Profil téléchargé</b> (en haut), puis <b>Installer</b>. L'iPhone écrit « Non signé » : c'est normal.</li>
+      <li>Ouvre <b>RAM</b> sur ton écran d'accueil.</li>
+    </ol>
+    <a class="bouton gris" href="../ram/">J'ai déjà ma passe<small>ouvrir RAM pour iPhone et coller mon code</small></a>
+  </section>
+
+  <p class="ensuite">Ensuite, pour mettre ton road book PDF dans RAM : <a href="../convertisseur/">le convertisseur, sur ton ordinateur</a>.</p>
+</main>
+<script>
+(function(){
+  var u=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), and=/Android/i.test(u);
+  var m=document.querySelector('main');
+  if(ios){ var s=document.getElementById('iphone'); s.classList.add('moi'); document.getElementById('cI').classList.add('moi'); m.insertBefore(s,document.getElementById('android')); }
+  else if(and){ document.getElementById('android').classList.add('moi'); document.getElementById('cA').classList.add('moi'); }
+  else document.getElementById('pc').style.display='block';
+})();
+</script>
+</body>
+</html>
