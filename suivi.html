@@ -31,7 +31,10 @@
    v10 (13 déc. 2026, Simon : « quand je clique Suivre l'auto je veux pas une autre page, je veux que ça reste sur la page toutes les équipes ») :
    une seule page. Toucher une équipe (liste ou carte) la sélectionne sans changer de page : la carte suit son auto, son trajet s'affiche,
    et « Voir l'intérieur » est pour l'auto sélectionnée. suivi.html?auto=<code> = la même page, avec cette auto déjà sélectionnée.
-   v8 (22 nov.) : l'orange devient le jaune or de RAM (#ffc21a), aussi le trait des spéciales (Simon : « change l'orange pour le jaune or de l'app, la même partout »). */
+   v8 (22 nov.) : l'orange devient le jaune or de RAM (#ffc21a), aussi le trait des spéciales (Simon : « change l'orange pour le jaune or de l'app, la même partout »).
+   v11 (14 déc. 2026) : zoom fluide (Simon : « le zoom de la map est vraiment pas fluide ») ; pastilles des autos plus petites (28 px, l'auto choisie 31 px ;
+   Simon : « un peu grosse, à plusieurs ça risque d'être dégueu ») ; sur le cell, la liste des équipes s'ouvre par un onglet à droite de la carte,
+   comme la liste des SS d'un GPX dans RAM (Simon : « mets ça à droite dans un bouton ») ; sur un grand écran couché, la colonne de droite reste. */
 :root{--bg:#0d0f10;--panel:#171a1c;--line:#2a2f33;--fg:#f2f2f2;--muted:#9aa3a8;--teal:#1fb5a6;--orange:#ffc21a}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.35 Barlow,system-ui,sans-serif}
@@ -55,13 +58,16 @@ header h1 b{color:var(--orange)}
 #map{position:relative;flex:1;min-height:320px;overflow:hidden;background:#1d2226;touch-action:none;cursor:grab}
 #map.drag{cursor:grabbing}
 #tiles,#over{position:absolute;inset:0}
-#tiles img{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none;filter:saturate(.85) brightness(.92)}
+#tiles img{position:absolute;width:256px;height:256px;user-select:none;-webkit-user-drag:none;filter:saturate(.85) brightness(.92);z-index:2}
+#tiles img.fond{z-index:1}
+#tiles{z-index:0}
 #over{pointer-events:none;width:100%;height:100%;overflow:visible}
 .ram{color:var(--muted);font-weight:600}
 #cars{position:absolute;inset:0;pointer-events:none;z-index:2}
-#cars .mk{position:absolute;min-width:40px;height:40px;margin:-20px 0 0 -20px;padding:0 6px;border-radius:20px;background:#3aa0ff;border:3px solid #fff;box-shadow:0 2px 8px #000a;display:grid;place-items:center;font:italic 800 15px/1 "Barlow Condensed",sans-serif;color:#111;pointer-events:auto;cursor:pointer;white-space:nowrap}
+#cars .mk{position:absolute;min-width:28px;height:28px;transform:translate(-50%,-50%);padding:0 4px;border-radius:14px;background:#3aa0ff;border:2px solid #fff;box-shadow:0 1px 5px #000a;display:grid;place-items:center;font:italic 800 13px/1 "Barlow Condensed",sans-serif;color:#111;pointer-events:auto;cursor:pointer;white-space:nowrap}
 #cars .mk.ss{background:var(--orange)}
 #cars .mk.vieux{background:#8a9399}
+#cars .mk[hidden]{display:none}
 #liste{overflow:auto;max-height:42vh;border-top:1px solid var(--line);padding:6px 10px 10px}
 #liste h2{font:italic 800 18px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:6px 4px 8px;color:var(--muted)}
 #liste a.eq{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}
@@ -78,7 +84,7 @@ header h1 b{color:var(--orange)}
 #liste a.eq small.fi{white-space:normal;overflow-wrap:anywhere}
 #liste{overflow-x:hidden}
 #liste p{color:var(--muted);margin:8px 4px}
-#car{position:absolute;min-width:44px;height:44px;margin:-22px 0 0 -22px;padding:0 6px;border-radius:22px;background:var(--orange);border:3px solid #fff;box-shadow:0 2px 8px #000a;display:grid;place-items:center;font:italic 800 16px/1 "Barlow Condensed",sans-serif;color:#111;pointer-events:none}
+#car{position:absolute;min-width:31px;height:31px;transform:translate(-50%,-50%);padding:0 5px;border-radius:16px;background:var(--orange);border:2px solid #fff;box-shadow:0 1px 6px #000a;display:grid;place-items:center;font:italic 800 14px/1 "Barlow Condensed",sans-serif;color:#111;pointer-events:none}
 #car[hidden]{display:none}
 #ctl{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:2}
 #ctl button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#171a1ce6;color:var(--fg);font:700 22px/1 Barlow,sans-serif;cursor:pointer}
@@ -113,6 +119,18 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
 #instHelp div{max-width:380px;padding:18px;border-radius:12px;background:var(--panel);border:2px solid var(--teal)}
 #instHelp p{margin:0 0 14px}
 #instHelp button{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--teal);color:#06121f;font:700 16px Barlow,sans-serif;cursor:pointer}
+/* v11 : sur le cell (pas un grand écran couché), la liste des équipes s'ouvre par l'onglet jaune à droite de la carte, comme la liste des SS dans RAM. */
+#eqTab{display:none}
+@media not all and (min-width:900px) and (orientation:landscape){
+#eqTab{position:absolute;right:0;top:calc(50% + 70px);transform:translateY(-50%);z-index:5;width:32px;min-height:96px;padding:10px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px 0 0 10px;background:var(--orange);color:#111;font:italic 800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:-2px 2px 8px #0008;transition:right .22s ease}
+#eqTab span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+#eqTab svg{flex:none;transition:transform .22s ease}
+#eqTab.open{right:min(330px,86%)}
+#eqTab.open svg{transform:rotate(180deg)}
+#eqTab[hidden]{display:none}
+#map>#liste{position:absolute;top:0;right:0;bottom:0;width:min(330px,86%);max-height:none;z-index:4;border-top:0;border-left:2px solid var(--orange);background:#0d0f10f0;touch-action:pan-y;overscroll-behavior:contain;cursor:auto;transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+#map>#liste.open{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s}
+}
 </style>
 </head>
 <body>
@@ -125,6 +143,7 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   <svg id="over" aria-hidden="true"><path id="trailL" fill="none" stroke="#3aa0ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".85" d=""/><path id="trailS" fill="none" stroke="#ffc21a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".95" d=""/></svg>
   <div id="car" hidden></div>
   <div id="cars"></div>
+  <button id="eqTab" type="button" hidden aria-expanded="false" aria-label="Ouvrir la liste des équipes"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="eqTabT">Équipes</span></button>
   <div id="ctl"><button id="zin" type="button" aria-label="Zoomer">+</button><button id="zout" type="button" aria-label="Dézoomer">−</button><button id="follow" type="button" class="on" aria-label="Suivre l'auto" title="Suivre l'auto">◎</button></div>
   <div id="empty">La position de l'auto s'affiche ici quand l'équipe active le suivi.</div>
   <div id="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
@@ -163,14 +182,23 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   const wx=(lon,zz)=>(lon+180)/360*256*2**zz;
   const wy=(lat,zz)=>{ const s=Math.sin(lat*Math.PI/180); return (.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**zz; };
   function center(lat,lon){ cx=wx(lon,z); cy=wy(lat,z); }
+  /* v11 : z peut être entre 2 niveaux : les tuiles du niveau le plus proche (tz) sont agrandies ou réduites (2^(z-tz)).
+     Les tuiles d'un autre niveau restent dessous (classe fond) tant que celles de tz ne sont pas toutes arrivées : pas de trou gris pendant le zoom. */
+  const TL=new Map(); let drawRaf=0;
+  function drawSoon(){ if(!drawRaf) drawRaf=requestAnimationFrame(()=>{ drawRaf=0; draw(); }); }
+  function placer(im,W,H){ const T=256*2**(z-(+im.dataset.z)), l=(+im.dataset.x)*T-cx+W/2, t=(+im.dataset.y)*T-cy+H/2;
+    im.style.left=Math.floor(l)+'px'; im.style.top=Math.floor(t)+'px'; im.style.width=im.style.height=(Math.ceil(T)+1)+'px';
+    return l<W&&l+T>0&&t<H&&t+T>0; }
   function draw(){
-    const W=map.clientWidth, H=map.clientHeight, n=2**z;
-    const x0=Math.floor((cx-W/2)/256), x1=Math.floor((cx+W/2)/256), y0=Math.floor((cy-H/2)/256), y1=Math.floor((cy+H/2)/256);
-    const want=new Set();
-    for(let ty=y0;ty<=y1;ty++) for(let tx=x0;tx<=x1;tx++){ if(ty<0||ty>=n) continue; const xx=((tx%n)+n)%n, k=`${z}/${xx}/${ty}`; want.add(k);
-      let im=tiles.querySelector(`img[data-k="${k}"]`); if(!im){ im=new Image(); im.alt=''; im.dataset.k=k; im.src=TILE(z,xx,ty); tiles.appendChild(im); }
-      im.style.left=Math.round(tx*256-cx+W/2)+'px'; im.style.top=Math.round(ty*256-cy+H/2)+'px'; }
-    [...tiles.children].forEach(im=>{ if(!want.has(im.dataset.k)) im.remove(); });
+    const W=map.clientWidth, H=map.clientHeight, tz=Math.max(4,Math.min(18,Math.round(z))), n=2**tz, T=256*2**(z-tz);
+    const x0=Math.floor((cx-W/2)/T), x1=Math.floor((cx+W/2)/T), y0=Math.floor((cy-H/2)/T), y1=Math.floor((cy+H/2)/T);
+    const want=new Set(); let prets=true;
+    for(let ty=y0;ty<=y1;ty++) for(let tx=x0;tx<=x1;tx++){ if(ty<0||ty>=n) continue; const xx=((tx%n)+n)%n, k=`${tz}/${tx}/${ty}`; want.add(k);
+      let im=TL.get(k); if(!im){ im=new Image(); im.alt=''; im.dataset.k=k; im.dataset.z=tz; im.dataset.x=tx; im.dataset.y=ty;
+        im.onload=im.onerror=()=>{ im.dataset.ok='1'; drawSoon(); }; im.src=TILE(tz,xx,ty); TL.set(k,im); tiles.appendChild(im); }
+      im.classList.remove('fond'); placer(im,W,H); if(!im.dataset.ok) prets=false; }
+    for(const [k,im] of TL){ if(want.has(k)) continue;
+      if(prets||!im.dataset.ok||Math.abs(+im.dataset.z-tz)>3||!placer(im,W,H)){ im.remove(); TL.delete(k); } else im.classList.add('fond'); }
     const sx=lon=>wx(lon,z)-cx+W/2, sy=lat=>wy(lat,z)-cy+H/2;
     /* Deux tracés : liaisons (s=0) en bleu, spéciales (s=1) en orange ; chaque bout part du point d'avant pour ne pas laisser de trou. */
     let dL='', dS='';
@@ -182,21 +210,33 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
     for(const m of $('cars').children){ m.hidden=!!(AUTO&&last&&m.dataset.a===AUTO); m.style.left=sx(+m.dataset.lon)+'px'; m.style.top=sy(+m.dataset.lat)+'px'; }
     $('empty').hidden=EQ.length>0||!!last;
   }
-  function zoomTo(nz,fx,fy){ nz=Math.max(4,Math.min(18,nz)); if(nz===z) return; const W=map.clientWidth,H=map.clientHeight; fx=fx??W/2; fy=fy??H/2;
-    const k=2**(nz-z), px=cx-W/2+fx, py=cy-H/2+fy; cx=px*k-fx+W/2; cy=py*k-fy+H/2; z=nz; draw(); }
+  /* v11 (Simon : « le zoom de la map est vraiment pas fluide ») : zoomAt change le zoom tout de suite (pincer) autour du point (fx, fy) ;
+     zoomTo glisse vers le zoom voulu en quelques images (boutons, molette, retour à un niveau entier après pincer). */
+  function zoomAt(nz,fx,fy){ nz=Math.max(4,Math.min(18,nz)); const W=map.clientWidth,H=map.clientHeight; fx=fx??W/2; fy=fy??H/2;
+    if(Math.abs(nz-z)>=1e-6){ const k=2**(nz-z), px=cx-W/2+fx, py=cy-H/2+fy; cx=px*k-fx+W/2; cy=py*k-fy+H/2; z=nz; } draw(); }
+  let zT=null, zF=[], zRaf=0;
+  function zoomTo(nz,fx,fy){ zT=Math.max(4,Math.min(18,nz)); zF=[fx,fy]; if(!zRaf) zRaf=requestAnimationFrame(zStep); }
+  function zStep(){ zRaf=0; if(zT==null) return; const d=zT-z; if(Math.abs(d)<0.01){ zoomAt(zT,zF[0],zF[1]); zT=null; return; }
+    zoomAt(z+d*0.3,zF[0],zF[1]); zRaf=requestAnimationFrame(zStep); }
   function setFollow(on){ follow=on; $('follow').classList.toggle('on',on); if(on) recenter(); }
   function recenter(){ if(!AUTO){ cadrer(); return; } const last=pts[pts.length-1]||(etat&&etat.lat!=null?[0,etat.lat,etat.lon]:null); if(last){ center(last[1],last[2]); } draw(); }
-  $('zin').onclick=()=>zoomTo(z+1); $('zout').onclick=()=>zoomTo(z-1); $('follow').onclick=()=>setFollow(true);
-  map.addEventListener('wheel',e=>{ e.preventDefault(); const r=map.getBoundingClientRect(); zoomTo(z+(e.deltaY<0?1:-1),e.clientX-r.left,e.clientY-r.top); },{passive:false});
+  $('zin').onclick=()=>zoomTo(Math.round(zT??z)+1); $('zout').onclick=()=>zoomTo(Math.round(zT??z)-1); $('follow').onclick=()=>setFollow(true);
+  /* v11 : la molette (un cran = un niveau) et le pavé tactile (en continu) glissent ; un niveau entier 0,25 s après le dernier mouvement. */
+  let wheelT=0;
+  map.addEventListener('wheel',e=>{ if(e.target.closest('#liste')) return; e.preventDefault(); const r=map.getBoundingClientRect(), fx=e.clientX-r.left, fy=e.clientY-r.top;
+    const dy=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*800:e.deltaY;
+    zoomTo((zT??z)-dy/100,fx,fy); clearTimeout(wheelT); wheelT=setTimeout(()=>zoomTo(Math.round(zT??z),fx,fy),250); },{passive:false});
   /* Glisser (1 doigt ou souris) et pincer (2 doigts). */
   const ptr=new Map(); let pinch=null;
-  map.addEventListener('pointerdown',e=>{ if(e.target.closest('#ctl')) return; map.setPointerCapture(e.pointerId); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); map.classList.add('drag');
-    if(ptr.size===2){ const [a,b]=[...ptr.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z}; } });
+  map.addEventListener('pointerdown',e=>{ if(e.target.closest('#ctl,#eqTab,#liste')) return; map.setPointerCapture(e.pointerId); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); map.classList.add('drag');
+    if(ptr.size===2){ const [a,b]=[...ptr.values()]; zT=null; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}; } });
   map.addEventListener('pointermove',e=>{ const p=ptr.get(e.pointerId); if(!p) return;
-    if(ptr.size===2&&pinch){ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); const [a,b]=[...ptr.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y); const r=map.getBoundingClientRect();
-      const nz=Math.round(pinch.z+Math.log2(d/pinch.d)); if(nz!==z) zoomTo(nz,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top); return; }
+    /* v11 : pincer en continu (avant : par niveau entier) ; la carte suit aussi le milieu des 2 doigts. */
+    if(ptr.size===2&&pinch){ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); const [a,b]=[...ptr.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y), mx=(a.x+b.x)/2, my=(a.y+b.y)/2, r=map.getBoundingClientRect();
+      cx-=mx-pinch.mx; cy-=my-pinch.my; pinch.mx=mx; pinch.my=my; dragAt=Date.now();
+      zoomAt(pinch.z+Math.log2(d/pinch.d),mx-r.left,my-r.top); return; }
     cx-=e.clientX-p.x; cy-=e.clientY-p.y; ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(follow) setFollow(false); dragAt=Date.now(); draw(); });
-  const up=e=>{ ptr.delete(e.pointerId); if(ptr.size<2) pinch=null; if(!ptr.size) map.classList.remove('drag'); };
+  const up=e=>{ ptr.delete(e.pointerId); if(ptr.size<2&&pinch){ const r=map.getBoundingClientRect(); zoomTo(Math.round(z),pinch.mx-r.left,pinch.my-r.top); pinch=null; } if(!ptr.size) map.classList.remove('drag'); };
   map.addEventListener('pointerup',up); map.addEventListener('pointercancel',up);
   addEventListener('resize',draw);
   const hm=t=>new Date(t*1000).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'});
@@ -244,10 +284,10 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
     pts=[]; since=0; lastSince=null; etat=null; err=''; vid=null; nomVu=''; vidUpd();
     const e=EQ.find(x=>x.auto===a); setNom(e?(e.nom||a):a, e?numEq(e):'');
     $('leg').style.display=''; follow=true; $('follow').classList.add('on'); $('follow').title="Suivre l'auto"; $('follow').setAttribute('aria-label',"Suivre l'auto");
-    if(e){ center(e.lat,e.lon); if(z<12) z=14; }
+    zT=null; if(e){ if(z<12) z=14; center(e.lat,e.lon); } if(!LARGE.matches) ouvrirListe(false);
     peindreListe(Date.now()/1000+srvSkew); draw(); $('chipT').textContent='Recherche…'; $('chip').className=''; $('info').textContent='';
     loop(); }
-  function cadrer(){ if(!EQ.length){ center(46.8,-71.5); z=Math.min(z,7); draw(); return; }
+  function cadrer(){ zT=null; if(!EQ.length){ center(46.8,-71.5); z=Math.min(z,7); draw(); return; }
     const W=map.clientWidth-90, H=map.clientHeight-90; let nz=14;
     for(;nz>4;nz--){ const xs=EQ.map(e=>wx(e.lon,nz)), ys=EQ.map(e=>wy(e.lat,nz)); if(Math.max(...xs)-Math.min(...xs)<=W&&Math.max(...ys)-Math.min(...ys)<=H) break; }
     z=nz; const xs=EQ.map(e=>wx(e.lon,z)), ys=EQ.map(e=>wy(e.lat,z)); cx=(Math.max(...xs)+Math.min(...xs))/2; cy=(Math.max(...ys)+Math.min(...ys))/2; draw(); }
@@ -255,6 +295,7 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   function peindreListe(now){
     const L=$('liste'), C=$('cars'); L.textContent=''; C.textContent='';
     const h=document.createElement('h2'); h.textContent=EQ.length?`Équipes en direct (${EQ.length})`:'Équipes en direct'; L.appendChild(h);
+    $('eqTabT').textContent=EQ.length?'Équipes · '+EQ.length:'Équipes';
     if(!EQ.length){ const p=document.createElement('p'); p.textContent='Aucune équipe n\u2019est suivie en direct en ce moment. Les équipes apparaissent ici pendant un rallye, quand leur suivi est actif.'; L.appendChild(p); }
     for(const e of EQ){ const age=now-(e.t||0), vieux=age>(e.st==='ss'?120:240), cl=vieux?'vieux':e.st==='ss'?'ss':'';
       const etatT=vieux?`Signal perdu · ${ago(age)}`:e.st==='ss'?`En spéciale · ${e.ss||'SS'}`:'En route';
@@ -284,6 +325,14 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   if(AUTO==='783'&&!SOLO()&&!Q.has('app')){ back.hidden=false; }
   /* v10 : toujours la page de toutes les équipes ; avec ?auto=, cette auto est déjà sélectionnée. */
   $('liste').hidden=false; $('empty').textContent='Aucune équipe en direct pour le moment.';
+  /* v11 (Simon : « la liste des autos en ligne, mets ça à droite dans un bouton, du même genre que les SS d'un GPX » ; sur le cell seulement) :
+     sur un petit écran, la liste passe dans la carte et s'ouvre par l'onglet jaune à droite ; sur un grand écran couché, la colonne de droite reste. */
+  const LARGE=matchMedia('(min-width:900px) and (orientation:landscape)'), LST=$('liste'), TAB=$('eqTab');
+  function ouvrirListe(o){ LST.classList.toggle('open',o); TAB.classList.toggle('open',o); TAB.setAttribute('aria-expanded',o?'true':'false'); TAB.setAttribute('aria-label',o?'Fermer la liste des équipes':'Ouvrir la liste des équipes'); }
+  function placerListe(){ if(LARGE.matches){ if(LST.parentNode!==$('main')) $('main').appendChild(LST); TAB.hidden=true; ouvrirListe(false); } else { if(LST.parentNode!==map) map.appendChild(LST); TAB.hidden=false; } drawSoon(); }
+  TAB.onclick=e=>{ e.stopPropagation(); ouvrirListe(!LST.classList.contains('open')); };
+  try{ LARGE.addEventListener('change',placerListe); }catch(e){ try{ LARGE.addListener(placerListe); }catch(e2){} }
+  placerListe();
   if(!AUTO){ $('nom').textContent=''; $('leg').style.display='none'; $('follow').title='Voir toutes les équipes'; $('follow').setAttribute('aria-label','Voir toutes les équipes'); }
   else setNom(AUTO==='783'?'#783':AUTO);
   center(46.8,-71.5); z=7; draw(); loopListe(); if(AUTO) loop(); setInterval(status,5000);
