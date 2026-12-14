@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAM · Tutoriel</title>
+<meta name="claude:search" content="Tutoriel vidéo de RAM (Rallye Assist Master), l'app de road book et de navigation pour le rallye routier. Une vidéo par fonction avec la liste des fonctions sur le côté : toucher une fonction fait sauter la vidéo à cet endroit. Thème sombre, noir et jaune, comme l'app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1012;--pan:#141c20;--line:#2a373c;--ink:#eef3f1;--mut:#9fb0b5;--acc:#ffc01e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<script>if(/[?&]app=1(&|$)/.test(location.search))document.documentElement.classList.add('inapp')</script>
+<style>
+header{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:18px max(16px,3vw) 10px}
+header h1{margin:0;font:800 34px/1.05 Saira,sans-serif}header h1 b{color:var(--acc)}
+header p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<header><h1>RAM · <b>Tutoriel</b></h1><p>Rallye Assist Master · R.A.M. Rallye Team #783</p></header>
+<style>
+main{display:grid;grid-template-columns:minmax(170px,300px) minmax(0,1fr);gap:18px;padding:6px max(16px,3vw) 28px;align-items:start}
+nav{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:8px;max-height:calc(100vh - 110px);overflow:auto;position:sticky;top:12px}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:600 16px/1.25 Saira,sans-serif;padding:9px 8px;border-radius:9px;cursor:pointer;min-height:44px}
+nav button:hover{background:#1c272c}nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+nav .ch{font-weight:800;font-size:17px;margin-top:4px}
+nav .ch i{flex:none;width:32px;height:32px;border-radius:50%;background:#253238;color:var(--acc);display:grid;place-items:center;font:800 16px Saira,Arial,sans-serif;font-style:normal}
+nav .ch small{margin-left:auto;color:var(--mut);font-weight:600;font-size:13px}
+nav .sb{padding-left:50px;font-weight:500;font-size:15px;color:#cdd8db;min-height:38px}
+nav .sb small{margin-left:auto;color:var(--mut);font-size:12px}
+nav .on{background:#2a2410}nav .ch.on i{background:var(--acc);color:#111}nav .sb.on{color:var(--acc);font-weight:700}
+.vid{background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.bar h2{margin:0 auto 0 0;font:700 22px/1.2 Saira,sans-serif}.bar h2 span{color:var(--acc)}
+.bar button{background:var(--pan);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:700 15px Saira,sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
+.bar button.go{background:var(--acc);color:#111;border-color:var(--acc)}
+.note{color:var(--mut);font-size:14px;margin:10px 2px 0}
+@media (max-width:560px){main{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none}main>section{order:-1}}
+.inapp header{display:none}.inapp main{padding-top:10px}@media (min-width:561px){.inapp nav{max-height:calc(100vh - 24px);top:10px}}
+</style>
+<main>
+<nav id="menu" aria-label="Fonctions de RAM"></nav>
+<section>
+<div class="vid"><video id="v" controls playsinline preload="metadata"></video></div>
+<div class="bar"><h2 id="cur"></h2><button id="prev" type="button">‹ Précédent</button><button id="next" class="go" type="button">Chapitre suivant ›</button></div>
+<p class="note">Rallye fictif et GPS simulé pour la démo. La vidéo n’a pas de son : les explications sont à l’écran. Les chapitres s’enchaînent tout seuls.</p>
+</section>
+</main>
+<script>
+{
+const C=[{"id": "ch1", "n": 1, "t": "Road book et compteurs", "d": 172, "s": [["Ouvrir un road book", 4.0], ["Le road book", 27.87], ["Les compteurs", 48.5], ["En roulant", 55.63], ["Recaler", 88.7], ["Modifier une case", 103.77], ["GPX et PDF", 122.4], ["Les vues", 141.67], ["Sur le cell", 151.23], ["Les sections", 159.17]]}, {"id": "ch2", "n": 2, "t": "Carte et navigation", "d": 145, "s": [["La carte", 4.0], ["Aller quelque part", 52.37], ["En navigation", 86.2], ["Planifier", 127.1]]}, {"id": "ch3", "n": 3, "t": "Copilote", "d": 148, "s": [["Le calcul des CH", 4.0], ["Le bandeau du CH", 35.53], ["Après une spéciale", 56.33], ["Compte à rebours", 93.57], ["Bips et textos", 111.17]]}, {"id": "ch4", "n": 4, "t": "Rek-I", "d": 136, "s": [["Rek-I", 4.0], ["Le cell du pilote", 26.77], ["En roulant", 48.5], ["La fin de la SS", 85.0], ["Corriger une note", 93.2], ["2e passage", 102.07]]}, {"id": "ch5", "n": 5, "t": "Caméra de la Rek-I", "d": 65, "s": [["Caméra de la Rek-I", 4.0]]}, {"id": "ch6", "n": 6, "t": "Course", "d": 86, "s": [["Course", 4.5], ["Pendant la SS", 35.33], ["La fin de la SS", 50.97], ["Revoir", 60.97]]}, {"id": "ch7", "n": 7, "t": "Walkie", "d": 83, "s": [["Walkie", 4.0], ["Dans le canal", 28.03], ["Parler", 35.97], ["Messages manqués", 52.53], ["Inviter le service", 60.83]]}, {"id": "ch8", "n": 8, "t": "Suivre l’auto et direct vidéo", "d": 136, "s": [["Suivre l’auto", 4.0], ["Direct vidéo", 62.87], ["GoPro par Bluetooth", 90.23]]}, {"id": "ch9", "n": 9, "t": "Tableau de bord", "d": 105, "s": [["Tableau de bord", 4.0]]}];
+const v=document.getElementById('v'), menu=document.getElementById('menu'), cur=document.getElementById('cur');
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+menu.innerHTML=C.map((c,i)=>`<button class="ch" data-c="${i}" data-t="0"><i>${c.n}</i><span>${esc(c.t)}</span><small>${mmss(c.d)}</small></button>`+
+  c.s.map(([t,at])=>`<button class="sb" data-c="${i}" data-t="${at}"><span>${esc(t)}</span><small>${mmss(at)}</small></button>`).join('')).join('');
+let ci=-1, auto=true;
+function load(i,t,play){ i=Math.max(0,Math.min(C.length-1,i)); if(i!==ci){ ci=i; v.src='videos/'+C[i].id+'.mp4'; }
+  const go=()=>{ try{ v.currentTime=t||0; }catch(e){} if(play) v.play().catch(()=>{}); };
+  if(v.readyState>=1) go(); else v.addEventListener('loadedmetadata',go,{once:true});
+  cur.innerHTML='<span>'+C[i].n+'.</span> '+esc(C[i].t); mark(); try{ history.replaceState(null,'','#'+C[i].id); }catch(e){} }
+function mark(){ const t=v.currentTime||0; let sub=-1; C[ci].s.forEach(([,at],k)=>{ if(t>=at-0.05) sub=k; });
+  menu.querySelectorAll('button').forEach(b=>{ const c=+b.dataset.c, on=c===ci&&(b.classList.contains('ch')?true:+b.dataset.t===(sub>=0?C[ci].s[sub][1]:-1)); b.classList.toggle('on',on); }); }
+menu.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; load(+b.dataset.c,+b.dataset.t,true); if(matchMedia('(max-width:560px)').matches) v.scrollIntoView({block:'start',behavior:'smooth'}); });
+v.addEventListener('timeupdate',mark);
+v.addEventListener('ended',()=>{ if(auto&&ci<C.length-1) load(ci+1,0,true); });
+document.getElementById('next').onclick=()=>load(ci+1,0,true);
+document.getElementById('prev').onclick=()=>load(ci-1,0,true);
+const h=(location.hash||'').slice(1), k=C.findIndex(c=>c.id===h);
+load(k>=0?k:0,0,false);
+}
+</script>
+</body></html>
