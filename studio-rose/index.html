@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Studio Rose's</title>
+<meta name="claude:search" content="Le Studio Rose's est une app de design d'ongles (nail art) pour iPhone. On choisit forme, longueur, couleurs, fini et motif, on importe une image sur l'ongle, on dessine au stylet et on place ses propres déco, ongle par ongle, sur une main dessinée ou sur la photo d'une vraie main. On garde ses designs et on les exporte en image, comme un essai virtuel de manucure.">
+<meta name="theme-color" content="#fde6ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#27131c" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Le Studio Rose's">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#2b1219;--mute:#7a5a66;--stage:#fde6ec;--card:#fff5f7;--line:#f1d5dd;--acc:#d3165c;--on:#fff;--sh:0 1px 2px rgba(70,10,30,.07),0 6px 18px rgba(70,10,30,.09)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#140a0e;--ink:#fbe7ee;--mute:#c4a3af;--stage:#27131c;--card:#1f1117;--line:#3b2330;--acc:#ff5e98;--on:#22070f;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#140a0e;--ink:#fbe7ee;--mute:#c4a3af;--stage:#27131c;--card:#1f1117;--line:#3b2330;--acc:#ff5e98;--on:#22070f;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,label{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+svg{display:block}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs id="gdefs"></defs>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-3.6-5.5 3.6z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<style>
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 6px) max(12px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));background:var(--stage)}
+h1{margin:0;font:400 26px/1.05 "DM Serif Display",Georgia,serif;white-space:nowrap}
+#dn{flex:1;padding-left:6px;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;padding:0}
+.ib:disabled{opacity:.3;cursor:default}
+</style>
+<div id="app">
+<header>
+<h1>Le Studio Rose's</h1>
+<span id="dn"></span>
+<button class="ib" id="bu" data-act="undo" aria-label="Annuler" title="Annuler"><svg class="ic"><use href="#i-undo"/></svg></button>
+<button class="ib" id="br" data-act="redo" aria-label="Rétablir" title="Rétablir"><svg class="ic"><use href="#i-redo"/></svg></button>
+</header>
+
+<style>
+main{display:grid;grid-template-rows:minmax(200px,48%) minmax(0,1fr);min-height:0}
+#stage{position:relative;background:var(--stage);min-height:0;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#art{position:absolute;inset:2px 8px 4px}
+#art svg{width:100%;height:100%;touch-action:manipulation}
+#stage.editing #art svg{touch-action:none}
+#art .fi{cursor:pointer}
+.vt{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:10px;display:flex;padding:3px;border-radius:12px;background:var(--bg);box-shadow:var(--sh)}
+.vt button{height:34px;padding:0 12px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:600;color:var(--mute)}
+.vt button.on{background:var(--ink);color:var(--bg)}
+.vt[hidden],#edo[hidden],#phe[hidden],#pho[hidden]{display:none}
+main.tall{grid-template-rows:minmax(200px,70%) minmax(0,1fr)}
+#phe{position:absolute;inset:0;display:grid;place-items:center;padding:16px 16px 56px}
+.phc{max-width:290px;padding:18px 16px;border-radius:18px;background:var(--bg);box-shadow:var(--sh);text-align:center}
+.phc p{margin:6px 0 14px;font-size:14px;color:var(--mute)}
+.phc .bt{width:100%}
+#pho{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.chip{position:relative;display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:17px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;box-shadow:var(--sh)}
+#edo{position:absolute;inset:0;pointer-events:none}
+#fch{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:10px;display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+#fch button{height:32px;padding:0 11px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--mute);text-align:left}
+#fch button.on{border-color:var(--acc);color:var(--acc)}
+#eok{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:10px;height:42px;padding:0 20px;border-radius:12px;border:0;background:var(--acc);color:var(--on);font-size:15px;font-weight:700;pointer-events:auto;box-shadow:var(--sh)}
+@media (min-width:760px){main{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.2fr) minmax(360px,1fr)}main.tall{grid-template-rows:minmax(0,1fr)}}
+</style>
+<main>
+<section id="stage" aria-label="Aperçu de la main">
+<div id="art"></div>
+<div id="phe" hidden><div class="phc"><b>Ta photo de main</b><p>Main à plat, vue de dessus, ongles bien visibles.</p><label class="bt pri bl">Importer une photo<input type="file" accept="image/*" id="fph1" class="vh"></label></div></div>
+<div id="pho" hidden><button class="chip" data-act="phplace">Placer les ongles</button><label class="chip">Changer la photo<input type="file" accept="image/*" id="fph2" class="vh"></label></div>
+<div class="vt" role="group" aria-label="Vue"><button data-act="view" data-v="main">Main</button><button data-act="view" data-v="plan">Gros plan</button><button data-act="view" data-v="photo">Photo</button></div>
+<div id="edo" hidden><div id="fch" role="group" aria-label="Ongles"></div><button id="eok" data-act="done">Terminé</button></div>
+</section>
+
+<style>
+#tools{display:flex;flex-direction:column;min-height:0;border-top:1px solid var(--line);background:var(--bg)}
+@media (min-width:760px){#tools{border-top:0;border-left:1px solid var(--line)}}
+#sb{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 0}
+#st{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sh{flex:1;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#all{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1.5px solid var(--acc);background:none;color:var(--acc);font-size:14px;font-weight:600}
+#tabs{display:flex;gap:2px;margin:2px 16px 0;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+#tabs button{flex:1 0 auto;height:38px;padding:0 4px;border:0;border-radius:10px;background:none;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+#tabs button.on{background:var(--bg);color:var(--ink);box-shadow:var(--sh)}
+#panel{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 16px 24px}
+#panel h3,.pn h3{margin:14px 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
+#panel h3 small{font-size:13px;font-weight:400}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px}
+h3+.grid,h3+.seg,h3+.mini,h3+.jc{margin-top:0!important}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt,.card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);font-size:13px;font-weight:500;line-height:1.15;text-align:center}
+.opt svg{width:100%;height:78px}
+.opt.on,.card.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.card{width:100%;padding:8px 8px 10px}
+.card svg{width:100%;height:84px;border-radius:10px;background:var(--stage)}
+.card span{font-weight:600;font-size:14px}
+.jw svg{height:46px;margin:6px 0 2px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-top:10px}
+.seg button{flex:1 1 0;min-height:40px;padding:4px 6px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:600;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:7px;line-height:1.15}
+.seg button.on{background:var(--acc);color:var(--on)}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 0 0 1.5px rgba(255,255,255,.7)}
+.pal,.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:10px}
+.pal.r1{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 10px;margin:0 -4px}
+.pal.r1 .sw{flex:0 0 40px}
+.sw{position:relative;aspect-ratio:1;min-height:40px;border:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);padding:0}
+.sw.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.15),0 0 0 3px var(--bg),0 0 0 5px var(--acc)}
+.pick{display:block;background:conic-gradient(#f43f5e,#f59e0b,#facc15,#22c55e,#06b6d4,#3b82f6,#a855f7,#f43f5e);overflow:hidden}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
+.cur{display:flex;align-items:baseline;gap:8px;margin:12px 0 10px;font-size:15px}
+.cur span{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.note,.hint{font-size:13px;color:var(--mute);margin:12px 0 0}
+.rg{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);margin-top:-2px}
+.link{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts.one{grid-template-columns:1fr}
+.bt2{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 10px;border-radius:14px;border:1.5px dashed var(--acc);background:var(--card);color:var(--acc);font-size:14px;font-weight:700;text-align:center;line-height:1.2}
+input[type=range]{display:block;width:100%;height:36px;margin:0;accent-color:var(--acc)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;padding:0;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:13px;font-weight:700;overflow:hidden}
+.tile svg{width:74%;height:74%}
+.tile.add{border:1.5px dashed var(--acc);color:var(--acc)}
+.chk{background-color:#fff;background-image:linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%),linear-gradient(45deg,#eee 25%,transparent 25%,transparent 75%,#eee 75%);background-size:14px 14px;background-position:0 0,7px 7px}
+.jc{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.jc button{width:38px;height:38px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.jc button.on,.jwh.on{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 0 0 3px var(--bg),0 0 0 5px var(--acc)}
+.jwh{position:relative;width:38px;height:38px;border-radius:50%;background:conic-gradient(#f43f5e,#f59e0b,#facc15,#22c55e,#06b6d4,#3b82f6,#a855f7,#f43f5e);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);overflow:hidden}
+.jwh::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff;pointer-events:none}
+.jwh input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
+@media (min-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.g2{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.mini{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}}
+</style>
+<section id="tools">
+<div id="sb"><span id="st">Les 5 ongles</span><span id="sh"></span><button id="all" data-act="all" hidden>Tous</button></div>
+<nav id="tabs" role="tablist" aria-label="Outils"></nav>
+<div id="panel" role="tabpanel"></div>
+</section>
+</main>
+
+<style>
+#bar{display:flex;gap:8px;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);background:var(--bg)}
+#bar button{flex:1 1 0;height:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:600;white-space:nowrap}
+#bar .ic{width:19px;height:19px;flex:none}
+#bar .pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+@media (max-width:360px){#bar .ic{display:none}}
+</style>
+<footer id="bar">
+<button class="pri" data-act="save"><svg class="ic"><use href="#i-save"/></svg>Enregistrer</button>
+<button data-act="export"><svg class="ic"><use href="#i-share"/></svg>Exporter</button>
+</footer>
+</div>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+#sheet[hidden]{display:none}
+#sheet .bk{position:absolute;inset:0;background:rgba(25,6,14,.45)}
+.pn{position:relative;width:100%;max-width:640px;max-height:90%;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;padding:4px 16px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+@media (min-width:760px){#sheet{justify-content:center}.pn{border-radius:22px;max-height:88%}}
+.ph{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:1;background:var(--bg);padding:8px 0}
+.ph h2{flex:1;margin:0;font:400 26px/1.1 "DM Serif Display",Georgia,serif}
+.gi{position:relative}
+.gi .card small{color:var(--mute);font-size:13px}
+.del{position:absolute;top:6px;right:6px;min-width:38px;height:38px;padding:0 10px;border-radius:10px;border:0;background:var(--bg);box-shadow:var(--sh);display:grid;place-items:center;color:var(--mute);font-size:13px;font-weight:600}
+.del.sm{top:4px;right:4px;min-width:30px;height:30px;padding:0 6px;font-size:12px}
+.del.sure{background:#c81e45;color:#fff}
+.del .ic{width:18px;height:18px}
+.del.sm .ic{width:15px;height:15px}
+.empty{text-align:center;padding:28px 8px;color:var(--mute)}
+.empty b{color:var(--ink)}
+.lb{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:6px 0}
+.in{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bt{flex:1 1 120px;min-height:48px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600}
+.bt.bl{position:relative;display:flex;align-items:center;justify-content:center;text-align:center}
+.bt.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.bt:disabled{opacity:.5;cursor:default}
+.ex{display:block;width:100%;max-width:400px;margin:4px auto 0;border-radius:14px;box-shadow:var(--sh);background:var(--stage);aspect-ratio:4/5}
+.dz{width:100%;max-width:340px;margin:4px auto 0;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.dz svg{width:100%;height:100%;touch-action:none}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+#pen{position:fixed;left:0;top:0;z-index:40;pointer-events:none}
+</style>
+<div id="sheet" hidden><div class="bk" data-act="close"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="ph"><h2 id="sht"></h2><button class="ib" data-act="close" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button></div><div id="shb"></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="pen" hidden aria-hidden="true"><svg width="160" height="160" viewBox="-80 -80 160 160"><g transform="rotate(-18)"><path d="M0 1L-5 19V80Q0 86 5 80V19Z" fill="#2b1219" fill-opacity=".88" stroke="#fff" stroke-width="1.4"/><path d="M0 1L-5 19H5Z" fill="#e7cfa5"/></g><circle id="pr" r="5" fill="none" stroke="#fff" stroke-width="2.4"/><circle id="pr2" r="4" stroke="#2b1219" stroke-width="1"/></svg></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const r1=x=>Math.round(x*10)/10,r3=x=>Math.round(x*1000)/1000;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return toHex(A.map((v,i)=>v+(B[i]-v)*t))};
+const W0='#ffffff',K0='#000000';
+const okHex=h=>typeof h==='string'&&/^#[0-9a-f]{6}$/i.test(h)?h.toLowerCase():null;
+const rng=a=>()=>{let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ob=a=>a.map(([id,n])=>({id,n}));
+const has=(a,id)=>a.some(x=>x.id===id);
+const rid=()=>Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,7);
+const num=(v,lo,hi,d)=>typeof v==='number'&&isFinite(v)?Math.max(lo,Math.min(hi,v)):d;
+const okSrc=s=>typeof s==='string'&&(/^idb:[A-Za-z0-9_-]{4,40}$/.test(s)||/^\/_blob\/[A-Za-z0-9._~-]{8,100}$/.test(s)||(s.length<4e6&&/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s)));
+const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,24}$/.test(v)?v:rid();
+const coarse=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+
+const SHAPES=ob([['carre','Carré'],['squoval','Carré arrondi'],['rond','Rond'],['ovale','Ovale'],['amande','Amande'],['ballerine','Ballerine'],['stiletto','Stiletto']]);
+const LENS=['Court','Moyen','Long','Très long'],FREE=[.16,.5,.9,1.35];
+const SKINS=[['Très clair','#f6dac7','#dcb196'],['Clair','#edc4a4','#cf9b76'],['Doré','#d8a67e','#b58058'],['Moyen','#c08a5f','#9a6640'],['Foncé','#8c5b3d','#6a4128'],['Très foncé','#5c3b29','#3f2719']].map(([n,c,s],id)=>({id,n,c,s}));
+const FINS=ob([['gloss','Brillant'],['mat','Mat'],['nacre','Nacré'],['glitter','Paillettes'],['chrome','Chrome'],['cateye','Œil de chat']]);
+const MOTS=ob([['uni','Uni'],['french','French'],['lune','Demi-lune'],['ombre','Ombré'],['baby','Baby boomer'],['marbre','Marbre'],['pois','Pois'],['rayures','Rayures'],['chevron','Chevron'],['damier','Damier'],['leo','Léopard'],['coeurs','Cœurs'],['fleurs','Fleurs'],['vagues','Vagues']]);
+const DECOS=ob([['none','Aucune'],['base','Strass base'],['pointe','Strass pointe'],['gros','Gros strass'],['perles','Perles'],['coeur','Cœur 3D'],['etoiles','Étoiles'],['or',"Feuille d'or"]]);
+const GEMS=ob([['cristal','Cristal'],['or','Or']]);
+const PAL=[['Lait','#f4ece4'],['Blanc','#ffffff'],['Rose voile','#f3cfd2'],['Nude rosé','#e3b5a4'],['Nude','#d4a185'],['Sable','#c9a27e'],['Caramel','#b07a4f'],['Rose bébé','#f6b9c9'],['Rose bonbon','#f27aa3'],['Rose vif','#e8407a'],['Fuchsia','#d1146f'],['Framboise','#b0124a'],['Corail','#ff6f5e'],['Pêche','#f9a98b'],['Rouge cerise','#c8102e'],['Rouge classique','#a3122a'],['Bordeaux','#6e0f24'],['Prune','#5a1a3d'],['Orange','#ff7a1a'],['Terracotta','#c0573b'],['Jaune beurre','#f6dd8a'],['Moutarde','#d4a017'],['Menthe','#a8e0c8'],['Sauge','#9bb49a'],['Vert sapin','#1f5a3f'],['Olive','#6f6a3a'],['Bleu ciel','#a9d2f0'],['Bleu roi','#2747b8'],['Bleu nuit','#1b2340'],['Sarcelle','#137c80'],['Lilas','#c8b3e5'],['Lavande','#a58fd6'],['Mauve','#8a5f8f'],['Chocolat','#4e2e22'],['Taupe','#8c7b70'],['Gris perle','#c9c7cc'],['Anthracite','#3a3a40'],['Noir','#121114'],['Or','#d4af37'],['Argent','#c0c4cc'],['Champagne','#e7cfa5'],['Bronze','#a0673a']];
+const FING=[{n:'Pouce',bx:128,by:446,a:-25,fw:62,L:168,th:true},{n:'Index',bx:150,by:330,a:-9,fw:53,L:212},{n:'Majeur',bx:203,by:318,a:-1,fw:55,L:236},{n:'Annulaire',bx:255,by:326,a:7,fw:51,L:216},{n:'Auriculaire',bx:304,by:350,a:16,fw:43,L:166}];
+const FSH=['Pouce','Index','Majeur','Annul.','Auric.'];
+const PALM='M124 318C121 340 116 358 109 380C103 402 99 430 97 470L362 470C357 430 349 396 340 368C334 352 328 340 318 330C300 312 282 306 262 303C222 298 168 300 124 318Z';
+const FPROF=[[.4,.44],[.62,.465],[1.2,.475],[1.75,.45],[2.55,.51],[3.3,.485]],TPROF=[[.4,.45],[.64,.48],[1.25,.5],[1.9,.53],[2.6,.57]];
+function fingerPath(fw,L,th){
+  const pr=(th?TPROF:FPROF).filter(([d])=>d*fw<L*.82),r=pr[0][1]*fw,yA=-(L-pr[0][0]*fw),hb=(th?.58:.5)*fw,R=[[hb,40],[hb,Math.min(-4,-L*.04)]];
+  for(let k=pr.length-1;k>=1;k--)R.push([pr[k][1]*fw,-(L-pr[k][0]*fw)]);
+  R.push([r,yA]);
+  const cr=q=>{let d='';for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],e=q[Math.min(q.length-1,i+2)];d+=`C${r1(b[0]+(c[0]-a[0])/6)} ${r1(b[1]+(c[1]-a[1])/6)} ${r1(c[0]-(e[0]-b[0])/6)} ${r1(c[1]-(e[1]-b[1])/6)} ${r1(c[0])} ${r1(c[1])}`}return d};
+  const h=yA+L;
+  return`M${r1(R[0][0])} ${r1(R[0][1])}${cr(R)}C${r1(r)} ${r1(yA-h*.62)} ${r1(r*.56)} ${r1(-L)} 0 ${r1(-L)}C${r1(-r*.56)} ${r1(-L)} ${r1(-r)} ${r1(yA-h*.62)} ${r1(-r)} ${r1(yA)}${cr(R.map(([x,y])=>[-x,y]).reverse())}Z`;
+}
+const crease=(y,v,m,sh,hl)=>{let t='',u='';for(let j=0;j<m;j++){const c=j-(m-1)/2,yy=y+c*2.7,vv=v*(1-Math.abs(c)*.2),bw=2+j*.35,of=(j%2?1:-1)*v*.07;t+=`M${r1(of-vv)} ${r1(yy)}Q${r1(of)} ${r1(yy-bw)} ${r1(of+vv)} ${r1(yy)}`;u+=`M${r1(of-vv*.75)} ${r1(yy+1)}Q${r1(of)} ${r1(yy+1-bw)} ${r1(of+vv*.75)} ${r1(yy+1)}`}return`<path d="${t}" stroke="${sh}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".5"/><path d="${u}" stroke="${hl}" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".45"/>`};
+const HEART='M0 .3C-.1 .2-.5-.05-.5-.3C-.5-.55-.15-.6 0-.38C.15-.6 .5-.55 .5-.3C.5-.05 .1 .2 0 .3Z';
+const TABS=[['crea','Mes créations'],['forme','Forme'],['couleur','Couleur'],['fini','Fini'],['motif','Motif'],['deco','Déco']];
+const JC={cristal:['#ffffff','#dfe8f2','#8da3b9'],or:['#fff3c4','#e6bf55','#996d15'],argent:['#ffffff','#c9d0d8','#7d8894'],rose:['#ffe3ee','#f58ab3','#b8336c'],rouge:['#ffd6d6','#e0263c','#7d0a19'],bleu:['#dcecff','#3d7be0','#16367a'],vert:['#d9f7e6','#1fa463','#0b5a33'],violet:['#efe0ff','#9b5de5','#4b1d8a'],noir:['#9a9aa2','#3a3a42','#0d0d10']};
+const JCN={cristal:'Cristal',or:'Or',argent:'Argent',rose:'Rose',rouge:'Rouge',bleu:'Bleu',vert:'Vert',violet:'Violet',noir:'Noir'};
+const hasJ=c=>typeof c==='string'&&Object.prototype.hasOwnProperty.call(JC,c);
+const JT=['gem','pearl','star','heart'],JTN={gem:'Strass',pearl:'Perle',star:'Étoile',heart:'Cœur'};
+const PW=[.012,.025,.045,.08],PWN=['Fin','Moyen','Gros','Très gros'],OFF={x:-18,y:-56};
+
+const N=(c1,o)=>Object.assign({c1,c2:'#ffffff',fin:'gloss',mot:'uni',deco:'none'},o||{});
+const PS=(n,shape,len,gem,base,acc)=>({n,d:{shape,len,skin:1,gem,nails:[0,1,2,3,4].map(i=>Object.assign({},base,(acc||{})[i]||{}))}});
+const PRE=[
+PS('Rouge et or des Fêtes','amande',1,'or',N('#c8102e',{c2:'#d4af37'}),{3:{c1:'#d4af37',fin:'glitter',deco:'base'}}),
+PS('French classique','squoval',1,'cristal',N('#f3cfd2',{mot:'french'})),
+PS('Nude chic','amande',2,'or',N('#d4a185'),{3:{c1:'#e7cfa5',fin:'chrome'}}),
+PS('Ombré rose','ballerine',2,'cristal',N('#f6b9c9',{c2:'#e8407a',mot:'ombre',fin:'nacre'})),
+PS('Marbre blanc','squoval',1,'or',N('#f4ece4',{c2:'#8c8a94',mot:'marbre'}),{3:{deco:'or'}}),
+PS('Chrome argent','amande',2,'cristal',N('#c0c4cc',{fin:'chrome'})),
+PS('Œil de chat','amande',2,'cristal',N('#6e0f24',{fin:'cateye'})),
+PS('Baby boomer','amande',1,'cristal',N('#e3b5a4',{mot:'baby'})),
+PS('Pois rétro','rond',0,'cristal',N('#c8102e'),{1:{mot:'pois'},3:{mot:'pois'}}),
+PS('Lilas fleuri','ovale',1,'cristal',N('#c8b3e5',{fin:'mat'}),{3:{mot:'fleurs'}}),
+PS('Noir et strass','stiletto',3,'cristal',N('#121114',{fin:'mat'}),{3:{fin:'gloss',deco:'gros'}}),
+PS('Léopard','amande',2,'or',N('#c9a27e',{c2:'#2b1a12',mot:'leo'}),{3:{c1:'#2b1a12',mot:'uni'}}),
+PS('Damier pastel','squoval',1,'cristal',N('#a9d2f0',{mot:'damier'})),
+PS('Vagues 70','ballerine',2,'or',N('#f4ece4',{c2:'#ff7a1a',mot:'vagues'}),{1:{c2:'#c0573b'},3:{c2:'#d4a017'}})
+];
+
+/* ---------- validation ---------- */
+function cleanStrokes(a,max){
+  if(!Array.isArray(a))return[];
+  const out=[];
+  for(const s of a.slice(0,max)){
+    if(!s||!okHex(s.c)||!Array.isArray(s.p))continue;
+    const p=s.p.slice(0,6000).map(v=>Math.round(num(v,-9999,9999,0)));
+    if(p.length%2)p.pop();
+    if(p.length<2)continue;
+    out.push({i:okId(s.i),c:okHex(s.c),w:num(s.w,.002,.6,.03),p});
+  }
+  return out;
+}
+const cleanTx=t=>t&&typeof t==='object'&&okSrc(t.src)?{src:t.src,a:num(t.a,.05,20,1),x:num(t.x,-3,3,0),y:num(t.y,-6,3,-.7),s:num(t.s,.1,10,1.2),r:num(t.r,-360,360,0)}:null;
+function cleanSt(a){
+  if(!Array.isArray(a))return[];
+  const out=[];
+  for(const s of a.slice(0,40)){
+    if(!s||typeof s!=='object')continue;
+    const b={i:okId(s.i),x:num(s.x,-3,3,0),y:num(s.y,-6,3,-.6),s:num(s.s,.03,4,.25),r:num(s.r,-360,360,0),a:num(s.a,.05,20,1)};
+    if(s.k==='j'&&JT.includes(s.t)){b.k='j';b.t=s.t;b.c=hasJ(s.c)?s.c:(okHex(s.c)||'cristal');b.a=1}
+    else if(s.k==='i'&&okSrc(s.src)){b.k='i';b.src=s.src}
+    else if(s.k==='d'){b.k='d';b.dr=cleanStrokes(s.dr,200);if(!b.dr.length)continue}
+    else continue;
+    out.push(b);
+  }
+  return out;
+}
+function defAnchors(a){return FING.map(F=>{const w=F.fw*.74,d=F.L-F.fw*.12-w*.95,ra=F.a*Math.PI/180,x=F.bx+Math.sin(ra)*d,y=F.by-Math.cos(ra)*d;return{x:r3(.1+.8*(x-30)/340),y:r3(a*(.14+.55*(y-30)/300)),s:r3(w*.8/340),r:F.a}})}
+function cleanPh(p){
+  if(!p||typeof p!=='object'||!okSrc(p.src))return null;
+  const a=num(p.a,.2,5,1.33),an=Array.isArray(p.an)&&p.an.length===5?p.an.map(q=>({x:num(q&&q.x,0,1,.5),y:num(q&&q.y,0,a,a*.4),s:num(q&&q.s,.01,.45,.08),r:num(q&&q.r,-360,360,0)})):defAnchors(a);
+  return{src:p.src,a,an};
+}
+function clean(d){
+  const o={shape:'amande',ln:.5,ar:0,fi:0,lg:1,skin:1,gem:'cristal',nails:[0,1,2,3,4].map(()=>N('#c8102e'))};
+  if(!d||typeof d!=='object')return o;
+  if(has(SHAPES,d.shape))o.shape=d.shape;
+  o.ln=typeof d.ln==='number'?num(d.ln,.1,1.6,.5):[0,1,2,3].includes(d.len)?FREE[d.len]:.5;o.ar=num(d.ar,-1,1,0);o.fi=num(d.fi,-1,1,0);o.lg=num(d.lg,.8,1.15,1);
+  if(Number.isInteger(d.skin)&&SKINS[d.skin])o.skin=d.skin;
+  if(has(GEMS,d.gem))o.gem=d.gem;
+  if(Array.isArray(d.nails))o.nails=o.nails.map((n,i)=>{
+    const s=d.nails[i]||{},r={c1:okHex(s.c1)||n.c1,c2:okHex(s.c2)||n.c2,fin:has(FINS,s.fin)?s.fin:n.fin,mot:has(MOTS,s.mot)?s.mot:n.mot,deco:has(DECOS,s.deco)?s.deco:n.deco};
+    if(typeof s.ms==='number')r.ms=num(s.ms,.4,2.5,1);if(typeof s.mr==='number')r.mr=num(s.mr,-180,180,0);
+    const t=cleanTx(s.tx);if(t)r.tx=t;
+    const dr=cleanStrokes(s.dr,300);if(dr.length)r.dr=dr;
+    const st=cleanSt(s.st);if(st.length)r.st=st;
+    return r;
+  });
+  const ph=cleanPh(d.ph);if(ph)o.ph=ph;
+  return o;
+}
+
+/* ---------- dessin des ongles ---------- */
+const geo=(fw,d)=>{const w0=fw*.74;return{w:w0*(d.lg||1),b:w0*.95,H:w0*(.95+d.ln)}};
+const shp=d=>({shape:d.shape,ar:d.ar||0,fi:d.fi||0});
+const hRel=d=>(.95+d.ln)/(d.lg||1);
+const lenName=v=>v<.33?'Court':v<.7?'Moyen':v<1.12?'Long':'Très long';
+const smile=(w,b,H)=>Math.max(-b+w*.06,-H+w*.3);
+function nailPath(sp,w,H){
+  const sh=sp.shape,ar=sp.ar||0,fi=sp.fi||0,hw=w/2,k=w*.28,c=k/3,T=-H,P=(x,y)=>r1(x)+' '+r1(y),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let d='M'+P(-hw,-k);
+  if(sh==='carre'||sh==='squoval'){const tw=hw*cl(1-.3*fi,.45,1.18),q=sh==='carre'?w*cl(.07+.2*ar,.005,.3):Math.min(w*cl(.32+.2*ar,.08,.55),(H-k)*.5,tw*.98);d+='L'+P(-tw,T+q)+'Q'+P(-tw,T)+' '+P(-tw+q,T)+'L'+P(tw-q,T)+'Q'+P(tw,T)+' '+P(tw,T+q)}
+  else if(sh==='rond'||sh==='ovale'){const tw=hw*cl(1-.3*fi,.45,1.18),ry=sh==='rond'?Math.min(H-k,cl(tw*(1+.5*ar),tw*.35,tw*1.6)):Math.min(cl(tw*1.65*(1+.35*ar),tw*.5,tw*3),(H-k)*.8);d+='L'+P(-tw,T+ry)+'A'+P(tw,ry)+' 0 0 1 '+P(tw,T+ry)}
+  else if(sh==='ballerine'){const y1=-(k+(H-k)*cl(.32-.12*fi,.12,.6)),tw=hw*cl(.56*(1-.45*fi),.18,.95),q=w*cl(.07+.12*ar,.005,.2);d+='L'+P(-hw,y1)+'L'+P(-tw,T+q)+'Q'+P(-tw,T)+' '+P(-tw+q,T)+'L'+P(tw-q,T)+'Q'+P(tw,T)+' '+P(tw,T+q)+'L'+P(hw,y1)}
+  else{const st=sh==='stiletto',y1=-(k+(H-k)*cl((st?.2:.3)-.15*fi,.05,.6)),dd=H+y1,cy=y1-dd*(st?.38:.5),cx=st?hw*cl(.1*(1+3*ar),.01,.6):hw*cl(.46*(1+ar),.04,.95),cy2=st?T+dd*.1*(1-ar*.5):T;d+='L'+P(-hw,y1)+'C'+P(-hw,cy)+' '+P(-cx,cy2)+' '+P(0,T)+'C'+P(cx,cy2)+' '+P(hw,cy)+' '+P(hw,y1)}
+  return d+'L'+P(hw,-k)+'C'+P(hw,c)+' '+P(-hw,c)+' '+P(-hw,-k)+'Z';
+}
+const commonDefs=p=>`<radialGradient id="${p}gc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e3edf7"/><stop offset="1" stop-color="#8ba2ba"/></radialGradient><radialGradient id="${p}go" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff5cf"/><stop offset=".5" stop-color="#e8c257"/><stop offset="1" stop-color="#9b6f17"/></radialGradient><radialGradient id="${p}pe" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f3ebe4"/><stop offset="1" stop-color="#c7b9ad"/></radialGradient><linearGradient id="${p}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdecaa"/><stop offset=".5" stop-color="#d4a227"/><stop offset="1" stop-color="#f6d873"/></linearGradient><linearGradient id="${p}sv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#a9b3bf"/><stop offset="1" stop-color="#edf1f5"/></linearGradient>`;
+const jgrad=(p,k,l,m,d)=>`<radialGradient id="${p}J${k}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></radialGradient><radialGradient id="${p}P${k}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${mix(m,W0,.55)}"/><stop offset="1" stop-color="${mix(d,W0,.35)}"/></radialGradient><linearGradient id="${p}M${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${m}"/><stop offset="1" stop-color="${mix(l,m,.5)}"/></linearGradient>`;
+const jewelDefs=p=>Object.keys(JC).map(k=>{const[l,m,d]=JC[k];return jgrad(p,k,l,m,d)}).join('');
+const tone=sk=>({sh:mix(sk.s,'#9c3a26',.2),hl:mix(sk.c,W0,.55)});
+const skinDefs=(p,sk)=>{const{sh,hl}=tone(sk);return`<linearGradient id="${p}fg" x1="0" x2="1"><stop offset="0" stop-color="${sh}" stop-opacity=".9"/><stop offset=".08" stop-color="${sh}" stop-opacity=".5"/><stop offset=".22" stop-color="${sh}" stop-opacity=".06"/><stop offset=".34" stop-color="${hl}" stop-opacity=".42"/><stop offset=".47" stop-color="${hl}" stop-opacity=".1"/><stop offset=".66" stop-color="${sh}" stop-opacity=".1"/><stop offset=".86" stop-color="${sh}" stop-opacity=".48"/><stop offset="1" stop-color="${sh}" stop-opacity=".92"/></linearGradient><filter id="${p}cs" x="-30%" y="-10%" width="160%" height="130%"><feGaussianBlur stdDeviation="3.2"/></filter><linearGradient id="${p}fv" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#fff"/><stop offset=".92" stop-color="#000"/></linearGradient><mask id="${p}fm" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#${p}fv)"/></mask><radialGradient id="${p}tp" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#e0604f" stop-opacity=".2"/><stop offset="1" stop-color="#e0604f" stop-opacity="0"/></radialGradient><radialGradient id="${p}kn"><stop offset="0" stop-color="${hl}" stop-opacity=".42"/><stop offset="1" stop-color="${hl}" stop-opacity="0"/></radialGradient><radialGradient id="${p}ko"><stop offset="0" stop-color="${sh}" stop-opacity=".3"/><stop offset="1" stop-color="${sh}" stop-opacity="0"/></radialGradient><linearGradient id="${p}pg" x1="0" x2="1"><stop offset="0" stop-color="${sh}" stop-opacity=".85"/><stop offset=".22" stop-color="${sh}" stop-opacity="0"/><stop offset=".45" stop-color="${hl}" stop-opacity=".1"/><stop offset=".78" stop-color="${sh}" stop-opacity="0"/><stop offset="1" stop-color="${sh}" stop-opacity=".88"/></linearGradient><linearGradient id="${p}pv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}" stop-opacity=".12"/><stop offset=".45" stop-color="${hl}" stop-opacity="0"/><stop offset="1" stop-color="${sh}" stop-opacity=".22"/></linearGradient>`};
+
+function motif(n,w,b,H,u,seed){
+  const hw=w/2,T=-H,k=w*.28,c1=n.c1,c2=n.c2,R=rng(seed*101+7),sd=w*.2,ms=n.ms||1,mr=n.mr||0,cy=-H/2,Rc=Math.hypot(hw,H/2)/ms*1.1+w*.1,PT=`translate(0 ${r1(cy)}) rotate(${r1(mr)}) scale(${r3(ms)})`;
+  let d='',s='';
+  const rot=(x,y)=>mr?` transform="rotate(${r1(mr)} ${r1(x)} ${r1(y)})"`:'',sc=y=>T+(y-T)*ms,W2=r1(2*w),TT=r1(T-2*w);
+  switch(n.mot){
+    case 'french':{const ys=sc(smile(w,b,H)),dd=sd*Math.min(ms,1);s=`<path d="M${-W2} ${r1(ys-dd)}L${r1(-hw-1)} ${r1(ys-dd)}Q0 ${r1(ys+dd)} ${r1(hw+1)} ${r1(ys-dd)}L${W2} ${r1(ys-dd)}L${W2} ${TT}L${-W2} ${TT}Z" fill="${c2}"${rot(0,ys)}/>`;break}
+    case 'chevron':{const ys=smile(w,b,H),a=sc(ys-w*.5),p=sc(ys+w*.06),ex=p+(a-p)*(2*w/(hw+1));s=`<path d="M${-W2} ${r1(ex)}L0 ${r1(p)}L${W2} ${r1(ex)}L${W2} ${TT}L${-W2} ${TT}Z" fill="${c2}"${rot(0,p)}/>`;break}
+    case 'lune':s=`<ellipse cx="0" cy="${r1(-k*.2)}" rx="${r1(hw*.8*ms)}" ry="${r1(w*.38*ms)}" fill="${c2}"${rot(0,-k*.2)}/>`;break;
+    case 'baby':{const e=Math.min(.98,.3+.5*ms),mm=Math.max(.06,Math.min(e-.05,.3*ms));d=`<linearGradient id="${u}b" gradientUnits="userSpaceOnUse" x1="0" y1="${r1(T)}" x2="0" y2="0"${mr?` gradientTransform="rotate(${r1(mr)} 0 ${r1(cy)})"`:''}><stop offset=".05" stop-color="${c2}"/><stop offset="${r3(mm)}" stop-color="${c2}" stop-opacity=".9"/><stop offset="${r3(e)}" stop-color="${c2}" stop-opacity="0"/></linearGradient>`;s=`<rect x="${-W2}" y="${TT}" width="${r1(4*w)}" height="${r1(H+4*w)}" fill="url(#${u}b)"/>`;break}
+    case 'marbre':{let g=`<path d="M${r1(-Rc*.9)} ${r1(Rc*.7)}C${r1(-Rc*.2)} ${r1(Rc*.2)} ${r1(Rc*.1)} ${r1(-Rc*.2)} ${r1(Rc*.9)} ${r1(-Rc*.8)}" stroke="${c2}" stroke-opacity=".13" stroke-width="${r1(w*.3)}" fill="none"/>`;const nv=Math.max(4,Math.round(4*Rc/(H*.55)));
+      for(let j=0;j<nv;j++){const x0=(R()-.5)*Rc*1.6,x3=(R()-.5)*Rc*1.6,x1=x0+(R()-.5)*w*1.4,x2=x3+(R()-.5)*w*1.4,y1=Rc*(.4-R()*.4),y2=-Rc*(.2+R()*.4);g+=`<path d="M${r1(x0)} ${r1(Rc)}C${r1(x1)} ${r1(y1)} ${r1(x2)} ${r1(y2)} ${r1(x3)} ${r1(-Rc)}" stroke="${c2}" stroke-width="${r1(w*(.012+R()*.045))}" stroke-opacity="${(.45+R()*.5).toFixed(2)}" fill="none" stroke-linecap="round"/>`}
+      s=`<g transform="${PT}">${g}</g>`;break}
+    case 'pois':{const sp=w*.3,rr=r1(w*.065);let g='',row=0;for(let y=-Rc;y<=Rc;y+=sp*.85,row++)for(let x=-Rc+(row%2?sp/2:0);x<=Rc;x+=sp)g+=`<circle cx="${r1(x)}" cy="${r1(y)}" r="${rr}"/>`;s=`<g transform="${PT}" fill="${c2}">${g}</g>`;break}
+    case 'rayures':{const sp=w*.24;let g='';for(let x=-Rc;x<=Rc;x+=sp)g+=`<rect x="${r1(x)}" y="${r1(-Rc)}" width="${r1(w*.07)}" height="${r1(2*Rc)}"/>`;s=`<g transform="${PT} rotate(-28)" fill="${c2}">${g}</g>`;break}
+    case 'damier':{const sp=w*.25,M=Math.ceil(Rc/sp);let g='';for(let i=-M;i<M;i++)for(let j=-M;j<M;j++)if(((i+j)%2+2)%2===0)g+=`<rect x="${r1(i*sp)}" y="${r1(j*sp)}" width="${r1(sp+.3)}" height="${r1(sp+.3)}"/>`;s=`<g transform="${PT}" fill="${c2}">${g}</g>`;break}
+    case 'leo':{const mid=mix(c1,c2,.38),m=Math.min(70,Math.round((H/w*4+3)*(4*Rc*Rc)/(w*H)));
+      const arc=(ox,oy,t1,t2)=>{const a=t1*Math.PI/180,e=t2*Math.PI/180;return`M${r1(ox*Math.cos(a))} ${r1(oy*Math.sin(a))}A${r1(ox)} ${r1(oy)} 0 0 1 ${r1(ox*Math.cos(e))} ${r1(oy*Math.sin(e))}`};
+      let g='';for(let j=0;j<m;j++){const x=(R()-.5)*2*Rc,y=(R()-.5)*2*Rc,a=Math.round(R()*180),rx=w*(.06+R()*.05),ry=rx*(.65+R()*.3),ox=rx*1.5,oy=ry*1.6;
+        g+=`<g transform="translate(${r1(x)} ${r1(y)}) rotate(${a})"><ellipse rx="${r1(rx)}" ry="${r1(ry)}" fill="${mid}"/><path d="${arc(ox,oy,200,290)}${arc(ox,oy,320,400)}${arc(ox,oy,70,150)}" stroke="${c2}" stroke-width="${r1(w*.045)}" fill="none" stroke-linecap="round"/></g>`}
+      s=`<g transform="${PT}">${g}</g>`;break}
+    case 'coeurs':{const h=(x,y,z)=>`<path d="${HEART}" transform="translate(${r1(x)} ${r1(y-cy+z*.15)}) scale(${r1(z)})"/>`;s=`<g transform="${PT}" fill="${c2}">${h(0,-H*.48,w*.5)}${h(-hw*.42,T+w*.42,w*.22)}${h(hw*.42,-w*.32,w*.18)}</g>`;break}
+    case 'fleurs':{const fl=(x,y,z)=>{let p='';for(let q=0;q<5;q++)p+=`<ellipse cy="${r1(-z*.42)}" rx="${r1(z*.23)}" ry="${r1(z*.4)}" transform="rotate(${q*72})"/>`;return`<g transform="translate(${r1(x)} ${r1(y-cy)})"><g fill="${c2}" stroke="${mix(c2,K0,.2)}" stroke-width="${r1(z*.02)}">${p}</g><circle r="${r1(z*.2)}" fill="#f4c04e"/></g>`};s=`<g transform="${PT}">${fl(-hw*.12,-H*.42,w*.62)}${fl(hw*.42,T+w*.38,w*.32)}</g>`;break}
+    case 'vagues':{const c3=mix(c2,c1,.45),st=H*.28;let g='',j=0;for(let y0=-Rc;y0<=Rc;y0+=st,j++){const pts=[];for(let x=-Rc;x<=Rc+.1;x+=w*.2)pts.push(x,y0+w*.35*Math.sin(x/(w*.45)+j*.9));g+=`<path d="${sPath(pts)}" stroke="${j%3===1?c3:c2}" stroke-width="${r1(w*[.11,.08,.06][j%3])}" fill="none" stroke-linecap="round"/>`}s=`<g transform="${PT}">${g}</g>`;break}
+  }
+  return{d,s};
+}
+function finish(n,w,b,H,u,seed){
+  const hw=w/2,T=-H,k=w*.28,c1=n.c1;let d='',s='';
+  const rect=f=>`<rect x="${r1(-w)}" y="${r1(T-2)}" width="${r1(w*2)}" height="${r1(H+w)}" fill="${f}"/>`;
+  const vol=a=>{d+=`<linearGradient id="${u}v" gradientUnits="userSpaceOnUse" x1="${r1(-hw)}" y1="0" x2="${r1(hw)}" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="${a}"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${a}"/></linearGradient>`;s+=rect(`url(#${u}v)`)};
+  const hi=o=>{s+=`<path d="M${r1(-hw*.5)} ${r1(-k*1.3)}C${r1(-hw*.72)} ${r1(-H*.42)} ${r1(-hw*.6)} ${r1(-H*.72)} ${r1(-hw*.26)} ${r1(T+w*.2)}" stroke="#fff" stroke-opacity="${o}" stroke-width="${r1(w*.1)}" stroke-linecap="round" fill="none"/><ellipse cx="${r1(hw*.32)}" cy="${r1(T+w*.34)}" rx="${r1(w*.05)}" ry="${r1(w*.09)}" fill="#fff" opacity="${(o*.75).toFixed(2)}"/>`};
+  switch(n.fin){
+    case 'mat':vol(.16);s+=`<rect x="${r1(-w)}" y="${r1(T-2)}" width="${r1(w*2)}" height="${r1(H+w)}" fill="#fff" opacity=".07"/>`;break;
+    case 'nacre':d+=`<linearGradient id="${u}n" gradientUnits="userSpaceOnUse" x1="${r1(-hw)}" y1="0" x2="${r1(hw)}" y2="${r1(T)}"><stop offset=".1" stop-color="#ffd3ef" stop-opacity="0"/><stop offset=".35" stop-color="#ffd3ef" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity=".45"/><stop offset=".75" stop-color="#c6efff" stop-opacity=".3"/><stop offset=".95" stop-color="#c6efff" stop-opacity="0"/></linearGradient>`;s+=rect(`url(#${u}n)`);vol(.27);hi(.55);break;
+    case 'glitter':{const R=rng(seed*31+3),cs=[mix(c1,W0,.6),W0,mix(c1,K0,.35),mix(c1,W0,.3)],m=Math.min(130,Math.round(w*H/16));let g='';for(let j=0;j<m;j++)g+=`<circle cx="${r1((R()-.5)*w)}" cy="${r1(-R()*H)}" r="${r1(w*(.012+R()*.028))}" fill="${cs[j%4]}"/>`;s+=`<g opacity=".95">${g}</g>`;vol(.28);hi(.6);break}
+    case 'chrome':vol(.22);s+=`<path d="M${r1(-hw*.38)} ${r1(-k*1.4)}C${r1(-hw*.5)} ${r1(-H*.45)} ${r1(-hw*.42)} ${r1(-H*.75)} ${r1(-hw*.18)} ${r1(T+w*.22)}" stroke="#fff" stroke-opacity=".8" stroke-width="${r1(w*.07)}" stroke-linecap="round" fill="none"/>`;break;
+    case 'cateye':{const lc=mix(c1,W0,.6);d+=`<linearGradient id="${u}e" gradientUnits="userSpaceOnUse" x1="${r1(-hw)}" y1="${r1(-H*.25)}" x2="${r1(hw)}" y2="${r1(-H*.75)}"><stop offset=".3" stop-color="${lc}" stop-opacity="0"/><stop offset=".5" stop-color="${lc}" stop-opacity=".95"/><stop offset=".7" stop-color="${lc}" stop-opacity="0"/></linearGradient>`;s+=rect(`url(#${u}e)`);vol(.3);hi(.55);break}
+    default:vol(.3);hi(.68);
+  }
+  return{d,s};
+}
+const gemS=(x,y,r,cp,g)=>{const o=g==='or';let p='';for(let q=0;q<8;q++){const a=q*Math.PI/4+Math.PI/8;p+=r1(Math.cos(a)*r*.56)+','+r1(Math.sin(a)*r*.56)+' '}return`<g transform="translate(${r1(x)} ${r1(y)})"><circle cx="${r1(r*.18)}" cy="${r1(r*.28)}" r="${r1(r*1.1)}" fill="#000" opacity=".22"/><circle r="${r1(r)}" fill="url(#${cp}${o?'go':'gc'})" stroke="${o?'#9a7420':'#8a9db1'}" stroke-width="${r1(r*.16)}"/><polygon points="${p.trim()}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="${r1(r*.1)}"/><circle cx="${r1(-r*.3)}" cy="${r1(-r*.3)}" r="${r1(r*.26)}" fill="#fff" opacity=".9"/></g>`};
+const pearl=(x,y,r,cp)=>`<g transform="translate(${r1(x)} ${r1(y)})"><circle cx="${r1(r*.18)}" cy="${r1(r*.3)}" r="${r1(r*1.05)}" fill="#000" opacity=".2"/><circle r="${r1(r)}" fill="url(#${cp}pe)"/><circle cx="${r1(-r*.32)}" cy="${r1(-r*.34)}" r="${r1(r*.28)}" fill="#fff" opacity=".95"/></g>`;
+const starS=(x,y,z,f)=>{let p='';for(let q=0;q<10;q++){const a=-Math.PI/2+q*Math.PI/5,d=q%2?z*.45:z;p+=r1(x+Math.cos(a)*d)+','+r1(y+Math.sin(a)*d)+' '}p=p.trim();return`<polygon points="${p}" fill="#000" opacity=".2" transform="translate(.6 .9)"/><polygon points="${p}" fill="${f}" stroke="rgba(0,0,0,.25)" stroke-width=".4"/>`};
+function deco(n,w,b,H,cp,g,seed){
+  const hw=w/2,k=w*.28,ys=smile(w,b,H),sd=w*.2,mt=g==='or'?`url(#${cp}gl)`:`url(#${cp}sv)`;
+  switch(n.deco){
+    case 'base':return[-.6,-.3,0,.3,.6].map(t=>gemS(t*hw,-k*t*t-w*.14,w*.068,cp,g)).join('');
+    case 'pointe':return[-.48,-.24,0,.24,.48].map(t=>gemS(t*hw,ys-sd*t*t-w*.02,w*.058,cp,g)).join('');
+    case 'gros':{const y=-Math.min(H*.46,b*.62);return gemS(0,y,w*.18,cp,g)+gemS(0,y-w*.33,w*.07,cp,g)+gemS(0,y+w*.31,w*.06,cp,g)}
+    case 'perles':return[[-.2,.085],[-.4,.07],[-.56,.055]].map(([y,r])=>pearl(0,y*w,r*w,cp)).join('');
+    case 'coeur':{const z=w*.5,y=-Math.min(H*.45,b*.6)+z*.15;return`<g transform="translate(0 ${r1(y)}) scale(${r1(z)})"><path d="${HEART}" fill="#000" opacity=".22" transform="translate(.04 .05)"/><path d="${HEART}" fill="${mt}" stroke="${g==='or'?'#9a7420':'#8b97a6'}" stroke-width="${(1/z).toFixed(3)}"/><path d="M-.3 -.33C-.3 -.46 -.16 -.5 -.07 -.41" stroke="#fff" stroke-width="${(2/z).toFixed(3)}" stroke-linecap="round" fill="none" opacity=".85"/></g>`}
+    case 'etoiles':return[[-hw*.32,-H*.6,w*.2],[hw*.3,-H*.38,w*.15],[-hw*.05,-H*.2,w*.1]].map(([x,y,z])=>starS(x,y,z,mt)).join('');
+    case 'or':{const R=rng(seed*13+5);let p='';for(let j=0;j<9;j++){const cx=(R()-.5)*w*.9,cy=-w*.15-R()*H*.85,rr=w*(.03+R()*.07),m=4+Math.floor(R()*3);let pts='';for(let q=0;q<m;q++){const a=q/m*Math.PI*2+R()*.6,rd=rr*(.55+R()*.6);pts+=r1(cx+Math.cos(a)*rd)+','+r1(cy+Math.sin(a)*rd)+' '}p+=`<polygon points="${pts.trim()}"/>`}return`<g fill="url(#${cp}gl)" opacity=".95">${p}</g>`}
+  }
+  return'';
+}
+
+/* ---------- calques perso : image, dessin, déco placées ---------- */
+function sPath(p){
+  const n=p.length>>1;if(!n)return'';
+  const f=v=>Math.round(v*10)/10;
+  let d=`M${f(p[0])} ${f(p[1])}`;
+  if(n===1)return d+'l.1 0';
+  if(n===2)return d+`L${f(p[2])} ${f(p[3])}`;
+  for(let k=1;k<n-1;k++)d+=`Q${f(p[2*k])} ${f(p[2*k+1])} ${f((p[2*k]+p[2*k+2])/2)} ${f((p[2*k+1]+p[2*k+3])/2)}`;
+  return d+`L${f(p[2*n-2])} ${f(p[2*n-1])}`;
+}
+function rdp(pts,eps){
+  if(pts.length<3)return pts;
+  const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;
+  const st=[[0,pts.length-1]];
+  while(st.length){
+    const[a,b]=st.pop(),[ax,ay]=pts[a],[bx,by]=pts[b],dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy);
+    let md=0,mi=-1;
+    for(let k=a+1;k<b;k++){const d=L>1e-9?Math.abs(dy*(pts[k][0]-ax)-dx*(pts[k][1]-ay))/L:Math.hypot(pts[k][0]-ax,pts[k][1]-ay);if(d>md){md=d;mi=k}}
+    if(md>eps&&mi>0){keep[mi]=1;st.push([a,mi],[mi,b])}
+  }
+  return pts.filter((_,k)=>keep[k]);
+}
+const tf=(t,w)=>`translate(${r1(t.x*w)} ${r1(t.y*w)}) rotate(${r1(t.r)}) scale(${(t.s*w).toFixed(3)})`;
+const imgEl=(src,a)=>`<image href="${esc(src)}" xlink:href="${esc(src)}" x="-.5" y="${r3(-a/2)}" width="1" height="${r3(a)}" preserveAspectRatio="none"/>`;
+function txSVG(t,w,o,id,op){const src=o.img?o.img(t.src):U(t.src);if(!src)return'';return`<g${id?` id="${id}"`:''} transform="${tf(t,w)}"${op?` opacity="${op}"`:''}>${imgEl(src,t.a)}</g>`}
+const starPts=(R,r)=>{let p='';for(let q=0;q<10;q++){const a=-Math.PI/2+q*Math.PI/5,d=q%2?r:R;p+=r3(Math.cos(a)*d)+','+r3(Math.sin(a)*d)+' '}return p.trim()};
+function jewel(t,c,cp){
+  let k,dk,df='';
+  if(hasJ(c)){k=c;dk=JC[c][2]}else{const h=okHex(c)||'#ffffff',l=mix(h,W0,.72),d=mix(h,K0,.45);k='x'+h.slice(1);dk=d;df=`<defs>${jgrad(cp,k,l,h,d)}</defs>`}
+  return df+jewelBody(t,k,dk,cp);
+}
+function jewelBody(t,k,dk,cp){
+  if(t==='pearl')return`<circle cx=".09" cy=".14" r=".53" fill="#000" opacity=".2"/><circle r=".5" fill="url(#${cp}P${k})"/><circle cx="-.16" cy="-.17" r=".14" fill="#fff" opacity=".95"/>`;
+  if(t==='star'){const p=starPts(.5,.225);return`<polygon points="${p}" fill="#000" opacity=".22" transform="translate(.05 .08)"/><polygon points="${p}" fill="url(#${cp}M${k})" stroke="${dk}" stroke-width=".03" stroke-linejoin="round"/>`}
+  if(t==='heart')return`<g transform="translate(0 .17) scale(1.05)"><path d="${HEART}" fill="#000" opacity=".22" transform="translate(.04 .06)"/><path d="${HEART}" fill="url(#${cp}M${k})" stroke="${dk}" stroke-width=".025"/><path d="M-.3 -.33C-.3 -.46 -.16 -.5 -.07 -.41" stroke="#fff" stroke-width=".05" stroke-linecap="round" fill="none" opacity=".85"/></g>`;
+  let p='';for(let q=0;q<8;q++){const a=q*Math.PI/4+Math.PI/8;p+=r3(Math.cos(a)*.28)+','+r3(Math.sin(a)*.28)+' '}
+  return`<circle cx=".09" cy=".14" r=".55" fill="#000" opacity=".22"/><circle r=".5" fill="url(#${cp}J${k})" stroke="${dk}" stroke-width=".07"/><polygon points="${p.trim()}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".05"/><circle cx="-.15" cy="-.15" r=".13" fill="#fff" opacity=".9"/>`;
+}
+function stContent(s,cp,o){
+  if(s.k==='j')return jewel(s.t,s.c,cp);
+  if(s.k==='i'){const src=o&&o.img?o.img(s.src):U(s.src);return src?imgEl(src,s.a):''}
+  return`<g transform="translate(-.5 ${r3(-s.a/2)}) scale(.001)" fill="none" stroke-linecap="round" stroke-linejoin="round">${s.dr.map(z=>`<path d="${sPath(z.p)}" stroke="${z.c}" stroke-width="${r1(z.w*1000)}"/>`).join('')}</g>`;
+}
+const stSVG=(s,w,o)=>`<g data-sk="${s.i}" transform="${tf(s,w)}">${stContent(s,o.cp||'c',o)}<rect x="-.5" y="${r3(-s.a/2)}" width="1" height="${r3(s.a)}" fill="#000" fill-opacity="0"/></g>`;
+function selBox(n,w){const s=(n.st||[]).find(z=>z.i===ssel);return s?`<g id="esel" transform="${tf(s,w)}"><rect x="-.56" y="${r3(-s.a/2-.06)}" width="1.12" height="${r3(s.a+.12)}" fill="none" style="stroke:var(--acc)" stroke-width="1.6" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/></g>`:''}
+
+function nailSVG(n,shape,w,b,H,u,g,seed,cp,o){
+  const P=nailPath(shape,w,H),hw=w/2,c1=n.c1,c2=n.c2,cl=`clip-path="url(#${u}c)"`,ed=!!o.ed;
+  let defs=`<clipPath id="${u}c"><path d="${P}"/></clipPath>`,fill=c1;
+  if(n.mot==='ombre'){const ms=n.ms||1,mr=n.mr||0;defs+=`<linearGradient id="${u}g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${r1(-H)}"${mr?` gradientTransform="rotate(${r1(mr)} 0 ${r1(-H/2)})"`:''}><stop offset="${r3(Math.max(0,.5-.4*ms))}" stop-color="${c1}"/><stop offset="${r3(Math.min(1,.5+.4*ms))}" stop-color="${c2}"/></linearGradient>`;fill=`url(#${u}g)`}
+  else if(n.fin==='chrome'){defs+=`<linearGradient id="${u}m" gradientUnits="userSpaceOnUse" x1="${r1(-hw)}" y1="0" x2="${r1(hw)}" y2="${r1(-w*.4)}"><stop offset="0" stop-color="${mix(c1,K0,.45)}"/><stop offset=".2" stop-color="${mix(c1,W0,.7)}"/><stop offset=".4" stop-color="${c1}"/><stop offset=".58" stop-color="${mix(c1,K0,.3)}"/><stop offset=".78" stop-color="${mix(c1,W0,.8)}"/><stop offset="1" stop-color="${mix(c1,K0,.4)}"/></linearGradient>`;fill=`url(#${u}m)`}
+  else if(n.fin==='cateye')fill=mix(c1,K0,.3);
+  const m=motif(n,w,b,H,u,seed),f=finish(n,w,b,H,u,seed);
+  const im=n.tx?txSVG(n.tx,w,o,ed?'etx':'',0):'';
+  const gh=ed&&edit==='tx'&&n.tx?txSVG(n.tx,w,o,'etxg',.3):'';
+  const dr=n.dr&&n.dr.length?`<g transform="scale(${(w/1000).toFixed(5)})" fill="none" stroke-linecap="round" stroke-linejoin="round">${n.dr.map(s=>`<path d="${sPath(s.p)}" stroke="${s.c}" stroke-width="${r1(s.w*1000)}"/>`).join('')}</g>`:'';
+  const sts=n.st&&n.st.length?n.st.map(s=>stSVG(s,w,o)).join(''):'';
+  const dc=n.deco!=='none'?deco(n,w,b,H,cp,g,seed):'';
+  return`<defs>${defs}${m.d}${f.d}</defs>${gh}<path d="${P}" fill="${fill}"/><g ${cl}>${im}${m.s}${dr}${ed?'<g id="elive"></g>':''}${f.s}</g><path d="${P}" fill="none" stroke="${mix(c1,K0,.55)}" stroke-opacity=".45" stroke-width="${r1(w*.032)}"/>${dc||sts?`<g ${cl}>${dc}${sts}</g>`:''}${ed&&edit==='st'?selBox(n,w):''}`;
+}
+function fingerSVG(F,i,D,p,sk,o){
+  const n=D.nails[i]||D.nails[0],fw=F.fw,L=F.L,{w,b,H}=geo(fw,D),y0=-(L-fw*.12-b),hw=w/2,k=w*.28,P=nailPath(shp(D),w,H),FP=fingerPath(fw,L,!!F.th),{sh,hl}=tone(sk);
+  let s=`<g transform="translate(${r1(F.bx)} ${r1(F.by)}) rotate(${F.a})" data-i="${i}" class="fi"${o.mini?'':` role="button" aria-label="${FING[i].n}"`}>${!o.mini||o.det||o.ed?`<path d="${FP}" transform="translate(4 5)" fill="#3a1520" opacity=".3" filter="url(#${p}cs)" mask="url(#${p}fm)"/>`:''}<path d="${FP}" fill="${sk.c}"/><path d="${FP}" fill="url(#${p}fg)" mask="url(#${p}fm)"/><path d="${FP}" fill="none" stroke="${sh}" stroke-opacity=".45" stroke-width="1" mask="url(#${p}fm)"/><ellipse cy="${r1(-L+fw*.42)}" rx="${r1(fw*.5)}" ry="${r1(fw*.56)}" fill="url(#${p}tp)"/>`;
+  if(!o.mini||o.det||o.ed){
+    if(F.th){if(1.3*fw<L*.9)s+=crease(-(L-1.3*fw),fw*.3,3,sh,hl)}
+    else{
+      if(1.2*fw<L*.92)s+=crease(-(L-1.2*fw),fw*.24,2,sh,hl);
+      const dp=2.55*fw;if(dp<L*.9)s+=`<ellipse cy="${r1(-(L-dp)-fw*.18)}" rx="${r1(fw*.4)}" ry="${r1(fw*.3)}" fill="url(#${p}kn)"/><ellipse cy="${r1(-(L-dp)+fw*.05)}" rx="${r1(fw*.34)}" ry="${r1(fw*.17)}" fill="url(#${p}ko)"/>`+crease(-(L-dp),fw*.3,4,sh,hl);
+    }
+  }
+  s+=`<g transform="translate(0 ${r1(y0)})"${o.ed?' id="eg"':''}>`;
+  if(o.sel&&o.sel.includes(i))s+=`<path d="${P}" fill="none" style="stroke:var(--acc)" stroke-width="7" stroke-linejoin="round"/>`;
+  const rim=`M${r1(-hw)} ${r1(-b*.85)}L${r1(-hw)} ${r1(-k)}C${r1(-hw)} ${r1(k/3)} ${r1(hw)} ${r1(k/3)} ${r1(hw)} ${r1(-k)}L${r1(hw)} ${r1(-b*.85)}`;
+  s+=`<path d="${rim}" fill="none" stroke="${hl}" stroke-width="${r1(w*.13)}" stroke-linecap="round" opacity=".35"/><path d="${rim}" fill="none" stroke="${sh}" stroke-width="${r1(w*.06)}" stroke-linecap="round" opacity=".5"/>`;
+  s+=nailSVG(n,shp(D),w,b,H,p+'n'+i,D.gem,i+1,o.cp||'c',o);
+  const a=hw*.96,kk=k*.92,top=`M${r1(a)} ${r1(-kk)}C${r1(a)} ${r1(w*.0325)} ${r1(-a)} ${r1(w*.0325)} ${r1(-a)} ${r1(-kk)}`;
+  s+=`<path d="${top}L${r1(-a)} ${r1(-kk+w*.03)}C${r1(-a)} ${r1(k/3+w*.03)} ${r1(a)} ${r1(k/3+w*.03)} ${r1(a)} ${r1(-kk+w*.03)}Z" fill="${mix(sk.c,'#d9826e',.14)}"/><path d="${top}" fill="none" stroke="${sh}" stroke-width="${r1(Math.max(.5,w*.022))}" opacity=".35"/>`;
+  return s+'</g></g>';
+}
+const XNS='xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"';
+function handSVG(D,p,o){
+  const sk=SKINS[D.skin]||SKINS[1],{hl}=tone(sk);
+  let sil=`<path d="${PALM}"/>`,kn='',td='';
+  FING.forEach(F=>{const g=geo(F.fw,D);sil+=`<g transform="translate(${F.bx} ${F.by}) rotate(${F.a})"><path d="${fingerPath(F.fw,F.L,!!F.th)}"/><path transform="translate(0 ${r1(-(F.L-F.fw*.12-g.b))})" d="${nailPath(shp(D),g.w,g.H)}"/></g>`});
+  FING.slice(1).forEach(F=>{const ra=F.a*Math.PI/180,x=F.bx-Math.sin(ra)*24,y=F.by+Math.cos(ra)*24;kn+=`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="18" ry="13" transform="rotate(${F.a} ${r1(x)} ${r1(y)})" fill="url(#${p}kn)"/>`;td+=`M${r1(x)} ${r1(y+8)}Q${r1((x+232)/2+(x<232?-6:6))} ${r1((y+470)/2)} 232 482`});
+  const webs=[[176,302],[229,300],[281,314],[118,356]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="10" fill="url(#${p}ko)"/>`).join('');
+  let s=`<svg ${XNS} viewBox="${o.vb||'0 0 400 440'}"${o.wh?` width="${o.wh[0]}" height="${o.wh[1]}"`:''}><defs>${o.cp?commonDefs(o.cp)+jewelDefs(o.cp):''}${skinDefs(p,sk)}<filter id="${p}bl" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="10"/></filter><clipPath id="${p}pc"><path d="${PALM}"/></clipPath></defs><g filter="url(#${p}bl)" fill="#5e1a2e" opacity=".27" transform="translate(11 15)">${sil}</g><path d="${PALM}" fill="${sk.c}"/><path d="${PALM}" fill="url(#${p}pg)"/><path d="${PALM}" fill="url(#${p}pv)"/>`;
+  for(let i=FING.length-1;i>=0;i--)s+=fingerSVG(FING[i],i,D,p,sk,o);
+  return s+`<g clip-path="url(#${p}pc)"><path d="${td}" stroke="${hl}" stroke-width="8" stroke-opacity=".07" fill="none" stroke-linecap="round"/>${kn}${webs}</g></svg>`;
+}
+const SW=[60,52,55,51,44],SO=[16,6,0,5,14];
+function setSVG(D,p,o){
+  o=o||{};const sk=SKINS[D.skin]||SKINS[1],YB=118,BY=230;let x=8,top=YB,body='';
+  SW.forEach((fw,i)=>{const g=geo(fw,D),cy=YB+SO[i];top=Math.min(top,cy-g.H);body+=fingerSVG({bx:x+fw/2,by:BY,a:0,fw,L:BY-cy+fw*.12+g.b,th:i===0},i,D,p,sk,Object.assign({},o,{mini:true}));x+=fw+6});
+  top=Math.floor(top-8);
+  return`<svg ${XNS} viewBox="0 ${top} 302 ${178-top}"><defs>${skinDefs(p,sk)}</defs>${body}</svg>`;
+}
+function oneSVG(n,shape,p){
+  const fw=44,g=geo(fw,D),sk=SKINS[D.skin]||SKINS[1];
+  return`<svg ${XNS} viewBox="-28 ${r1(-(g.H+5))} 56 ${r1(g.H+21)}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>${skinDefs(p,sk)}</defs>${fingerSVG({bx:0,by:44,a:0,fw,L:44+fw*.12+g.b},0,{shape,ln:D.ln,ar:D.ar,fi:D.fi,lg:D.lg,skin:D.skin,gem:D.gem,nails:[n]},p,sk,{mini:true})}</svg>`;
+}
+function editorSVG(){
+  const i=sel[0],fw=FING[i].fw,g=geo(fw,D),w=g.w,sk=SKINS[D.skin]||SKINS[1],tp=fw*.12,L=400,top=-(g.H+w*.25),bot=w*.62,hw=w*1.05;
+  return`<svg ${XNS} viewBox="${r1(-hw)} ${r1(top)} ${r1(2*hw)} ${r1(bot-top)}"><defs>${skinDefs('e',sk)}</defs>${fingerSVG({bx:0,by:L-tp-g.b,a:0,fw,L,th:i===0},i,D,'e',sk,{mini:true,ed:true})}</svg>`;
+}
+const jewelIcon=(t,c)=>`<svg viewBox="-.62 -.62 1.24 1.24" aria-hidden="true">${jewel(t,c,'c')}</svg>`;
+function decoThumb(it){const v=Math.max(1,it.a)*.6;return`<svg viewBox="${r3(-v)} ${r3(-v)} ${r3(2*v)} ${r3(2*v)}" aria-hidden="true">${stContent(it,'c',{})}</svg>`}
+const phT=an=>`translate(${r1(an.x*1000)} ${r1(an.y*1000)}) rotate(${r1(an.r)}) scale(${(an.s*10).toFixed(4)})`;
+function photoNails(D,p,o){
+  const w=100*(D.lg||1),b=95,H=95+100*D.ln,P=nailPath(shp(D),w,H);
+  return D.ph.an.map((an,i)=>`<g data-pa="${i}" data-i="${i}" class="fi" transform="${phT(an)}"><path d="${P}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="7" stroke-linejoin="round"/>${nailSVG(D.nails[i],shp(D),w,b,H,p+'n'+i,D.gem,i+1,o.cp||'c',{img:o.img,cp:o.cp})}${o.sel&&o.sel.includes(i)?`<path d="${P}" fill="none" style="stroke:var(--acc)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`:''}${o.ed?'<circle r="7" fill="#fff" stroke="#000" stroke-opacity=".55" stroke-width="2.5"/>':''}</g>`).join('');
+}
+function photoBox(D,full){
+  const A=D.ph.a*1000;if(full)return[0,0,1000,A];
+  const Hr=hRel(D);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  D.ph.an.forEach(an=>{const w=an.s*1000,ra=an.r*Math.PI/180,X=an.x*1000,Y=an.y*1000;[[X,Y],[X+Math.sin(ra)*w*Hr,Y-Math.cos(ra)*w*Hr]].forEach(([x,y])=>{x0=Math.min(x0,x-w*.7);x1=Math.max(x1,x+w*.7);y0=Math.min(y0,y-w*.7);y1=Math.max(y1,y+w*.7)})});
+  const mw=(x1-x0)*.12,mh=(y1-y0)*.12;x0=Math.max(0,x0-mw);x1=Math.min(1000,x1+mw);y0=Math.max(0,y0-mh);y1=Math.min(A,y1+mh*2.2);
+  return x1-x0<50||y1-y0<50?[0,0,1000,A]:[x0,y0,x1-x0,y1-y0];
+}
+function photoSVG(D,p,o){
+  const A=D.ph.a*1000,src=o.img?o.img(D.ph.src):U(D.ph.src);
+  return`<svg ${XNS} data-ph="1" viewBox="${photoBox(D,o.full).map(r1).join(' ')}"${o.wh?` width="${o.wh[0]}" height="${o.wh[1]}"`:''}><defs>${o.cp?commonDefs(o.cp)+jewelDefs(o.cp):''}</defs><g id="pgr">${src?`<image href="${esc(src)}" xlink:href="${esc(src)}" x="0" y="0" width="1000" height="${r1(A)}" preserveAspectRatio="none"/>`:''}<g id="pnl">${photoNails(D,p,o)}</g></g></svg>`;
+}
+let phKey='';
+function renderPhoto(o){
+  const art=$('#art'),svg=art.querySelector('svg[data-ph]'),key=U(D.ph.src)+'|'+!!o.full;
+  if(!svg||phKey!==key){art.innerHTML=photoSVG(D,'h',o);phKey=key;return}
+  svg.setAttribute('viewBox',photoBox(D,o.full).map(r1).join(' '));
+  $('#pnl').innerHTML=photoNails(D,'h',o);
+}
+
+/* ---------- état ---------- */
+let phSel=0,tap=null,D=clean(null),sel=[0,1,2,3,4],tab='crea',ct=1,view='main',hist=[],fut=[],curId=null,curName='',list=[],decos=[],cloud=null,dl=null,assetsNS=null,sheet=null,pend=null,pendK=null,png=null,pngUrl=null,editing=false,saving=false,edit=null,ssel=null,jcol='cristal',dd=[];
+const pen={c:'#ffffff',w:1,tool:'pen'},lastJ={};
+const all5=()=>sel.length===5,cur=()=>D.nails[sel[0]];
+const geoCur=()=>geo(FING[sel[0]].fw,D);
+const colorName=h=>(PAL.find(x=>x[1]===h)||['Couleur perso'])[0];
+const snapD=()=>JSON.stringify(D);
+const saveUI=()=>LS.set('so_ui',{tab,view});
+let dT;const saveDraft=()=>{clearTimeout(dT);dT=setTimeout(()=>LS.set('so_draft',{d:D,curId,curName}),250)};
+const pushHist=()=>{hist.push(snapD());if(hist.length>60)hist.shift();fut=[]};
+function commit(fn){pushHist();fn();changed()}
+function changed(){if(edit==='ph'&&!D.ph)edit=null;if(ssel&&!(cur().st||[]).some(z=>z.i===ssel))ssel=null;renderStage();renderPanel();renderHead();saveDraft()}
+function undo(){if(!hist.length)return;fut.push(snapD());D=clean(JSON.parse(hist.pop()));changed()}
+function redo(){if(!fut.length)return;hist.push(snapD());D=clean(JSON.parse(fut.pop()));changed()}
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- affichage ---------- */
+function renderHead(){$('#bu').disabled=!hist.length;$('#br').disabled=!fut.length;$('#dn').textContent=curName}
+function renderStage(){
+  const pe=edit==='ph'&&!!D.ph;
+  $('#stage').classList.toggle('editing',!!edit);$('main').classList.toggle('tall',pe);$('#edo').hidden=!edit;$('.vt').hidden=!!edit;
+  $('#phe').hidden=!(view==='photo'&&!D.ph&&!edit);$('#pho').hidden=!(view==='photo'&&!!D.ph&&!edit);
+  document.querySelectorAll('.vt button').forEach(b=>{const on=b.dataset.v===view;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  if(pe){$('#fch').innerHTML=FSH.map((f,i)=>`<button data-act="phs" data-v="${i}" class="${i===phSel?'on':''}" aria-pressed="${i===phSel}">${f}</button>`).join('');renderPhoto({full:true,ed:true,sel:[phSel]});return}
+  if(edit){$('#art').innerHTML=editorSVG();$('#fch').innerHTML=FSH.map((f,i)=>`<button data-act="fsel" data-v="${i}" class="${sel.includes(i)?'on':''}" aria-pressed="${sel.includes(i)}">${f}</button>`).join('');return}
+  const o={sel:all5()?null:sel};
+  if(view==='photo'){if(D.ph)renderPhoto(o);else $('#art').innerHTML=''}
+  else if(view==='plan')$('#art').innerHTML=setSVG(D,'h',Object.assign(o,{det:true}));
+  else{const F=FING[2],g=geo(F.fw,D),top=Math.floor(F.by-(F.L-F.fw*.12+g.H-g.b)-12);$('#art').innerHTML=handSVG(D,'h',Object.assign(o,{vb:`0 ${top} 400 ${372-top}`}))}
+}
+function renderSel(){
+  $('#st').textContent=all5()?'Les 5 ongles':sel.map(i=>FING[i].n).join(', ');
+  $('#sh').textContent=all5()?'· touche un ongle pour le choisir':'';
+  $('#all').hidden=all5();
+}
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([id,n])=>`<button role="tab" data-act="tab" data-v="${id}" class="${tab===id?'on':''}" aria-selected="${tab===id}">${n}</button>`).join('')}
+const opt=(a,v,label,on,svg)=>`<button class="opt${on?' on':''}" data-act="${a}" data-v="${v}" aria-pressed="${on}">${svg}<span>${label}</span></button>`;
+const fileLbl=(cls,id,txt)=>`<label class="${cls}"><input type="file" accept="image/*" id="${id}" class="vh">${txt}</label>`;
+const jChips=(act,on,pid)=>`<div class="jc">${Object.keys(JC).map(k=>`<button data-act="${act}" data-v="${k}" class="${k===on?'on':''}" style="background:radial-gradient(circle at 35% 30%,${JC[k][0]},${JC[k][1]} 55%,${JC[k][2]})" aria-label="${JCN[k]}" title="${JCN[k]}" aria-pressed="${k===on}"></button>`).join('')}<label class="jwh${okHex(on)?' on':''}" style="--c:${okHex(on)||'#ffffff'}" title="Couleur perso"><input type="color" id="${pid}" value="${okHex(on)||'#d3165c'}" aria-label="Couleur perso du bijou"></label></div>`;
+const penTools=()=>`<div class="seg"><button data-act="ptool" data-v="pen" class="${pen.tool==='pen'?'on':''}">Crayon</button><button data-act="ptool" data-v="er" class="${pen.tool==='er'?'on':''}">Gomme</button></div>${pen.tool==='er'?'<p class="note">La gomme enlève les traits que tu touches.</p>':''}<h3>Grosseur du trait</h3><div class="seg">${PWN.map((x,j)=>`<button data-act="pw" data-v="${j}" class="${pen.w===j?'on':''}">${x}</button>`).join('')}</div><h3>Couleur du trait</h3><div class="pal r1">${PAL.map(([n,x])=>`<button class="sw${x===pen.c?' on':''}" style="--c:${x}" data-act="pc" data-v="${x}" aria-label="${n}" title="${n}"></button>`).join('')}<label class="sw pick" title="Couleur perso"><input type="color" id="ppick" value="${pen.c}" aria-label="Couleur perso du trait"></label></div>`;
+function renderPanel(){
+  const c=cur(),pn=$('#panel'),st=pn.scrollTop;let h='';
+  if(edit==='ph'&&D.ph){pn.innerHTML=phPanel();pn.scrollTop=st;return}
+  if(tab==='crea')h=galleryHTML('m');
+  else if(tab==='forme')h=`<h3>Forme <small>· les 5 ongles</small></h3><div class="grid">${SHAPES.map((x,j)=>opt('shape',x.id,x.n,D.shape===x.id,oneSVG(c,x.id,'o'+j))).join('')}</div><h3>Longueur · <span id="lnn">${lenName(D.ln)}</span></h3><input type="range" id="rl" min=".1" max="1.6" step=".01" value="${D.ln}" aria-label="Longueur"><h3>Arrondi du bout</h3><input type="range" id="rar" min="-1" max="1" step=".02" value="${D.ar}" aria-label="Arrondi du bout"><div class="rg"><span>Plus carré</span><span>Plus rond</span></div><h3>Finesse du bout</h3><input type="range" id="rfi" min="-1" max="1" step=".02" value="${D.fi}" aria-label="Finesse du bout"><div class="rg"><span>Plus large</span><span>Plus fin</span></div><h3>Largeur de l'ongle</h3><input type="range" id="rlg" min=".8" max="1.15" step=".01" value="${D.lg}" aria-label="Largeur de l'ongle"><div class="rg"><span>Plus mince</span><span>Plus large</span></div>${D.ar||D.fi||D.lg!==1?'<button class="link" data-act="freset">Remettre la forme de base</button>':''}<h3>Teint de la peau</h3><div class="skins">${SKINS.map(x=>`<button class="sw${D.skin===x.id?' on':''}" style="--c:${x.c}" data-act="skin" data-v="${x.id}" aria-label="${x.n}" title="${x.n}" aria-pressed="${D.skin===x.id}"></button>`).join('')}</div>`;
+  else if(tab==='couleur'){const cc=c['c'+ct];h=`<div class="seg">${[1,2].map(t=>`<button data-act="ct" data-v="${t}" class="${ct===t?'on':''}" aria-pressed="${ct===t}"><i class="dot" style="background:${c['c'+t]}"></i>${t===1?'Base':'Motif'}</button>`).join('')}</div><p class="cur"><b id="cn">${esc(colorName(cc))}</b><span id="ch">${cc.toUpperCase()}</span></p><div class="pal">${PAL.map(([n,x])=>`<button class="sw${x===cc?' on':''}" style="--c:${x}" data-act="color" data-v="${x}" aria-label="${n}" title="${n}"></button>`).join('')}<label class="sw pick" title="Couleur perso"><input type="color" id="pick" value="${cc}" aria-label="Couleur perso"></label></div>${ct===2?'<p class="note">La couleur du motif sert pour le French, les pois, le marbre, etc.</p>':''}`}
+  else if(tab==='fini')h=`<h3>Fini</h3><div class="grid g3">${FINS.map((x,j)=>opt('fin',x.id,x.n,c.fin===x.id,oneSVG(Object.assign({},c,{fin:x.id}),D.shape,'o'+j))).join('')}</div>`;
+  else if(tab==='motif')h=motifPanel(c);
+  else h=decoPanel(c);
+  pn.innerHTML=h;pn.scrollTop=st;
+}
+function phPanel(){
+  const an=D.ph.an[phSel];
+  return`<p class="hint"><b>${FING[phSel].n}</b> : touche la base de cet ongle sur la photo, il s'y place et on passe au doigt suivant. Pour en reprendre un, choisis-le en haut à gauche. Glisse pour le bouger, pince avec 2 doigts pour le grossir et le tourner.</p><h3>Grosseur de cet ongle</h3><input type="range" id="rs" min=".01" max=".4" step=".002" value="${an.s}" aria-label="Grosseur de l'ongle"><h3>Angle de cet ongle</h3><input type="range" id="rr" min="-180" max="180" step="1" value="${Math.round(an.r)}" aria-label="Angle de l'ongle"><h3>Tous les ongles</h3><div class="row"><button class="bt" data-act="phall" data-v="-1">Plus petits</button><button class="bt" data-act="phall" data-v="1">Plus gros</button></div><h3>Longueur des ongles · <span id="lnn">${lenName(D.ln)}</span></h3><input type="range" id="rl" min=".1" max="1.6" step=".01" value="${D.ln}" aria-label="Longueur des ongles"><div class="row">${fileLbl('bt bl','fph3','Changer la photo')}<button class="bt" data-act="phrm">Retirer la photo</button></div>`;
+}
+function motifPanel(c){
+  if(edit==='tx'||edit==='draw'){
+    let h=`<div class="seg"><button data-act="emode" data-v="tx" class="${edit==='tx'?'on':''}">Image</button><button data-act="emode" data-v="draw" class="${edit==='draw'?'on':''}">Dessin</button></div>`;
+    if(edit==='tx'){const t=c.tx;h+=t?`<p class="hint">Glisse pour bouger l'image. Pince avec 2 doigts pour la grossir et la tourner.</p><h3>Grosseur</h3><input type="range" id="rs" min=".15" max="8" step=".01" value="${t.s}" aria-label="Grosseur de l'image"><h3>Rotation</h3><input type="range" id="rr" min="-180" max="180" step="1" value="${Math.round(t.r)}" aria-label="Rotation de l'image"><div class="row"><button class="bt" data-act="txc">Centrer</button>${fileLbl('bt bl','ftx','Changer d\'image')}<button class="bt" data-act="rmtx">Retirer</button></div>`:`<p class="hint">Cet ongle n'a pas encore d'image.</p><div class="acts one">${fileLbl('bt2','ftx','Importer une image')}</div>`}
+    else h+=`<p class="hint">${coarse?'Dessine avec ton doigt : le trait sort au bout du stylet, juste au-dessus du doigt.':'Dessine sur l\'ongle avec la souris ou le crayon.'}</p><div class="row"><button class="bt" data-act="dundo">Annuler le trait</button><button class="bt" data-act="dclr">Tout effacer</button></div>${penTools()}`;
+    return h;
+  }
+  return`<div class="acts">${fileLbl('bt2','ftx','Importer une image')}<button class="bt2" data-act="emode" data-v="draw">Dessiner sur l'ongle</button></div>${c.tx?'<div class="row"><button class="bt" data-act="emode" data-v="tx">Ajuster l\'image</button><button class="bt" data-act="rmtx">Retirer l\'image</button></div>':''}<h3>Motif</h3><div class="grid">${MOTS.map((x,j)=>opt('mot',x.id,x.n,c.mot===x.id,oneSVG(Object.assign({},c,{mot:x.id}),D.shape,'o'+j))).join('')}</div>${c.mot!=='uni'?`<h3>Grosseur du motif</h3><input type="range" id="ms" min=".4" max="2.5" step=".01" value="${c.ms||1}" aria-label="Grosseur du motif"><div class="rg"><span>Plus petit</span><span>Plus gros</span></div><h3>Orientation du motif</h3><input type="range" id="mr" min="-180" max="180" step="1" value="${Math.round(c.mr||0)}" aria-label="Orientation du motif"><div class="rg"><span>Vers la gauche</span><span>Vers la droite</span></div>${(c.ms&&c.ms!==1)||c.mr?'<button class="link" data-act="mreset">Remettre le motif comme avant</button>':''}`:''}<button class="link" data-act="go2"><i class="dot" style="background:${c.c2}"></i>Changer la couleur du motif</button>`;
+}
+function decoPanel(c){
+  let h='';
+  if(edit==='st'){
+    const s=(c.st||[]).find(z=>z.i===ssel);
+    h+=`<p class="hint">Touche une déco sur l'ongle pour la choisir. Glisse pour la bouger, pince avec 2 doigts pour la grossir et la tourner.</p>`;
+    if(s)h+=`<h3>Grosseur</h3><input type="range" id="rs" min=".04" max="2" step=".01" value="${s.s}" aria-label="Grosseur de la déco"><h3>Rotation</h3><input type="range" id="rr" min="-180" max="180" step="1" value="${Math.round(s.r)}" aria-label="Rotation de la déco">${s.k==='j'?`<h3>Couleur</h3>${jChips('jcol',s.c,'jcpick')}`:''}<div class="row"><button class="bt" data-act="sdel">Retirer cette déco</button></div>`;
+  }
+  h+=`<h3>Mes déco</h3><div class="mini"><button class="tile add" data-act="newdd">+ Dessiner</button><label class="tile add"><input type="file" accept="image/*" id="fdi" class="vh">+ Image</label>${decos.map(it=>`<div class="gi"><button class="tile chk" data-act="addmy" data-v="${esc(it.id)}" aria-label="Placer cette déco">${decoThumb(it)}</button><button class="del sm${pendK===it.id?' sure':''}" data-act="kdel" data-v="${esc(it.id)}" aria-label="Supprimer cette déco">${pendK===it.id?'Suppr. ?':'<svg class="ic"><use href="#i-x"/></svg>'}</button></div>`).join('')}</div>`;
+  h+=`<h3>Bijoux à placer</h3><div class="grid">${JT.map(t=>`<button class="opt jw" data-act="addj" data-v="${t}">${jewelIcon(t,jcol)}<span>${JTN[t]}</span></button>`).join('')}</div><h3>Couleur des bijoux à placer</h3>${jChips('jnew',jcol,'jpick')}`;
+  if(edit!=='st'){
+    const n=(c.st||[]).length;
+    if(n)h+=`<button class="link" data-act="edst">Bouger mes déco placées (${n})</button>`;
+    h+=`<h3>Déco toute faite</h3><div class="grid">${DECOS.map((x,j)=>opt('deco',x.id,x.n,c.deco===x.id,oneSVG(Object.assign({},c,{deco:x.id,st:[]}),D.shape,'o'+j))).join('')}</div><h3>Couleur des bijoux (déco toute faite)</h3><div class="seg">${GEMS.map(x=>`<button data-act="gem" data-v="${x.id}" class="${D.gem===x.id?'on':''}" aria-pressed="${D.gem===x.id}">${x.n}</button>`).join('')}</div>`;
+  }
+  return h;
+}
+function pick(i){
+  if(all5())sel=[i];
+  else if(sel.includes(i)){sel=sel.filter(x=>x!==i);if(!sel.length)sel=[0,1,2,3,4]}
+  else sel=sel.concat(i).sort();
+  if(ssel&&!(cur().st||[]).some(z=>z.i===ssel))ssel=null;
+  renderStage();renderSel();renderPanel();
+}
+
+/* ---------- fenêtres ---------- */
+const fmtD=t=>t?new Date(t).toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'}):'';
+function galleryHTML(px){
+  if(!list.length)return`<div class="empty"><p><b>Aucune création pour l'instant.</b></p><p>Crée un design, puis touche Enregistrer.</p></div>`;
+  return`<div class="grid g2">${list.map((it,j)=>`<div class="gi"><button class="card${it.id===curId?' on':''}" data-act="open" data-v="${esc(it.id)}">${setSVG(it.d,px+j)}<span>${esc(it.name)}</span><small>${esc(fmtD(it.t))}</small></button><button class="del${pend===it.id?' sure':''}" data-act="del" data-v="${esc(it.id)}" aria-label="Supprimer">${pend===it.id?'Supprimer ?':'<svg class="ic"><use href="#i-trash"/></svg>'}</button></div>`).join('')}</div><p class="note">${cloud?'Gardées dans ton compte Claude.':'Gardées sur cet appareil.'}</p>`;
+}
+function openSheet(k){sheet=k;pend=null;$('#sheet').hidden=false;renderSheet();if(k==='export')buildPNG()}
+function closeSheet(){sheet=null;$('#sheet').hidden=true;$('#shb').innerHTML='';hidePen();if(pngUrl){URL.revokeObjectURL(pngUrl);pngUrl=null}png=null}
+function renderSheet(){
+  const t=$('#sht'),b=$('#shb');
+  if(sheet==='gallery'){t.textContent='Mes créations';b.innerHTML=galleryHTML('g')}
+  else if(sheet==='save'){t.textContent='Enregistrer';const nm=curName||('Création du '+new Date().toLocaleDateString('fr-CA',{day:'numeric',month:'long'}));b.innerHTML=`<label class="lb" for="nm">Nom de la création</label><input class="in" id="nm" maxlength="40" autocomplete="off" enterkeyhint="done" value="${esc(nm)}"><div class="row">${curId?'<button class="bt pri" data-act="upd">Mettre à jour</button><button class="bt" data-act="new">Enregistrer une copie</button>':'<button class="bt pri" data-act="new">Enregistrer</button>'}</div><p class="note">${cloud?'Gardé dans ton compte Claude : tu le retrouves sur tes autres appareils.':'Gardé sur cet appareil.'}</p>`}
+  else if(sheet==='export'){t.textContent='Exporter';b.innerHTML=`<img class="ex" id="exi" alt="Image du design"><div class="row"><button class="bt pri" id="dlb" data-act="dl" disabled>Enregistrer l'image</button></div><p class="note">Tu peux aussi maintenir ton doigt sur l'image pour l'enregistrer dans Photos.</p>`}
+  else if(sheet==='ddraw'){t.textContent='Dessiner une déco';b.innerHTML=`<div class="dz chk"><svg id="dsv" viewBox="0 0 1000 1000" aria-label="Zone de dessin de la déco"><g id="dsg"></g></svg></div><div class="row"><button class="bt" data-act="dundo">Annuler le trait</button><button class="bt" data-act="dclr">Tout effacer</button></div><div id="dtools"></div><div class="row"><button class="bt pri" data-act="dsave">Enregistrer dans Mes déco</button></div><p class="note">Le fond à carreaux reste transparent.${coarse?' Le trait sort au bout du stylet, juste au-dessus du doigt.':''}</p>`;renderDD();renderTools()}
+}
+function renderDD(){const g=$('#dsg');if(g)g.innerHTML=dd.map(s=>`<path d="${sPath(s.p)}" fill="none" stroke="${s.c}" stroke-width="${r1(s.w*1000)}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+function renderTools(){if(sheet==='ddraw'){const d=$('#dtools');if(d)d.innerHTML=penTools()}else renderPanel()}
+
+/* ---------- mes designs et mes déco ---------- */
+const okItem=x=>x&&typeof x.id==='string'&&/^[A-Za-z0-9_-]{1,60}$/.test(x.id);
+const toItem=(x,sync)=>({id:x.id,name:String(x.name||'Design').slice(0,40),t:+x.t||0,d:clean(x.d),sync});
+function toDeco(x,sync){
+  if(!x||typeof x.id!=='string'||!/^k[A-Za-z0-9_-]{1,60}$/.test(x.id))return null;
+  const a=num(x.a,.05,20,1),t=+x.t||0;
+  if(x.k==='i'&&okSrc(x.src))return{id:x.id,k:'i',src:x.src,a,t,sync};
+  if(x.k==='d'){const dr=cleanStrokes(x.dr,200);if(dr.length)return{id:x.id,k:'d',dr,a,t,sync}}
+  return null;
+}
+const decoBody=it=>Object.assign({type:'deco',k:it.k,a:it.a,t:it.t},it.k==='i'?{src:it.src}:{dr:it.dr});
+const saveList=()=>LS.set('so_designs',list),saveDecos=()=>LS.set('so_decos',decos);
+async function doSave(upd){
+  if(saving)return;saving=true;
+  const nm=(($('#nm')||{}).value||'').trim().slice(0,40)||'Ma création';
+  const id=upd&&curId?curId:'d'+rid();
+  const it={id,name:nm,t:Date.now(),d:JSON.parse(snapD()),sync:false};
+  curId=id;curName=nm;renderHead();saveDraft();closeSheet();
+  list=[it].concat(list.filter(x=>x.id!==id));saveList();if(tab==='crea')renderPanel();
+  if(cloud){try{await cloud.doc(id).set({name:nm,t:it.t,d:it.d});it.sync=true;saveList();toast('Création enregistrée')}catch(e){toast('Enregistré sur cet appareil seulement')}}
+  else toast('Création enregistrée');
+  saving=false;
+}
+async function delItem(id){
+  list=list.filter(x=>x.id!==id);saveList();
+  if(curId===id){curId=null;curName='';renderHead();saveDraft()}
+  toast('Création supprimée');if(tab==='crea')renderPanel();
+  if(cloud){try{await cloud.doc(id).delete()}catch(e){}}
+}
+function openDesign(id){
+  const it=list.find(x=>x.id===id);if(!it)return;
+  edit=null;ssel=null;
+  const ph=D.ph;commit(()=>{D=clean(it.d);if(!D.ph&&ph)D.ph=ph});curId=it.id;curName=it.name;renderHead();saveDraft();closeSheet();
+  sel=[0,1,2,3,4];renderSel();renderStage();renderPanel();toast(it.name+' est ouvert');
+}
+function addDecoLib(it){decos=[it].concat(decos);saveDecos();if(cloud)cloud.doc(it.id).set(decoBody(it)).then(()=>{it.sync=true;saveDecos()}).catch(()=>{})}
+function delDeco(id){decos=decos.filter(x=>x.id!==id);saveDecos();if(cloud)cloud.doc(id).delete().catch(()=>{});toast('Déco retirée de Mes déco')}
+function mergeL(local,cl,fin,col,busy,body,save){
+  const ids=new Set(cl.map(x=>x.id)),keep=[];
+  local.forEach(it=>{
+    if(ids.has(it.id)||(it.sync&&fin))return;
+    keep.push(it);
+    if(!it.sync&&fin&&!busy.has(it.id)){busy.add(it.id);col.doc(it.id).set(body(it)).then(()=>{it.sync=true;save()}).catch(()=>{}).finally(()=>busy.delete(it.id))}
+  });
+  return cl.concat(keep).sort((a,b)=>b.t-a.t);
+}
+async function initCloud(){
+  const C=window.claude;if(!C||!C.use)return;
+  C.use('assets').then(a=>{assetsNS=a||null}).catch(()=>{});
+  C.use('downloads').then(x=>{dl=x||null}).catch(()=>{});
+  try{
+    const[db,user]=await Promise.all([C.use('db'),C.use('user')]);
+    if(!db||!user)return;
+    const uid=await user.id();if(!uid)return;
+    const col=db.collection('data/users/'+uid),busy=new Set();
+    col.onSnapshot(snap=>{
+      cloud=col;
+      const fin=!snap.metadata.fromCache,cd=[],ck=[];
+      snap.docs.forEach(s=>{if(!s.exists)return;const v=Object.assign({},s.data(),{id:s.id});if(v.type==='deco'){const it=toDeco(v,true);if(it)ck.push(it)}else if(okItem(v))cd.push(toItem(v,true))});
+      list=mergeL(list,cd,fin,col,busy,it=>({name:it.name,t:it.t,d:it.d}),saveList);
+      decos=mergeL(decos,ck,fin,col,busy,decoBody,saveDecos);
+      saveList();saveDecos();
+      if(sheet==='gallery')renderSheet();
+      if(tab==='crea'&&!editing&&!gst)renderPanel();
+      if(tab==='deco'&&!editing&&!gst)renderPanel();
+    },()=>{cloud=null});
+  }catch(e){cloud=null}
+}
+
+/* ---------- images importées ---------- */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const blobToData=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+async function readImg(file,max){
+  const url=URL.createObjectURL(file);
+  try{
+    const im=await loadImg(url),W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;if(!W||!H)throw new Error('img');
+    const sc=Math.min(1,max/Math.max(W,H)),cw=Math.max(1,Math.round(W*sc)),chh=Math.max(1,Math.round(H*sc));
+    const cv=document.createElement('canvas');cv.width=cw;cv.height=chh;const x=cv.getContext('2d');x.drawImage(im,0,0,cw,chh);
+    let alpha=false;try{const d=x.getImageData(0,0,cw,chh).data;for(let k=3;k<d.length;k+=16)if(d[k]<250){alpha=true;break}}catch(e){}
+    const type=alpha?'image/png':'image/jpeg';
+    const blob=await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('img')),type,.86));
+    return{blob,type,a:chh/cw};
+  }finally{URL.revokeObjectURL(url)}
+}
+const IDB={db:null,urls:{},miss:new Set(),busy:new Set(),
+  open(){return this.db||(this.db=new Promise((ok,no)=>{try{const q=indexedDB.open('studio-rose',1);q.onupgradeneeded=()=>q.result.createObjectStore('img');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}catch(e){no(e)}}))},
+  async put(key,blob){const db=await this.open();await new Promise((ok,no)=>{const t=db.transaction('img','readwrite');t.objectStore('img').put(blob,key);t.oncomplete=ok;t.onerror=()=>no(t.error)});this.urls[key]=URL.createObjectURL(blob)},
+  async get(key){if(this.urls[key])return this.urls[key];const db=await this.open();const b=await new Promise((ok,no)=>{const q=db.transaction('img').objectStore('img').get(key);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});if(b)this.urls[key]=URL.createObjectURL(b);return this.urls[key]||null}
+};
+let rrT=0;
+const U=src=>{if(!src||!src.startsWith('idb:'))return src;const k=src.slice(4);if(IDB.urls[k])return IDB.urls[k];if(!IDB.busy.has(k)&&!IDB.miss.has(k)){IDB.busy.add(k);IDB.get(k).then(u=>{IDB.busy.delete(k);if(!u)IDB.miss.add(k);else if(!rrT)rrT=requestAnimationFrame(()=>{rrT=0;if(!gst&&!live&&!editing){renderStage();renderPanel();if(sheet==='gallery')renderSheet()}})}).catch(()=>{IDB.busy.delete(k);IDB.miss.add(k)})}return''};
+async function storeImg(r){
+  if(assetsNS){try{const u=await assetsNS.upload(r.blob,{type:r.type});if(u&&u.id){const s='/_blob/'+u.id;if(okSrc(s))return s}}catch(e){}}
+  try{const k='i'+rid();await IDB.put(k,r.blob);return'idb:'+k}catch(e){}
+  return await blobToData(r.blob);
+}
+async function onFile(inp){
+  const f=inp.files&&inp.files[0];const isTx=inp.id==='ftx',isPh=inp.id.startsWith('fph');inp.value='';if(!f)return;
+  if(isPh){
+    toast('Chargement de la photo…');
+    try{
+      const r=await readImg(f,assetsNS?1600:1000),src=await storeImg(r),a=r3(r.a),keep=D.ph&&D.ph.an;
+      commit(()=>{D.ph={src,a,an:keep?keep.map(q=>Object.assign({},q,{y:Math.min(q.y,a)})):defAnchors(a)}});
+      view='photo';edit='ph';phSel=0;ssel=null;saveUI();renderStage();renderPanel();
+      toast(keep?'Photo changée':'Touche la base du pouce sur la photo');
+    }catch(e){toast('Impossible de lire cette photo')}
+    return;
+  }
+  toast('Chargement de l\'image…');
+  try{
+    const r=await readImg(f,isTx?900:512),src=await storeImg(r);
+    if(isTx){
+      const Hr=hRel(D),t={src,a:r3(r.a),x:0,y:r3(-Hr/2),s:r3(Math.max(1,Hr/r.a)*1.05),r:0};
+      tab='motif';edit='tx';ssel=null;
+      commit(()=>sel.forEach(i=>{D.nails[i].tx=Object.assign({},t)}));
+      renderTabs();toast('Image placée');
+    }else{
+      const it={id:'k'+rid(),k:'i',src,a:r3(r.a),t:Date.now(),sync:false};
+      addDecoLib(it);addSticker({k:'i',src,a:it.a,s:.6});
+    }
+  }catch(e){toast('Impossible de lire cette image')}
+}
+function addSticker(b){
+  if((cur().st||[]).length>=40){toast('Maximum 40 déco par ongle');return}
+  const id='s'+rid(),Hr=hRel(D),st=Object.assign({i:id,x:0,y:r3(-Hr*.5),r:0,a:1},b);
+  tab='deco';edit='st';ssel=id;
+  commit(()=>sel.forEach(i=>{const n=D.nails[i];n.st=(n.st||[]).concat(JSON.parse(JSON.stringify(st)))}));
+  renderTabs();
+}
+function saveDD(){
+  if(!dd.length){toast('Dessine quelque chose d\'abord');return}
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  dd.forEach(s=>{const h=s.w*500;for(let j=0;j<s.p.length;j+=2){x0=Math.min(x0,s.p[j]-h);x1=Math.max(x1,s.p[j]+h);y0=Math.min(y0,s.p[j+1]-h);y1=Math.max(y1,s.p[j+1]+h)}});
+  const bw=Math.max(10,x1-x0),bh=Math.max(10,y1-y0),k=1000/bw;
+  const dr=dd.map(s=>({i:s.i,c:s.c,w:Math.round(s.w*1000/bw*1e4)/1e4,p:s.p.map((v,j)=>Math.round((v-(j%2?y0:x0))*k))}));
+  const it={id:'k'+rid(),k:'d',dr,a:r3(bh/bw),t:Date.now(),sync:false};
+  dd=[];closeSheet();addDecoLib(it);addSticker({k:'d',dr,a:it.a,s:.6});
+}
+
+/* ---------- stylet, dessin et gestes ---------- */
+const ptrs=new Map();let gst=null,live=null,erasing=null,raf=0;
+const tipOf=e=>{const t=e.pointerType==='touch';return{x:e.clientX+(t?OFF.x:0),y:e.clientY+(t?OFF.y:0),t:e.pointerType}};
+function toLocal(g,x,y){if(!g||!g.getScreenCTM)return null;const m=g.getScreenCTM();if(!m)return null;const svg=g.ownerSVGElement||g,pt=svg.createSVGPoint();pt.x=x;pt.y=y;const r=pt.matrixTransform(m.inverse());return[r.x,r.y]}
+const drawG=mode=>mode==='dd'?$('#dsg'):$('#eg');
+function showPen(sp,mode){
+  const el=$('#pen');if(sp.t!=='touch'){el.hidden=true;return}
+  const g=drawG(mode),m=g&&g.getScreenCTM(),k=m?Math.hypot(m.a,m.b):1;
+  const wid=(mode==='dd'?PW[pen.w]*1000:PW[pen.w]*geoCur().w)*k,r=Math.max(2.5,(pen.tool==='er'?Math.max(wid,14):wid)/2);
+  const pr=$('#pr'),pr2=$('#pr2');pr.setAttribute('r',r3(r+1.3));pr2.setAttribute('r',r3(r));pr2.setAttribute('fill',pen.tool==='er'?'none':pen.c);pr2.setAttribute('fill-opacity','.75');
+  el.hidden=false;el.style.transform=`translate(${sp.x-80}px,${sp.y-80}px)`;
+}
+const hidePen=()=>{const el=$('#pen');if(el)el.hidden=true};
+function startDraw(e,mode){
+  const g=drawG(mode),sp=tipOf(e),L=toLocal(g,sp.x,sp.y);if(!L)return;
+  showPen(sp,mode);
+  if(pen.tool==='er'){erasing={mode,pushed:false};eraseAt(L,mode);return}
+  const host=mode==='dd'?$('#dsg'):$('#elive');if(!host)return;
+  const w=mode==='dd'?1000:geoCur().w,path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('fill','none');path.setAttribute('stroke',pen.c);path.setAttribute('stroke-width',PW[pen.w]*w);path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');
+  host.appendChild(path);
+  live={mode,pts:[L],path,min:w*.008};
+  drawLive();
+}
+function drawLive(){if(live)live.path.setAttribute('d',sPath(live.pts.flat()))}
+function moveDraw(e){
+  const st=live||erasing,sp=tipOf(e),L=toLocal(drawG(st.mode),sp.x,sp.y);if(!L)return;
+  showPen(sp,st.mode);
+  if(erasing){eraseAt(L,erasing.mode);return}
+  const q=live.pts[live.pts.length-1];if(Math.hypot(L[0]-q[0],L[1]-q[1])<live.min||live.pts.length>3000)return;
+  live.pts.push(L);if(!raf)raf=requestAnimationFrame(()=>{raf=0;drawLive()});
+}
+function endDraw(){
+  hidePen();
+  if(erasing){const m=erasing.mode,p=erasing.pushed;erasing=null;if(p&&m!=='dd'){renderPanel();renderHead();saveDraft()}return}
+  const L=live;live=null;if(!L)return;
+  if(L.mode==='dd'){const pts=rdp(L.pts,3.5);dd.push({i:rid(),c:pen.c,w:PW[pen.w],p:pts.flatMap(([x,y])=>[Math.round(x),Math.round(y)])});renderDD();return}
+  const w=geoCur().w,pts=rdp(L.pts,w*.0035),p=pts.flatMap(([x,y])=>[Math.round(x/w*1000),Math.round(y/w*1000)]),id=rid();
+  commit(()=>sel.forEach(i=>{const n=D.nails[i];n.dr=(n.dr||[]).concat({i:id,c:pen.c,w:PW[pen.w],p:p.slice()})}));
+}
+function cancelLive(){if(live&&live.path)live.path.remove();live=null;hidePen()}
+const hitStroke=(p,P,tol)=>{for(let j=0;j<p.length;j+=2)if(Math.hypot(p[j]-P[0],p[j+1]-P[1])<tol)return true;return false};
+function eraseAt(L,mode){
+  if(mode==='dd'){const n0=dd.length;dd=dd.filter(s=>!hitStroke(s.p,L,Math.max(s.w*500,22)));if(dd.length!==n0)renderDD();return}
+  const w=geoCur().w,P=[L[0]/w*1000,L[1]/w*1000],hits=(cur().dr||[]).filter(s=>hitStroke(s.p,P,Math.max(s.w*500,40))).map(s=>s.i);
+  if(!hits.length)return;
+  if(!erasing.pushed){pushHist();erasing.pushed=true}
+  sel.forEach(i=>{const m=D.nails[i];if(m.dr)m.dr=m.dr.filter(s=>!hits.includes(s.i))});
+  renderStage();
+}
+function gestTarget(){if(edit==='ph')return D.ph?D.ph.an[phSel]:null;const n=cur();if(edit==='tx')return n.tx||null;if(edit==='st'&&ssel)return(n.st||[]).find(s=>s.i===ssel)||null;return null}
+const locPtrs=()=>{const g=edit==='ph'?$('#pgr'):$('#eg');return[...ptrs.values()].slice(0,2).map(p=>toLocal(g,p.x,p.y)).filter(Boolean)};
+function gestRebase(){const t=gestTarget(),P=locPtrs();if(!t||!P.length){gst=null;return}gst=Object.assign(gst||{pushed:false},{b:{x:t.x,y:t.y,s:t.s,r:t.r},P})}
+function gestMove(){
+  const t=gestTarget();if(!t||!gst)return;
+  const Q=locPtrs();if(Q.length!==gst.P.length){gestRebase();return}
+  if(tap){const p0=[...ptrs.values()][0];if(!p0||Math.hypot(p0.x-tap.x,p0.y-tap.y)<7)return;tap=null}
+  const w=edit==='ph'?1000:geoCur().w,b=gst.b,P=gst.P;let x,y,s=b.s,r=b.r;
+  if(Q.length===1){x=b.x+(Q[0][0]-P[0][0])/w;y=b.y+(Q[0][1]-P[0][1])/w}
+  else{const dp=[P[1][0]-P[0][0],P[1][1]-P[0][1]],dq=[Q[1][0]-Q[0][0],Q[1][1]-Q[0][1]],lp=Math.hypot(dp[0],dp[1])||1,lq=Math.hypot(dq[0],dq[1]);
+    s=b.s*lq/lp;r=b.r+(Math.atan2(dq[1],dq[0])-Math.atan2(dp[1],dp[0]))*180/Math.PI;
+    x=b.x+((Q[0][0]+Q[1][0])-(P[0][0]+P[1][0]))/2/w;y=b.y+((Q[0][1]+Q[1][1])-(P[0][1]+P[1][1]))/2/w}
+  const lim=edit==='tx'?[.15,8]:edit==='ph'?[.01,.45]:[.04,2.5];
+  s=Math.max(lim[0],Math.min(lim[1],s));r=((r%360)+540)%360-180;if(edit==='ph'){x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(D.ph.a,y))}else{x=Math.max(-3,Math.min(3,x));y=Math.max(-6,Math.min(3,y))}
+  if(!gst.pushed){pushHist();gst.pushed=true}
+  applyT({x:r3(x),y:r3(y),s:r3(s),r:r1(r)});
+}
+function applyT(v){
+  if(edit==='ph'){if(D.ph)Object.assign(D.ph.an[phSel],v)}
+  else if(edit==='tx')sel.forEach(i=>{const t=D.nails[i].tx;if(t)Object.assign(t,v)});
+  else sel.forEach(i=>{const t=(D.nails[i].st||[]).find(z=>z.i===ssel);if(t)Object.assign(t,v)});
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;liveT()});
+}
+function liveT(){
+  const t=gestTarget();if(!t)return;const T=edit==='ph'?phT(t):tf(t,geoCur().w);
+  if(edit==='ph'){const el=document.querySelector(`#pnl [data-pa="${phSel}"]`);if(el)el.setAttribute('transform',T)}
+  else if(edit==='tx')['#etx','#etxg'].forEach(q=>{const el=$(q);if(el)el.setAttribute('transform',T)});
+  else{const el=document.querySelector(`#eg [data-sk="${ssel}"]`);if(el)el.setAttribute('transform',T);const sb=$('#esel');if(sb)sb.setAttribute('transform',T)}
+  const a=$('#rs'),b=$('#rr');if(a&&document.activeElement!==a)a.value=t.s;if(b&&document.activeElement!==b)b.value=Math.round(t.r);
+}
+function gestEnd(){const p=gst&&gst.pushed;gst=null;const t=gestTarget();if(edit==='st'&&t&&t.k==='j')lastJ[t.t]=t.s;if(p){renderHead();saveDraft();renderPanel()}}
+document.addEventListener('pointerdown',e=>{
+  const onArt=!!edit&&!sheet&&!!e.target.closest('#art'),onDd=sheet==='ddraw'&&!!e.target.closest('#dsv');
+  if(!onArt&&!onDd)return;
+  e.preventDefault();
+  try{(onArt?$('#art'):$('#dsv')).setPointerCapture(e.pointerId)}catch(_){}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const mode=onDd?'dd':edit;
+  if(mode==='draw'||mode==='dd'){if(ptrs.size>1){cancelLive();erasing=null;return}startDraw(e,mode);return}
+  if(edit==='st'&&ptrs.size===1){const sk=e.target.closest('[data-sk]');if(sk&&sk.dataset.sk!==ssel){ssel=sk.dataset.sk;renderStage();renderPanel()}}
+  if(edit==='ph')tap=ptrs.size===1?{x:e.clientX,y:e.clientY,nail:false}:null;
+  gestRebase();
+},{passive:false});
+document.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(live||erasing)moveDraw(e);else if(gst)gestMove();
+},{passive:false});
+const ptrEnd=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(live||erasing){endDraw();return}if(gst){if(ptrs.size)gestRebase();else{const t=tap;tap=null;if(edit==='ph'&&t&&!t.nail&&!gst.pushed&&e.type==='pointerup')placeAt(e);gestEnd()}}else tap=null};
+function placeAt(e){
+  const L=toLocal($('#pgr'),e.clientX,e.clientY);if(!L||!D.ph)return;const k=phSel;
+  commit(()=>{const an=D.ph.an[k];an.x=r3(Math.max(0,Math.min(1,L[0]/1000)));an.y=r3(Math.max(0,Math.min(D.ph.a,L[1]/1000)))});
+  phSel=(k+1)%5;renderStage();renderPanel();toast(k<4?'Maintenant : '+FING[phSel].n:'Les 5 ongles sont placés');
+}
+document.addEventListener('pointerup',ptrEnd);document.addEventListener('pointercancel',ptrEnd);
+
+/* ---------- image exportée ---------- */
+const imgCache={};
+async function resolveImgs(Dx){
+  const srcs=new Set();if(Dx.ph)srcs.add(Dx.ph.src);Dx.nails.forEach(n=>{if(n.tx)srcs.add(n.tx.src);(n.st||[]).forEach(s=>{if(s.k==='i')srcs.add(s.src)})});
+  const map={};
+  for(const s of srcs){if(s.startsWith('data:')){map[s]=s;continue}try{if(!imgCache[s]){const real=s.startsWith('idb:')?await IDB.get(s.slice(4)):s;if(!real)throw 0;const r=await fetch(real);if(!r.ok)throw 0;imgCache[s]=await blobToData(await r.blob())}map[s]=imgCache[s]}catch(e){map[s]=null}}
+  return map;
+}
+function fitT(x,t,mw){if(x.measureText(t).width<=mw)return t;while(t.length>1&&x.measureText(t+'…').width>mw)t=t.slice(0,-1);return t+'…'}
+function usedColors(){const s=[];D.nails.forEach(n=>{[n.c1].concat(n.mot!=='uni'?[n.c2]:[]).forEach(c=>{if(!s.includes(c))s.push(c)})});return s}
+async function makePNG(){
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const x=cv.getContext('2d'),SF='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',map=await resolveImgs(D);
+  x.fillStyle='#fde6ec';x.fillRect(0,0,W,H);
+  const eo={cp:'x',wh:[960,1056],img:s=>map[s]||null},img=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(view==='photo'&&D.ph?photoSVG(D,'x',eo):handSVG(D,'x',eo)));
+  x.drawImage(img,60,90,960,1056);
+  try{await document.fonts.load('64px "DM Serif Display"')}catch(e){}
+  x.fillStyle='#2b1219';x.font='64px "DM Serif Display",Georgia,serif';x.fillText(fitT(x,curName||'Ma création',960),60,104);
+  const cols=usedColors().slice(0,6),ch=100+Math.max(1,Math.ceil(cols.length/3))*88,cy=1300-ch;x.fillStyle='#ffffff';x.beginPath();if(x.roundRect)x.roundRect(40,cy,1000,ch,36);else x.rect(40,cy,1000,ch);x.fill();
+  const fins=[...new Set(D.nails.map(n=>FINS.find(f=>f.id===n.fin).n))].join(', ');
+  x.fillStyle='#7a5a66';x.font='600 28px '+SF;x.fillText(fitT(x,SHAPES.find(s=>s.id===D.shape).n+' · '+lenName(D.ln)+' · '+fins,920),80,cy+58);
+  cols.forEach((c,j)=>{const px=80+(j%3)*315,py=cy+128+Math.floor(j/3)*88;x.beginPath();x.arc(px+26,py,26,0,Math.PI*2);x.fillStyle=c;x.fill();x.lineWidth=2;x.strokeStyle='rgba(0,0,0,.15)';x.stroke();x.fillStyle='#2b1219';x.font='600 26px '+SF;x.fillText(fitT(x,colorName(c),220),px+66,py-4);x.fillStyle='#7a5a66';x.font='24px '+SF;x.fillText(c.toUpperCase(),px+66,py+26)});
+  x.fillStyle='#b8879a';x.font='30px "DM Serif Display",Georgia,serif';x.fillText('Le Studio Rose\'s',60,H-14);
+  return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('png')),'image/png'));
+}
+async function buildPNG(){
+  try{const b=await makePNG();if(sheet!=='export')return;png=b;pngUrl=URL.createObjectURL(b);const im=$('#exi');if(im)im.src=pngUrl;const bt=$('#dlb');if(bt)bt.disabled=false}
+  catch(e){if(sheet==='export')$('#shb').innerHTML='<div class="empty"><p><b>L\'image n\'a pas pu être créée sur cet appareil.</b></p></div>'}
+}
+async function download(){
+  if(!png)return;
+  const fn=((curName||'design-ongles').replace(/[\\/:*?"<>|]/g,'').trim()||'design-ongles')+'.png';
+  if(dl){try{await dl.save({filename:fn,data:png})}catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'Un instant, puis réessaie':'Maintiens ton doigt sur l\'image pour l\'enregistrer')}return}
+  try{const f=new File([png],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}}catch(e){}
+  try{const a=document.createElement('a');a.href=pngUrl;a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Maintiens ton doigt sur l\'image pour l\'enregistrer')}
+}
+
+/* ---------- actions ---------- */
+const forSel=fn=>sel.forEach(i=>fn(D.nails[i]));
+document.addEventListener('click',e=>{
+  if(!edit){const g=e.target.closest('#art [data-i]');if(g){pick(+g.dataset.i);return}}
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const a=b.dataset.act,v=b.dataset.v;
+  switch(a){
+    case 'tab':tab=v;edit=null;ssel=null;renderTabs();renderStage();renderPanel();$('#panel').scrollTop=0;saveUI();break;
+    case 'all':sel=[0,1,2,3,4];renderStage();renderSel();renderPanel();break;
+    case 'fsel':pick(+v);break;
+    case 'view':view=v;renderStage();saveUI();break;
+    case 'shape':if(D.shape!==v)commit(()=>{D.shape=v});break;
+    case 'freset':commit(()=>{D.ar=0;D.fi=0;D.lg=1});break;
+    case 'mreset':commit(()=>forSel(n=>{delete n.ms;delete n.mr}));break;
+    case 'skin':if(D.skin!==+v)commit(()=>{D.skin=+v});break;
+    case 'gem':if(D.gem!==v)commit(()=>{D.gem=v});break;
+    case 'ct':ct=+v;renderPanel();break;
+    case 'color':commit(()=>forSel(n=>{n['c'+ct]=v}));break;
+    case 'fin':case 'mot':case 'deco':commit(()=>forSel(n=>{n[a]=v}));break;
+    case 'preset':{const s=D.skin,ph=D.ph,p=PRE[+v];commit(()=>{D=clean(p.d);D.skin=s;if(ph)D.ph=ph});toast(p.n);break}
+    case 'go2':ct=2;tab='couleur';edit=null;renderTabs();renderStage();renderPanel();$('#panel').scrollTop=0;saveUI();break;
+    case 'undo':undo();break;
+    case 'redo':redo();break;
+    case 'gallery':case 'save':case 'export':openSheet(a);break;
+    case 'close':closeSheet();break;
+    case 'open':openDesign(v);break;
+    case 'del':if(pend===v){pend=null;delItem(v)}else{pend=v;setTimeout(()=>{if(pend===v){pend=null;if(sheet==='gallery')renderSheet();if(tab==='crea')renderPanel()}},4000)}renderSheet();if(tab==='crea')renderPanel();break;
+    case 'new':doSave(false);break;
+    case 'upd':doSave(true);break;
+    case 'dl':download();break;
+    case 'emode':edit=v;ssel=null;tab='motif';renderTabs();renderStage();renderPanel();$('#panel').scrollTop=0;break;
+    case 'done':edit=null;ssel=null;hidePen();renderStage();renderPanel();break;
+    case 'txc':{const Hr=hRel(D);commit(()=>forSel(n=>{if(n.tx){n.tx.x=0;n.tx.y=r3(-Hr/2)}}));break}
+    case 'rmtx':commit(()=>forSel(n=>{delete n.tx}));break;
+    case 'dundo':if(sheet==='ddraw'){dd.pop();renderDD()}else{const l=(cur().dr||[]).slice(-1)[0];if(l)commit(()=>forSel(n=>{if(n.dr)n.dr=n.dr.filter(s=>s.i!==l.i)}))}break;
+    case 'dclr':if(sheet==='ddraw'){dd=[];renderDD()}else if(sel.some(i=>(D.nails[i].dr||[]).length))commit(()=>forSel(n=>{delete n.dr}));break;
+    case 'ptool':pen.tool=v;renderTools();break;
+    case 'pw':pen.w=+v;renderTools();break;
+    case 'pc':pen.c=v;pen.tool='pen';renderTools();break;
+    case 'newdd':openSheet('ddraw');break;
+    case 'dsave':saveDD();break;
+    case 'addmy':{const it=decos.find(x=>x.id===v);if(it)addSticker(it.k==='i'?{k:'i',src:it.src,a:it.a,s:.6}:{k:'d',dr:it.dr,a:it.a,s:.6});break}
+    case 'kdel':if(pendK===v){pendK=null;delDeco(v)}else{pendK=v;setTimeout(()=>{if(pendK===v){pendK=null;if(tab==='deco')renderPanel()}},4000)}renderPanel();break;
+    case 'addj':addSticker({k:'j',t:v,c:jcol,s:lastJ[v]||.24,a:1});break;
+    case 'jnew':jcol=v;renderPanel();break;
+    case 'jcol':jcol=v;commit(()=>forSel(n=>{const t=(n.st||[]).find(z=>z.i===ssel);if(t&&t.k==='j')t.c=v}));break;
+    case 'sdel':if(ssel){const id=ssel;ssel=null;commit(()=>forSel(n=>{if(n.st)n.st=n.st.filter(z=>z.i!==id)}))}break;
+    case 'phplace':edit='ph';phSel=0;ssel=null;renderStage();renderPanel();$('#panel').scrollTop=0;break;
+    case 'phs':phSel=+v;renderStage();renderPanel();break;
+    case 'phall':if(D.ph)commit(()=>D.ph.an.forEach(an=>{an.s=r3(Math.max(.01,Math.min(.45,an.s*(+v>0?1.06:1/1.06))))}));break;
+    case 'phrm':edit=null;commit(()=>{delete D.ph});break;
+    case 'edst':{const l=(cur().st||[]).slice(-1)[0];edit='st';ssel=l?l.i:null;renderStage();renderPanel();break}
+  }
+});
+document.addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='rs'||id==='rr'){const t=gestTarget();if(!t)return;if(!editing){pushHist();editing=true}const v={x:t.x,y:t.y,s:t.s,r:t.r};if(id==='rs')v.s=+e.target.value;else v.r=+e.target.value;applyT(v);return}
+  if(id==='ppick'){const v=okHex(e.target.value);if(v){pen.c=v;pen.tool='pen'}return}
+  if(id==='jpick'){const v=okHex(e.target.value);if(v)jcol=v;return}
+  if(id==='jcpick'){const v=okHex(e.target.value);if(!v)return;if(!editing){pushHist();editing=true}jcol=v;forSel(n=>{const t=(n.st||[]).find(z=>z.i===ssel);if(t&&t.k==='j')t.c=v});renderStage();renderHead();saveDraft();return}
+  const DK={rl:'ln',rar:'ar',rfi:'fi',rlg:'lg'};
+  if(DK[id]){if(!editing){pushHist();editing=true}D[DK[id]]=+e.target.value;renderStage();renderHead();saveDraft();const l=$('#lnn');if(l)l.textContent=lenName(D.ln);return}
+  if(id==='ms'||id==='mr'){if(!editing){pushHist();editing=true}const v=+e.target.value;forSel(n=>{n[id]=v});renderStage();renderHead();saveDraft();return}
+  if(id!=='pick')return;
+  const v=okHex(e.target.value);if(!v)return;
+  if(!editing){pushHist();editing=true}
+  forSel(n=>{n['c'+ct]=v});
+  renderStage();renderHead();saveDraft();
+  const cn=$('#cn'),ch=$('#ch');if(cn)cn.textContent=colorName(v);if(ch)ch.textContent=v.toUpperCase();
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='rs'||id==='rr'){editing=false;const t=gestTarget();if(edit==='st'&&t&&t.k==='j')lastJ[t.t]=t.s;changed();return}
+  if(id==='pick'||['rl','rar','rfi','rlg','ms','mr'].includes(id)){editing=false;renderPanel();return}
+  if(id==='ppick'){renderTools();return}
+  if(id==='jpick'||id==='jcpick'){editing=false;renderPanel();return}
+  if(id==='ftx'||id==='fdi'||id.startsWith('fph'))onFile(e.target);
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(sheet){closeSheet();return}if(edit){edit=null;ssel=null;renderStage();renderPanel();return}}
+  if(e.key==='Enter'&&e.target.id==='nm'){e.preventDefault();doSave(!!curId);return}
+  const tg=document.activeElement&&document.activeElement.tagName;
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&tg!=='INPUT'){e.preventDefault();e.shiftKey?redo():undo()}
+});
+
+/* ---------- départ ---------- */
+function start(data){
+  $('#gdefs').innerHTML=commonDefs('c')+jewelDefs('c');
+  list=(LS.get('so_designs',[])||[]).filter(okItem).map(x=>toItem(x,!!x.sync));
+  decos=(LS.get('so_decos',[])||[]).map(x=>toDeco(x,!!(x&&x.sync))).filter(Boolean);
+  const ui=LS.get('so_ui',{})||{};
+  if(TABS.some(t=>t[0]===ui.tab))tab=ui.tab;
+  if(ui.view==='plan'||ui.view==='photo')view=ui.view;
+  const dr=data&&data.d?data:LS.get('so_draft',null);
+  D=clean(dr&&dr.d?dr.d:PRE[0].d);
+  if(dr&&dr.d){curId=typeof dr.curId==='string'?dr.curId:null;curName=typeof dr.curName==='string'?dr.curName.slice(0,40):''}
+  if(data&&TABS.some(t=>t[0]===data.tab))tab=data.tab;
+  if(data&&['plan','main','photo'].includes(data.view))view=data.view;
+  renderStage();renderSel();renderTabs();renderPanel();renderHead();
+  initCloud();
+}
+try{window.claude?.hot?.snapshot?.(()=>({d:D,curId,curName,tab,view}))}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
