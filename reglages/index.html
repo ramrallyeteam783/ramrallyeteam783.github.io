@@ -15,7 +15,7 @@ main{padding:18px;max-width:1700px;margin:0 auto}
 #login{max-width:560px;margin:40px auto;display:flex;flex-direction:column;gap:12px}
 #login p{margin:0;color:var(--muted)}
 #code{min-height:110px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:14px;resize:vertical}
-#msg{min-height:1.4em;color:var(--accent)}
+#msg{min-height:1.4em;color:var(--accent)}#paire{font:800 54px/1.1 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--accent);text-align:center;padding:18px;border:2px dashed var(--accent);border-radius:14px;background:#151b1e}.petit{font-size:14px}details{border-top:1px solid var(--line);padding-top:10px}details summary{cursor:pointer;color:var(--muted)}details[open] textarea{width:100%;margin:10px 0}
 #vues{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:1100px){#vues{grid-template-columns:minmax(0,1fr)}}
 .vue{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
@@ -30,9 +30,15 @@ main{padding:18px;max-width:1700px;margin:0 auto}
 <header><h1><b>RAM</b> · Réglages</h1><span class="info" id="hInfo">Change les réglages de tes appareils sur l’ordi.</span><span style="flex:1"></span><button id="sortir" hidden>Changer de passe</button></header>
 <main>
   <section id="login">
-    <p>Colle ton <b>code de passe RAM</b> (le même que dans RAM, Réglages &gt; Passe). L’ordi est lié à ta passe : 1 ordinateur par passe, en plus de tes appareils.</p>
-    <textarea id="code" spellcheck="false" autocomplete="off" aria-label="Code de passe"></textarea>
-    <button class="go" id="ouvrir">Ouvrir mes réglages</button>
+    <h2 style="margin:0">Lier cet ordinateur à ta passe</h2>
+    <p>Dans RAM, sur un appareil qui a ta passe : <b>Réglages &gt; Passe &gt; Activer l’ordinateur</b>, puis tape ce code :</p>
+    <div id="paire" aria-live="polite">· · ·</div>
+    <p id="paireMsg" class="petit">Il faut Internet sur l’appareil et ici. Le code dure 10 minutes. 1 ordinateur par passe, en plus de tes appareils.</p>
+    <button id="paireNouv" hidden>Nouveau code</button>
+    <details><summary>Ou colle ton code de passe</summary>
+      <textarea id="code" spellcheck="false" autocomplete="off" aria-label="Code de passe"></textarea>
+      <button class="go" id="ouvrir">Ouvrir mes réglages</button>
+    </details>
     <div id="msg" role="status"></div>
   </section>
   <section id="app" hidden>
@@ -109,7 +115,7 @@ function batit(){ const B=$('vues'); B.innerHTML='';
   VS.forEach((_,i)=>charge(i)); }
 addEventListener('resize',()=>VS.forEach((_,i)=>taille(i)));
 setInterval(surveille,1500);
-async function ouvrir(code){ const m=$('msg'); m.textContent='Vérification de la passe…'; $('ouvrir').disabled=true;
+async function ouvrir(code){ clearTimeout(paireT); const m=$('msg'); m.textContent='Vérification de la passe…'; $('ouvrir').disabled=true;
   try{ const p=await check(code); if(!p||!p.id){ m.textContent='Ce code n’est pas une passe RAM valide.'; return; }
     const c=await cleOrdi(p,code); if(c.err){ m.textContent=c.err; return; }
     m.textContent='Ouverture de RAM…'; HTML=await ouvrirRam(c.k); P=p; CODE=code;
@@ -121,7 +127,20 @@ async function ouvrir(code){ const m=$('msg'); m.textContent='Vérification de l
   finally{ $('ouvrir').disabled=false; } }
 $('ouvrir').onclick=()=>ouvrir(String($('code').value||'').replace(/\s+/g,''));
 $('sortir').onclick=()=>{ put('reglages.code',''); location.reload(); };
-const mem=get('reglages.code'); if(mem){ $('code').value=mem; ouvrir(mem); }
+/* Comme le convertisseur (Simon, 16 déc. 2026) : un code de 6 lettres tapé dans RAM ; l'ordi reçoit la passe sans qu'on la voie. */
+let paireT=0, paireFin=0;
+async function paireDebut(){ clearTimeout(paireT); $('paireNouv').hidden=true; $('paire').textContent='· · ·'; $('paireMsg').textContent='Il faut Internet sur l’appareil et ici. Le code dure 10 minutes. 1 ordinateur par passe, en plus de tes appareils.';
+  const pc=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  try{ const r=await fetch(SRV+'/conv-paire',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pc,sorte:'ordi',nom:'Ordi (réglages)'})}), j=await r.json();
+    if(!j.ok) throw 0; $('paire').textContent=j.code.slice(0,3)+' '+j.code.slice(3); paireFin=Date.now()+600000; paireAttend(j.code,j.secret); }
+  catch(e){ $('paire').textContent='—'; $('paireMsg').textContent='Pas de réseau : réessaie.'; $('paireNouv').hidden=false; } }
+async function paireAttend(c,sec){ if(Date.now()>paireFin){ $('paire').textContent='—'; $('paireMsg').textContent='Le code est expiré.'; $('paireNouv').hidden=false; return; }
+  try{ const r=await fetch(SRV+'/conv-attente',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({paire:c,secret:sec})}), j=await r.json().catch(()=>({}));
+    if(j.ok&&j.code){ $('paireMsg').textContent='Lié ! Ouverture…'; ouvrir(String(j.code).replace(/\s+/g,'')); return; }
+    if(r.status===404){ $('paire').textContent='—'; $('paireMsg').textContent='Le code est expiré.'; $('paireNouv').hidden=false; return; } }catch(e){}
+  paireT=setTimeout(()=>paireAttend(c,sec),3000); }
+$('paireNouv').onclick=paireDebut;
+const mem=get('reglages.code'); if(mem){ $('code').value=mem; ouvrir(mem).then(()=>{ if(!$('login').hidden) paireDebut(); }); } else paireDebut();
 }
 </script>
 </body></html>
