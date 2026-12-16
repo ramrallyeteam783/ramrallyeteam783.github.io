@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr-CA" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="google" content="notranslate">
+<title>Réglages RAM</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1316;--panel:#1a2125;--line:#33404a;--fg:#eef1f2;--muted:#9aa6ab;--accent:#ffc21a;--bad:#ff5a5a;--ok:#3ecf6e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:#12181b}
+header h1{margin:0;font-size:24px;letter-spacing:.02em}header h1 b{color:var(--accent)}
+header .info{color:var(--muted);font-size:14px}
+button,select,textarea{font:inherit;color:var(--fg);background:#253038;border:1px solid var(--line);border-radius:8px}
+button{min-height:44px;padding:0 16px;font-weight:700;cursor:pointer}button.go{background:var(--accent);color:#111;border-color:var(--accent)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:18px;max-width:1700px;margin:0 auto}
+#login{max-width:560px;margin:40px auto;display:flex;flex-direction:column;gap:12px}
+#login p{margin:0;color:var(--muted)}
+#code{min-height:110px;padding:10px;font-family:ui-monospace,Consolas,monospace;font-size:14px;resize:vertical}
+#msg{min-height:1.4em;color:var(--accent)}
+#vues{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:1100px){#vues{grid-template-columns:minmax(0,1fr)}}
+.vue{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.vue.tab{grid-row:span 2}
+.vh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vh b{font-size:17px}.vh select{min-height:40px;flex:1;padding:0 8px}
+.st{font-size:13px;color:var(--muted);min-height:1.3em}.st.ok{color:var(--ok)}.st.err{color:var(--bad)}
+.cadre{position:relative;overflow:hidden;border-radius:10px;background:#000;border:4px solid #2a2f33}
+.cadre iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#000}
+.vide{display:grid;place-items:center;color:var(--muted);padding:20px;text-align:center;position:absolute;inset:0}
+.aide{color:var(--muted);font-size:14px;margin:0 0 14px}
+</style></head><body>
+<header><h1><b>RAM</b> · Réglages</h1><span class="info" id="hInfo">Change les réglages de tes appareils sur l’ordi.</span><span style="flex:1"></span><button id="sortir" hidden>Changer de passe</button></header>
+<main>
+  <section id="login">
+    <p>Colle ton <b>code de passe RAM</b> (le même que dans RAM, Réglages &gt; Passe). L’ordi est lié à ta passe : 1 ordinateur par passe, en plus de tes appareils.</p>
+    <textarea id="code" spellcheck="false" autocomplete="off" aria-label="Code de passe"></textarea>
+    <button class="go" id="ouvrir">Ouvrir mes réglages</button>
+    <div id="msg" role="status"></div>
+  </section>
+  <section id="app" hidden>
+    <p class="aide">Chaque vue est un de tes appareils (choisis lequel en haut de la vue). Change ce que tu veux comme dans RAM : c’est enregistré tout seul, et l’appareil le prend au prochain démarrage avec réseau. Le plus récent gagne.</p>
+    <div id="vues"></div>
+  </section>
+</main>
+<script>
+{
+const SRV='https://ram-passes.ramrallyeteam783.workers.dev';
+const KEYS=[{"kty":"EC","crv":"P-256","x":"K8q4K-Jl_NBrimST1PIFsHy1-5zNl530CohGuZavbn0","y":"CpFurVKwMYfF50CsMobZIdr8qw4mAhidwL6QNvjkvus"}];
+const VUES=[{k:'tab',t:'Tablette (Nav)',w:1005,h:522,role:/^nav/},{k:'cell',t:'Cell debout (Copilote)',w:384,h:744,role:/^copi/},{k:'pil',t:'Cell couché (Pilote)',w:744,h:384,role:/pil$/}];
+const $=id=>document.getElementById(id);
+const b64=x=>{ x=String(x).replace(/-/g,'+').replace(/_/g,'/'); while(x.length%4) x+='='; return Uint8Array.from(atob(x),c=>c.charCodeAt(0)); };
+const get=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const put=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let P=null, CODE='', HTML='', APPS=[], VS=[];
+async function check(code){ try{ const [a,b]=String(code||'').replace(/\s+/g,'').split('.'); if(!a||!b) return null; const data=b64(a), p=JSON.parse(new TextDecoder().decode(data));
+  for(const k of KEYS){ const key=await crypto.subtle.importKey('jwk',k,{name:'ECDSA',namedCurve:'P-256'},false,['verify']); if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64(b),data)) return p; } }catch(e){} return null; }
+/* La clé de l'ordi : paire ECDH non exportable gardée dans IndexedDB (comme la version iPhone) ; le serveur envoie la clé de RAM chiffrée pour elle. */
+function idb(){ return new Promise((ok,ko)=>{ let r; try{ r=indexedDB.open('ram-cle-ordi',1); }catch(e){ return ko(e); } r.onupgradeneeded=()=>r.result.createObjectStore('k'); r.onsuccess=()=>ok(r.result); r.onerror=()=>ko(r.error); }); }
+const idbGet=k=>idb().then(d=>new Promise((ok,ko)=>{ const t=d.transaction('k').objectStore('k').get(k); t.onsuccess=()=>ok(t.result); t.onerror=()=>ko(t.error); }));
+const idbPut=(k,v)=>idb().then(d=>new Promise((ok,ko)=>{ const t=d.transaction('k','readwrite'); t.objectStore('k').put(v,k); t.oncomplete=()=>ok(); t.onerror=()=>ko(t.error); }));
+async function paire(){ let v=null; try{ v=await idbGet('pc'); }catch(e){} if(v&&v.privateKey) return v; v=await crypto.subtle.generateKey({name:'ECDH',namedCurve:'P-256'},false,['deriveKey']); try{ await idbPut('pc',v); }catch(e){} return v; }
+function pcId(){ let i=get('reglages.pc'); if(!i){ i='ordi-'+Math.random().toString(36).slice(2,10); put('reglages.pc',i); } return i; }
+async function cleOrdi(p,code){
+  if(window.__TEST_K) return {k:window.__TEST_K};
+  const dp=await paire(), pub=await crypto.subtle.exportKey('jwk',dp.publicKey); let r, j;
+  try{ r=await fetch(SRV+'/cle-ordi',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:p.id,code,pc:pcId(),nom:(navigator.platform||'Ordi').slice(0,30),pub})}); j=await r.json().catch(()=>({})); }
+  catch(e){ return {err:'Pas de réseau : il faut Internet pour ouvrir tes réglages.'}; }
+  if(!r.ok||!j.ok){ const E={deja:'Un autre ordinateur est déjà lié à cette passe. L’équipe RAM peut le libérer.',inconnue:'Cette passe n’est pas sur le serveur : vérifie le code.',annulee:'Cette passe est annulée.',pause:'Cette passe est en pause.'};
+    return {err:E[j&&j.erreur]||'Le serveur refuse ('+((j&&j.erreur)||r.status)+').'}; }
+  const epub=await crypto.subtle.importKey('jwk',j.epub,{name:'ECDH',namedCurve:'P-256'},false,[]);
+  const aes=await crypto.subtle.deriveKey({name:'ECDH',public:epub},dp.privateKey,{name:'AES-GCM',length:256},false,['decrypt']);
+  return {k:new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},aes,b64(j.ct)))}; }
+async function ouvrirRam(k){ const r=await fetch('../ram/ram.bin',{cache:'no-cache'}); if(!r.ok) throw new Error('ram.bin'); const buf=new Uint8Array(await r.arrayBuffer());
+  if(new TextDecoder().decode(buf.slice(0,4))!=='RAM1') throw new Error('format');
+  const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+  return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(4,16),additionalData:new TextEncoder().encode('RAM1')},key,buf.slice(16))); }
+async function srv(body){ const r=await fetch(SRV+'/reglages',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:P.id,code:CODE,...body})}); const j=await r.json().catch(()=>({})); return {r,j}; }
+async function liste(){ const {r,j}=await srv({}); if(!r.ok||!j.ok) throw new Error((j&&j.erreur)||r.status); return j.appareils||[]; }
+const quand=t=>{ if(!t) return 'pas encore de réglages'; const d=new Date(t); return 'réglages du '+d.toLocaleDateString('fr-CA',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'}); };
+const nomApp=(a,i)=>(a.nom||'Appareil '+(i+1))+(a.role?' · '+a.role.replace('nav','Nav').replace('copi','Copilote').replace('-pil',' / Pilote').replace('-cop',' / Copilote Rek-I'):'');
+/* Une vue = RAM dans un cadre, avec son propre rangement (préfixe) ; le cadre est en « mode ordi » (window.__RAM_ORDI). */
+function pfxOf(i){ return 'reglages.v'+i+':'; }
+function nettoie(pfx){ try{ const L=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(pfx)) L.push(k); } L.forEach(k=>localStorage.removeItem(k)); }catch(e){} }
+function charge(i){ const V=VS[i], a=APPS.find(x=>x.app===V.app); const pfx=pfxOf(i); nettoie(pfx); V.last=null; V.pret=false; clearTimeout(V.t);
+  const cad=V.el.querySelector('.cadre'); cad.querySelectorAll('iframe,.vide').forEach(e=>e.remove());
+  if(!a){ cad.insertAdjacentHTML('beforeend','<div class="vide">Choisis un appareil en haut de cette vue.</div>'); return; }
+  put(pfx+'cap.set',JSON.stringify((a.data&&a.data.set)||{})); put(pfx+'cap.newsSeen',JSON.stringify('2099.01.01.999')); put(pfx+'cap.devId',JSON.stringify('ordi-vue'+i));
+  const tete=`<base href="${location.origin}/ram/"><script>(function(){var P=${JSON.stringify(pfx)},S=Storage.prototype,g=S.getItem,t=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return t.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};window.__RAM_ORDI=1;})()<\/script>`;
+  const html=HTML.replace(/<head>/i,'<head>'+tete); const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  const f=document.createElement('iframe'); f.title=V.t; f.width=V.w; f.height=V.h; f.style.width=V.w+'px'; f.style.height=V.h+'px'; f.src=u; cad.appendChild(f); taille(i);
+  st(i,'Chargement…'); f.onload=()=>{ setTimeout(()=>{ V.last=get(pfx+'cap.set'); V.pret=true; st(i,a.at?quand(a.at):'Pas encore de réglages : ceux de base.'); },2500); }; }
+function taille(i){ const V=VS[i], cad=V.el.querySelector('.cadre'), f=cad.querySelector('iframe'); const W=cad.clientWidth||V.w, s=Math.min(1,W/V.w); cad.style.height=Math.round(V.h*s)+'px'; if(f) f.style.transform=`scale(${s})`; }
+function st(i,t,c){ const e=VS[i].el.querySelector('.st'); e.textContent=t; e.className='st'+(c?' '+c:''); }
+async function envoie(i){ const V=VS[i], pfx=pfxOf(i), v=get(pfx+'cap.set'); if(!V.app||v==null) return; let set; try{ set=JSON.parse(v); }catch(e){ return; }
+  st(i,'Enregistrement…'); try{ const at=Date.now(), {r,j}=await srv({app:V.app,src:'ordi',at,data:{set,v:'ordi'}});
+    if(r.ok&&j.ok===1){ const a=APPS.find(x=>x.app===V.app); if(a){ a.at=at; a.src='ordi'; a.data={set}; } st(i,'Enregistré à '+new Date(at).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})+' ✓ (l’appareil le prend au prochain démarrage)','ok'); }
+    else if(j&&j.plusRecent){ st(i,'L’appareil a des réglages plus récents : la vue est rechargée avec ceux-là.','err'); const a=APPS.find(x=>x.app===V.app); if(a&&j.reg){ Object.assign(a,j.reg); } setTimeout(()=>charge(i),1500); }
+    else st(i,'Pas enregistré ('+((j&&j.erreur)||r.status)+') : réessaie.','err'); }
+  catch(e){ st(i,'Pas de réseau : pas enregistré. Réessaie.','err'); } }
+function surveille(){ VS.forEach((V,i)=>{ if(!V.pret||!V.app) return; const v=get(pfxOf(i)+'cap.set'); if(v!=null&&v!==V.last){ V.last=v; clearTimeout(V.t); st(i,'Changement…'); V.t=setTimeout(()=>envoie(i),2000); } }); }
+function batit(){ const B=$('vues'); B.innerHTML='';
+  /* Un appareil par vue : d'abord selon son rôle (tablette, pilote, copilote), puis les autres dans l'ordre ; jamais le même dans 2 vues. */
+  const used=new Set(), picks=[];
+  for(const i of [0,2,1]){ const a=APPS.find(x=>!used.has(x.app)&&VUES[i].role.test(x.role||'')); if(a){ picks[i]=a; used.add(a.app); } }
+  for(const i of [0,1,2]) if(!picks[i]){ const a=APPS.find(x=>!used.has(x.app)); if(a){ picks[i]=a; used.add(a.app); } }
+  VS=VUES.map((v,i)=>{ const el=document.createElement('div'); el.className='vue '+v.k; const pick=picks[i]||null;
+    el.innerHTML=`<div class="vh"><b>${esc(v.t)}</b><select aria-label="Appareil de la vue ${esc(v.t)}"><option value="">— Choisir un appareil —</option>${APPS.map((a,j)=>`<option value="${esc(a.app)}"${pick&&pick.app===a.app?' selected':''}>${esc(nomApp(a,j))} · ${esc(quand(a.at))}</option>`).join('')}</select></div><div class="st"></div><div class="cadre"></div>`;
+    B.appendChild(el); const o={...v,el,app:pick?pick.app:'',last:null,pret:false,t:0};
+    el.querySelector('select').onchange=e=>{ o.app=e.target.value; charge(i); }; return o; });
+  VS.forEach((_,i)=>charge(i)); }
+addEventListener('resize',()=>VS.forEach((_,i)=>taille(i)));
+setInterval(surveille,1500);
+async function ouvrir(code){ const m=$('msg'); m.textContent='Vérification de la passe…'; $('ouvrir').disabled=true;
+  try{ const p=await check(code); if(!p||!p.id){ m.textContent='Ce code n’est pas une passe RAM valide.'; return; }
+    const c=await cleOrdi(p,code); if(c.err){ m.textContent=c.err; return; }
+    m.textContent='Ouverture de RAM…'; HTML=await ouvrirRam(c.k); P=p; CODE=code;
+    m.textContent='Lecture de tes appareils…'; APPS=await liste();
+    put('reglages.code',code); $('login').hidden=true; $('app').hidden=false; $('sortir').hidden=false; $('hInfo').textContent=(p.n||'Ta passe')+' · '+APPS.length+' appareil'+(APPS.length>1?'s':'');
+    if(!APPS.length){ $('vues').innerHTML='<p class="aide">Aucun appareil n’a encore envoyé ses réglages. Ouvre RAM (version 488 ou plus) sur tes appareils avec du réseau, puis recharge cette page.</p>'; return; }
+    batit(); }
+  catch(e){ m.textContent='Impossible d’ouvrir tes réglages ('+(e&&e.message||e)+'). Réessaie avec Internet.'; }
+  finally{ $('ouvrir').disabled=false; } }
+$('ouvrir').onclick=()=>ouvrir(String($('code').value||'').replace(/\s+/g,''));
+$('sortir').onclick=()=>{ put('reglages.code',''); location.reload(); };
+const mem=get('reglages.code'); if(mem){ $('code').value=mem; ouvrir(mem); }
+}
+</script>
+</body></html>
