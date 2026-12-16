@@ -20,7 +20,7 @@ main{padding:18px;max-width:1700px;margin:0 auto}
 @media (max-width:1100px){#vues{grid-template-columns:minmax(0,1fr)}}
 .vue{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .vue.tab{grid-row:span 2}
-.vh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vh b{font-size:17px}.vh select{min-height:40px;flex:1;padding:0 8px}
+.vh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.vh b{font-size:17px}.vh select{min-height:40px;flex:1;padding:0 8px}.vh .tl{color:var(--muted);font-size:13px;white-space:nowrap}
 .st{font-size:13px;color:var(--muted);min-height:1.3em}.st.ok{color:var(--ok)}.st.err{color:var(--bad)}
 .cadre{position:relative;overflow:hidden;border-radius:10px;background:#000;border:4px solid #2a2f33}
 .cadre iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#000}
@@ -88,17 +88,20 @@ function pfxOf(i){ return 'reglages.v'+i+':'; }
 function nettoie(pfx){ try{ const L=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(pfx)) L.push(k); } L.forEach(k=>localStorage.removeItem(k)); }catch(e){} }
 function charge(i){ const V=VS[i], a=APPS.find(x=>x.app===V.app); const pfx=pfxOf(i); nettoie(pfx); V.last=null; V.pret=false; clearTimeout(V.t);
   const cad=V.el.querySelector('.cadre'); cad.querySelectorAll('iframe,.vide').forEach(e=>e.remove());
-  if(!a){ cad.insertAdjacentHTML('beforeend','<div class="vide">Choisis un appareil en haut de cette vue.</div>'); return; }
+  if(!a){ V.el.querySelector('.tl').textContent=''; cad.insertAdjacentHTML('beforeend','<div class="vide">Choisis un appareil en haut de cette vue.</div>'); return; }
   put(pfx+'cap.set',JSON.stringify((a.data&&a.data.set)||{})); put(pfx+'cap.newsSeen',JSON.stringify('2099.01.01.999')); put(pfx+'cap.devId',JSON.stringify('ordi-vue'+i));
   const tete=`<base href="${location.origin}/ram/"><script>(function(){var P=${JSON.stringify(pfx)},S=Storage.prototype,g=S.getItem,t=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return t.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};window.__RAM_ORDI=1;})()<\/script>`;
   const html=HTML.replace(/<head>/i,'<head>'+tete); const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  /* RAM 491 et plus : la vraie taille de l'écran de l'appareil (côté court a, côté long b), couché ou debout selon la vue ; sinon celle de base. */
+  const ec=a.data&&a.data.ecran, vb=VUES[i]; if(ec&&+ec.a>200&&+ec.b>200){ const cou=vb.w>vb.h; V.w=Math.min(2400,cou?+ec.b:+ec.a); V.h=Math.min(2400,cou?+ec.a:+ec.b); } else { V.w=vb.w; V.h=vb.h; }
+  V.el.querySelector('.tl').textContent=V.w+' × '+V.h+(ec&&+ec.a>200?'':' (taille de base)');
   const f=document.createElement('iframe'); f.title=V.t; f.width=V.w; f.height=V.h; f.style.width=V.w+'px'; f.style.height=V.h+'px'; f.src=u; cad.appendChild(f); taille(i);
   st(i,'Chargement…'); f.onload=()=>{ setTimeout(()=>{ V.last=get(pfx+'cap.set'); V.pret=true; st(i,a.at?quand(a.at):'Pas encore de réglages : ceux de base.'); },2500); }; }
 function taille(i){ const V=VS[i], cad=V.el.querySelector('.cadre'), f=cad.querySelector('iframe'); const W=cad.clientWidth||V.w, s=Math.min(1,W/V.w); cad.style.height=Math.round(V.h*s)+'px'; if(f) f.style.transform=`scale(${s})`; }
 function st(i,t,c){ const e=VS[i].el.querySelector('.st'); e.textContent=t; e.className='st'+(c?' '+c:''); }
 async function envoie(i){ const V=VS[i], pfx=pfxOf(i), v=get(pfx+'cap.set'); if(!V.app||v==null) return; let set; try{ set=JSON.parse(v); }catch(e){ return; }
-  st(i,'Enregistrement…'); try{ const at=Date.now(), {r,j}=await srv({app:V.app,src:'ordi',at,data:{set,v:'ordi'}});
-    if(r.ok&&j.ok===1){ const a=APPS.find(x=>x.app===V.app); if(a){ a.at=at; a.src='ordi'; a.data={set}; } st(i,'Enregistré à '+new Date(at).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})+' ✓ (l’appareil le prend au prochain démarrage)','ok'); }
+  st(i,'Enregistrement…'); try{ const at=Date.now(), a0=APPS.find(x=>x.app===V.app), ec=a0&&a0.data&&a0.data.ecran, {r,j}=await srv({app:V.app,src:'ordi',at,data:{set,v:'ordi',...(ec?{ecran:ec}:{})}});
+    if(r.ok&&j.ok===1){ const a=APPS.find(x=>x.app===V.app); if(a){ a.at=at; a.src='ordi'; a.data={set,...(ec?{ecran:ec}:{})}; } st(i,'Enregistré à '+new Date(at).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'})+' ✓ (l’appareil le prend au prochain démarrage)','ok'); }
     else if(j&&j.plusRecent){ st(i,'L’appareil a des réglages plus récents : la vue est rechargée avec ceux-là.','err'); const a=APPS.find(x=>x.app===V.app); if(a&&j.reg){ Object.assign(a,j.reg); } setTimeout(()=>charge(i),1500); }
     else st(i,'Pas enregistré ('+((j&&j.erreur)||r.status)+') : réessaie.','err'); }
   catch(e){ st(i,'Pas de réseau : pas enregistré. Réessaie.','err'); } }
@@ -109,7 +112,7 @@ function batit(){ const B=$('vues'); B.innerHTML='';
   for(const i of [0,2,1]){ const a=APPS.find(x=>!used.has(x.app)&&VUES[i].role.test(x.role||'')); if(a){ picks[i]=a; used.add(a.app); } }
   for(const i of [0,1,2]) if(!picks[i]){ const a=APPS.find(x=>!used.has(x.app)); if(a){ picks[i]=a; used.add(a.app); } }
   VS=VUES.map((v,i)=>{ const el=document.createElement('div'); el.className='vue '+v.k; const pick=picks[i]||null;
-    el.innerHTML=`<div class="vh"><b>${esc(v.t)}</b><select aria-label="Appareil de la vue ${esc(v.t)}"><option value="">— Choisir un appareil —</option>${APPS.map((a,j)=>`<option value="${esc(a.app)}"${pick&&pick.app===a.app?' selected':''}>${esc(nomApp(a,j))} · ${esc(quand(a.at))}</option>`).join('')}</select></div><div class="st"></div><div class="cadre"></div>`;
+    el.innerHTML=`<div class="vh"><b>${esc(v.t)}</b><span class="tl"></span><select aria-label="Appareil de la vue ${esc(v.t)}"><option value="">— Choisir un appareil —</option>${APPS.map((a,j)=>`<option value="${esc(a.app)}"${pick&&pick.app===a.app?' selected':''}>${esc(nomApp(a,j))} · ${esc(quand(a.at))}</option>`).join('')}</select></div><div class="st"></div><div class="cadre"></div>`;
     B.appendChild(el); const o={...v,el,app:pick?pick.app:'',last:null,pret:false,t:0};
     el.querySelector('select').onchange=e=>{ o.app=e.target.value; charge(i); }; return o; });
   VS.forEach((_,i)=>charge(i)); }
