@@ -1,0 +1,119 @@
+# Robot du catalogue Printful : lit les zones d'impression (taille en pixels et DPI) de tous les produits
+# du catalogue Printful et les enregistre dans data/printful-zones.json, pour l'Outil Printful de Simon.
+# Lecture seule : rien n'est créé ni changé dans Printful. Aucune clé ne sort des Secrets.
+name: Catalogue Printful (zones d'impression)
+
+on:
+  schedule:
+    - cron: '41 7 * * 1'   # une fois par semaine (lundi)
+  workflow_dispatch:        # bouton « Run workflow » pour lancer tout de suite
+    inputs:
+      limite:
+        description: "Nombre de produits à lire (0 = tous)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: printful
+  cancel-in-progress: false
+
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lire les zones d'impression du catalogue
+        env:
+          PRINTFUL_TOKEN: ${{ secrets.PRINTFUL_TOKEN }}
+          LIMITE: ${{ github.event.inputs.limite || '0' }}
+        run: |
+          cat > /tmp/catalogue.mjs <<'JS'
+          import fs from 'fs';
+          const T = process.env.PRINTFUL_TOKEN;
+          if (!T) { console.log('Secret PRINTFUL_TOKEN absent.'); process.exit(1); }
+          const H = { Authorization: 'Bearer ' + T };
+          const pause = ms => new Promise(r => setTimeout(r, ms));
+          let n = 0;
+          async function api(path) {
+            for (let essai = 0; essai < 6; essai++) {
+              await pause(450); n++;
+              let r;
+              try { r = await fetch('https://api.printful.com' + path, { headers: H }); }
+              catch (e) { await pause(5000); continue; }
+              if (r.status === 429) { const s = +(r.headers.get('retry-after') || 60); console.log('Trop vite, pause ' + s + ' s'); await pause((s + 1) * 1000); continue; }
+              if (r.status >= 500) { await pause(5000); continue; }
+              const j = await r.json().catch(() => null);
+              if (!r.ok) return { erreur: r.status, j };
+              return j;
+            }
+            return { erreur: 'essais' };
+          }
+          const liste = await api('/products');
+          if (!liste || !Array.isArray(liste.result)) { console.log('Catalogue illisible :', JSON.stringify(liste).slice(0, 300)); process.exit(1); }
+          const prods = liste.result.filter(p => !p.is_discontinued);
+          const lim = +process.env.LIMITE || 0;
+          const aLire = lim ? prods.slice(0, lim) : prods;
+          console.log(prods.length + ' produits actifs ; lecture de ' + aLire.length);
+          // les produits de La RAM shop (data/products.json) : numéros de variantes du catalogue
+          let mesVid = new Map();
+          try {
+            const mine = JSON.parse(fs.readFileSync('data/products.json', 'utf8')).products || [];
+            for (const p of mine) for (const v of (p.variants || [])) if (v.vid) mesVid.set(+v.vid, p.name);
+          } catch (e) {}
+          const out = [], miens = [];
+          for (const p of aLire) {
+            const info = await api('/products/' + p.id);
+            const variants = (info && info.result && info.result.variants) || [];
+            const taille = new Map(variants.map(v => [v.id, v.size || '']));
+            for (const v of variants) if (mesVid.has(v.id) && !miens.some(m => m.nom === mesVid.get(v.id))) miens.push({ nom: mesVid.get(v.id), id: p.id });
+            const techs = (p.techniques && p.techniques.length ? p.techniques : [{ key: '', display_name: '' }]).slice(0, 4);
+            const tech = [];
+            for (const t of techs) {
+              const pf = await api('/mockup-generator/printfiles/' + p.id + (t.key ? '?technique=' + encodeURIComponent(t.key) : ''));
+              const R = pf && pf.result;
+              if (!R || !R.printfiles) { if (pf && pf.erreur) console.log('Produit ' + p.id + ' ' + (t.key || '') + ' : erreur ' + pf.erreur); continue; }
+              const fichiers = new Map(R.printfiles.map(f => [f.printfile_id, f]));
+              const zones = [];
+              for (const [cle, nom] of Object.entries(R.available_placements || {})) {
+                const parFichier = new Map();
+                for (const vp of (R.variant_printfiles || [])) {
+                  const fid = vp.placements && vp.placements[cle];
+                  if (!fid) continue;
+                  if (!parFichier.has(fid)) parFichier.set(fid, []);
+                  const t2 = taille.get(vp.variant_id);
+                  if (t2 && !parFichier.get(fid).includes(t2)) parFichier.get(fid).push(t2);
+                }
+                const f = [];
+                for (const [fid, tailles] of parFichier) {
+                  const x = fichiers.get(fid);
+                  if (x) f.push({ w: x.width, h: x.height, dpi: x.dpi, ...(parFichier.size > 1 ? { tailles } : {}) });
+                }
+                if (f.length) zones.push({ p: cle, nom, f });
+              }
+              if (zones.length) tech.push({ k: t.key || '', nom: t.display_name || '', zones });
+            }
+            if (tech.length) out.push({ id: p.id, nom: p.title, type: p.type_name || p.type || '', marque: p.brand || '', modele: p.model || '', img: p.image || '', tech });
+            if (out.length % 25 === 0) console.log(out.length + ' produits lus (' + n + ' appels)');
+          }
+          out.sort((a, b) => (a.type + a.nom).localeCompare(b.type + b.nom));
+          if (out.length < 20 && !lim) { console.log('Trop peu de produits lus (' + out.length + ') : rien n\'est enregistré.'); process.exit(1); }
+          const file = 'data/printful-zones.json';
+          const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+          if (old && JSON.stringify(old.produits) === JSON.stringify(out) && JSON.stringify(old.miens) === JSON.stringify(miens)) { console.log('Aucun changement.'); process.exit(0); }
+          fs.writeFileSync(file, JSON.stringify({ maj: new Date().toISOString(), miens, produits: out }));
+          console.log('Écrit : ' + out.length + ' produits, ' + n + ' appels.');
+          JS
+          node /tmp/catalogue.mjs
+      - name: Enregistrer dans le site
+        run: |
+          git config user.name "robot-printful"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/printful-zones.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Rien à enregistrer."; else git commit -m "Catalogue Printful : zones d'impression" && git pull --rebase && git push; fi
