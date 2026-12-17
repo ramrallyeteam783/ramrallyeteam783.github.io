@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T01:48:14.154Z",
+ "updated": "2026-12-17T01:46:16.962Z",
  "products": [
   {
    "id": "488481763",
@@ -176,7 +176,8 @@
       "https://files.cdn.printful.com/files/c57/c57c2a8f2dd125a60b1b7ef7c6b20f68_preview.png"
      ]
     }
-   ]
+   ],
+   "promo": "data/img/bbad4ffb5597a2cd.png"
   },
   {
    "id": "503638243",
@@ -643,7 +644,8 @@
       "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
      ]
     }
-   ]
+   ],
+   "promo": "data/img/1882a016a7fead0c.png"
   },
   {
    "id": "503055549",
@@ -671,7 +673,8 @@
       "https://files.cdn.printful.com/files/b5d/b5dc47c1e8c8488836af27734b04d067_preview.png"
      ]
     }
-   ]
+   ],
+   "promo": "data/img/1f414e878ec090b7.png"
   },
   {
    "id": "502969273",
@@ -719,7 +722,8 @@
       "https://files.cdn.printful.com/files/7d0/7d052a7c7ef1fe6e488f2ada4cf3496a_preview.png"
      ]
     }
-   ]
+   ],
+   "promo": "data/img/430dca42d11b0142.png"
   }
  ]
 }
