@@ -27,6 +27,8 @@
    bouton « Voir l'intérieur » : le direct de la GoPro (Cloudflare Stream, jeton signé donné par le serveur).
    Accès payé par rallye (Stripe) ou invitation de l'équipe (?p=…), attaché au premier appareil (suivi.dev). La carte reste gratuite.
    v6 (22 nov.) : lecteur sans preload=auto (bloquait le direct sur cell) ; « Accès équipe » en bas : la clé de l'équipe (gardée sur l'appareil) voit sans payer.
+   17 déc. 2026 (serveur v21) : l'équipe paie des minutes de direct ; messages « Direct complet » (trop de fans en même temps) et « Direct terminé pour ce rallye » ;
+   le renouvellement du jeton (10 min) dit re:1 (un fan qui regarde déjà garde sa place).
    v7 (22 nov.) : plus de qualité « Auto » (Simon) : vidéo lue par hls.js, fixée à la qualité la plus haute du direct (celle choisie dans RAM) ; se relance toute seule si le direct n'a pas commencé.
    v10 (13 déc. 2026, Simon : « quand je clique Suivre l'auto je veux pas une autre page, je veux que ça reste sur la page toutes les équipes ») :
    une seule page. Toucher une équipe (liste ou carte) la sélectionne sans changer de page : la carte suit son auto, son trajet s'affiche,
@@ -365,10 +367,12 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   function vidMsg(t,pay){ $('vidTxt').textContent=t; const P=$('vidPay'); P.hidden=!pay; if(pay) P.textContent=pay; $('vidBox').hidden=false; }
   const ERR={autre_appareil:'Cet accès est déjà utilisé sur un autre appareil. Chaque invitation et chaque achat marche sur un seul appareil.',
     annule:'Cette invitation a été annulée par l\u2019équipe.', fini:'Cet accès est terminé (fin du rallye).', inconnu:'Ce lien d\u2019accès n\u2019existe pas : vérifie le lien reçu.',
-    pas_paye:'Le paiement n\u2019est pas encore confirmé. Réessaie dans un instant.', pas_de_video:'Pas de direct vidéo pour cette auto.'};
+    pas_paye:'Le paiement n\u2019est pas encore confirmé. Réessaie dans un instant.', pas_de_video:'Pas de direct vidéo pour cette auto.',
+    complet:'Direct complet : trop de fans regardent en même temps. Réessaie dans quelques minutes. La carte reste en direct.',
+    epuise:'Direct terminé pour ce rallye : l\u2019équipe a utilisé toutes ses minutes de direct. La carte reste en direct.'};
   async function vidGo(refresh){ if(vidBusy) return; vidBusy=true;
     try{ const h={'content-type':'application/json'}; if(ADM) h.authorization='Bearer '+ADM;
-      const r=await fetch(WURL+'/acces',{method:'POST',headers:h,body:JSON.stringify({auto:AUTO,dev:DEV,p:ADM?undefined:(PASS||undefined)})}); const d=await r.json();
+      const r=await fetch(WURL+'/acces',{method:'POST',headers:h,body:JSON.stringify({auto:AUTO,dev:DEV,p:ADM?undefined:(PASS||undefined),re:refresh?1:undefined})}); const d=await r.json();
       if(d.ok){ if(d.p&&d.p!==PASS){ PASS=d.p; try{ localStorage.setItem(pKey,PASS); }catch(e){} }
         vidOpen=true; vidExp=d.exp||0; $('vid').hidden=false; vidPlay(String(d.lecteur).replace(/\/iframe$/,'/manifest/video.m3u8')); vidUpd(); requestAnimationFrame(draw); return; }
       if(refresh){ vidClose(); }
