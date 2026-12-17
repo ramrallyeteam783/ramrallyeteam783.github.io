@@ -76,8 +76,10 @@ jobs:
             }
             sizes.sort((a, b) => { const i = ORDER.indexOf(a), j = ORDER.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
             const one = s => !s.length || (s.length === 1 && /^(one size|unique)$/i.test(s[0]));
+            // pid = modèle du catalogue Printful (le site met les produits du même modèle dans une seule fiche, avec un choix « Design »)
+            const avecPid = vs.find(v => v.product && v.product.product_id);
             out.push({
-              id: String(sp.id || p.id), name: sp.name || p.name || '', thumb: sp.thumbnail_url || p.thumbnail_url || '',
+              id: String(sp.id || p.id), name: sp.name || p.name || '', thumb: sp.thumbnail_url || p.thumbnail_url || '', pid: avecPid ? avecPid.product.product_id : 0,
               price: parseFloat(vs[0].retail_price) || 0, currency: vs[0].currency || 'CAD',
               sizes: one(sizes) ? [] : sizes,
               variants,
