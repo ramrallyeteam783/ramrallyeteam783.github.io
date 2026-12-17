@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-17T22:54:58.072Z",
+ "updated": "2026-12-17T23:08:21.147Z",
  "products": [
   {
    "id": "510017911",
    "name": "ouais une variante",
    "thumb": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png",
+   "pid": 411,
    "price": 53,
    "currency": "CAD",
    "sizes": [
@@ -81,6 +82,7 @@
    "id": "488481763",
    "name": "Hoodie officiel R.A.M. Rallye Team",
    "thumb": "https://files.cdn.printful.com/files/dbf/dbf3536cd21e9d94b6140aaec4a47123_preview.png",
+   "pid": 692,
    "price": 50,
    "currency": "CAD",
    "sizes": [
@@ -259,6 +261,7 @@
    "id": "510016416",
    "name": "Le crewneck #783",
    "thumb": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png",
+   "pid": 411,
    "price": 49,
    "currency": "CAD",
    "sizes": [
@@ -335,6 +338,7 @@
    "id": "510015572",
    "name": "Le retro RAM",
    "thumb": "https://files.cdn.printful.com/files/36f/36fccd7cc4cefc208198152e4af669f6_preview.png",
+   "pid": 411,
    "price": 45,
    "currency": "CAD",
    "sizes": [
@@ -467,6 +471,7 @@
    "id": "503638243",
    "name": "Manches longues officiel R.A.M. Rallye Team",
    "thumb": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png",
+   "pid": 356,
    "price": 40,
    "currency": "CAD",
    "sizes": [
@@ -935,6 +940,7 @@
    "id": "503055549",
    "name": "La tuque à RAM",
    "thumb": "https://files.cdn.printful.com/files/b5d/b5dc47c1e8c8488836af27734b04d067_preview.png",
+   "pid": 519,
    "price": 34,
    "currency": "CAD",
    "sizes": [],
@@ -964,6 +970,7 @@
    "id": "510009099",
    "name": "Le t-shirt à RAM",
    "thumb": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png",
+   "pid": 12,
    "price": 30,
    "currency": "CAD",
    "sizes": [
@@ -1203,6 +1210,7 @@
    "id": "502969273",
    "name": "Le sticker de la #783",
    "thumb": "https://files.cdn.printful.com/files/7d0/7d052a7c7ef1fe6e488f2ada4cf3496a_preview.png",
+   "pid": 358,
    "price": 5,
    "currency": "CAD",
    "sizes": [
