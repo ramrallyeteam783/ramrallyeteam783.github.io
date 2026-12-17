@@ -99,7 +99,7 @@ jobs:
               }
               if (zones.length) tech.push({ k: t.key || '', nom: t.display_name || '', zones });
             }
-            if (tech.length) out.push({ id: p.id, nom: p.title, type: p.type_name || p.type || '', marque: p.brand || '', modele: p.model || '', img: p.image || '', tech });
+            if (tech.length) out.push({ id: p.id, nom: p.title, type: (p.type || '').replace(/-/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase()), desc: p.type_name || '', marque: p.brand || '', modele: p.model || '', img: p.image || '', tech });
             if (out.length % 25 === 0) console.log(out.length + ' produits lus (' + n + ' appels)');
           }
           out.sort((a, b) => (a.type + a.nom).localeCompare(b.type + b.nom));
