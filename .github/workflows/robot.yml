@@ -29,6 +29,7 @@ jobs:
         run: |
           cat > /tmp/sync.mjs <<'JS'
           import fs from 'fs';
+          import crypto from 'crypto';
           const tok = process.env.PRINTFUL_TOKEN;
           if (!tok) { console.error('Il manque le secret PRINTFUL_TOKEN.'); process.exit(1); }
           const hd = { Authorization: 'Bearer ' + tok };
@@ -84,6 +85,22 @@ jobs:
             });
           }
           out.sort((a, b) => b.price - a.price);
+          // Photos des produits copiées dans le site (data/img) pour le bouton 📣 Promouvoir de l'Admin :
+          // il en fait l'image à partager (le site ne peut pas mettre une photo de Printful dans une image).
+          fs.mkdirSync('data/img', { recursive: true });
+          const keep = new Set();
+          for (const p of out) {
+            const src = (p.colors[0] && p.colors[0].img[0]) || p.thumb || '';
+            if (!/^https:\/\//.test(src)) continue;
+            const ext = ((src.split('?')[0].match(/\.(png|jpe?g|webp)$/i) || [])[1] || 'png').toLowerCase();
+            const name = crypto.createHash('sha1').update(src).digest('hex').slice(0, 16) + '.' + ext;
+            if (!fs.existsSync('data/img/' + name)) {
+              try { const r = await fetch(src); if (r.ok) fs.writeFileSync('data/img/' + name, Buffer.from(await r.arrayBuffer())); else console.log('Photo non copiée (' + r.status + ') : ' + p.name); }
+              catch (e) { console.log('Photo non copiée : ' + p.name); }
+            }
+            if (fs.existsSync('data/img/' + name)) { p.promo = 'data/img/' + name; keep.add(name); }
+          }
+          for (const f of fs.readdirSync('data/img')) if (!keep.has(f)) fs.unlinkSync('data/img/' + f);
           fs.mkdirSync('data', { recursive: true });
           const file = 'data/products.json';
           const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
@@ -96,5 +113,5 @@ jobs:
         run: |
           git config user.name "robot-printful"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/products.json 2>/dev/null || true
+          git add -A data 2>/dev/null || true
           if git diff --cached --quiet; then echo "Rien à enregistrer."; else git commit -m "Produits Printful mis à jour" && git pull --rebase && git push; fi
