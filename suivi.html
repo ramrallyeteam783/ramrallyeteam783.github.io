@@ -29,6 +29,7 @@
    v6 (22 nov.) : lecteur sans preload=auto (bloquait le direct sur cell) ; « Accès équipe » en bas : la clé de l'équipe (gardée sur l'appareil) voit sans payer.
    17 déc. 2026 (serveur v21) : l'équipe paie des minutes de direct ; messages « Direct complet » (trop de fans en même temps) et « Direct terminé pour ce rallye » ;
    le renouvellement du jeton (10 min) dit re:1 (un fan qui regarde déjà garde sa place).
+   17 déc. 2026 (serveur v22) : direct seulement pendant les spéciales (bouton « 🎥 Direct pendant les spéciales » ; revient tout seul à la spéciale suivante).
    v7 (22 nov.) : plus de qualité « Auto » (Simon) : vidéo lue par hls.js, fixée à la qualité la plus haute du direct (celle choisie dans RAM) ; se relance toute seule si le direct n'a pas commencé.
    v10 (13 déc. 2026, Simon : « quand je clique Suivre l'auto je veux pas une autre page, je veux que ça reste sur la page toutes les équipes ») :
    une seule page. Toucher une équipe (liste ou carte) la sélectionne sans changer de page : la carte suit son auto, son trajet s'affiche,
@@ -174,7 +175,7 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   let ADM=''; try{ ADM=localStorage.getItem('suivi.adm')||''; }catch(e){}
   const pKeyOf=()=>'suivi.p.'+AUTO; let pKey=pKeyOf(); let PASS=String(Q.get('p')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,30);
   if(PASS){ try{ localStorage.setItem(pKey,PASS); }catch(e){} } else { try{ PASS=localStorage.getItem(pKey)||''; }catch(e){} }
-  let vid=null, vidOpen=false, vidExp=0, vidBusy=false;
+  let vid=null, vidOpen=false, vidExp=0, vidBusy=false, vidAuto=false;
   /* 13 déc. 2026 (Simon : « je vois le code de l'auto à la place du # ») : le numéro de la fiche (num, serveur v9) passe avant le code de l'auto. */
   function setNom(n,nu){ if(!AUTO){ nomVu=''; $('nom').textContent=''; document.title="RAM · Suivre l'auto"; return; } n=String(n||AUTO); nu=String(nu||'').replace(/^#/,'').trim().slice(0,8); const kk=n+'|'+nu; if(kk===nomVu) return; nomVu=kk; const aff=(nu&&!/#/.test(n)?'#'+nu+' ':'')+n; $('nom').textContent=aff; document.getElementById('car').textContent=nu||(n.match(/#\s*([A-Za-z0-9]+)/)||[])[1]||AUTO.slice(0,6); n=aff; document.title=`Suivre l'auto ${n} · RAM`; }
   const TILE=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
@@ -343,6 +344,11 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   const money=c=>(c/100).toFixed(2).replace('.',',')+' $';
   function vidUpd(){ const b=$('vidBtn'), on=!!(vid&&vid.on)&&!err;
     b.hidden=!on; if(!on){ if(vidOpen) vidClose(); return; }
+    /* 17 déc. 2026 (Simon : « le direct dispo seulement dans les SS ») : hors spéciale (position de moins de 10 min, pas « en spéciale »), le direct se ferme ;
+       il revient tout seul à la prochaine spéciale pour un fan qui le regardait. L'accès équipe voit toujours. */
+    const horsSS=!ADM&&!!etat&&(Date.now()/1000+srvSkew-(etat.t||0))<600&&etat.st!=='ss';
+    if(horsSS){ if(vidOpen){ vidClose(); vidAuto=true; return; } b.classList.remove('on'); b.disabled=true; b.innerHTML='🎥 Direct pendant les spéciales'; return; }
+    b.disabled=false; if(vidAuto&&!vidOpen&&!vidBusy){ vidAuto=false; vidGo(false); }
     b.classList.toggle('on',vidOpen); b.setAttribute('aria-pressed',vidOpen?'true':'false');
     b.innerHTML=vidOpen?'✕ Cacher l\u2019intérieur':(vid.live?'<i></i> ':'')+'🎥 Voir l\u2019intérieur'+(vid.live?'':' <small>(pas en direct)</small>');
     if(vidOpen&&vidExp&&Date.now()/1000>vidExp-90) vidGo(true); }
@@ -368,6 +374,7 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   const ERR={autre_appareil:'Cet accès est déjà utilisé sur un autre appareil. Chaque invitation et chaque achat marche sur un seul appareil.',
     annule:'Cette invitation a été annulée par l\u2019équipe.', fini:'Cet accès est terminé (fin du rallye).', inconnu:'Ce lien d\u2019accès n\u2019existe pas : vérifie le lien reçu.',
     pas_paye:'Le paiement n\u2019est pas encore confirmé. Réessaie dans un instant.', pas_de_video:'Pas de direct vidéo pour cette auto.',
+    hors_ss:'Le direct de l\u2019intérieur se voit seulement pendant les spéciales. Il revient à la prochaine spéciale ; la carte reste en direct.',
     complet:'Direct complet : trop de fans regardent en même temps. Réessaie dans quelques minutes. La carte reste en direct.',
     epuise:'Direct terminé pour ce rallye : l\u2019équipe a utilisé toutes ses minutes de direct. La carte reste en direct.'};
   async function vidGo(refresh){ if(vidBusy) return; vidBusy=true;
