@@ -103,15 +103,9 @@ b{color:#fff}
     autre.firstElementChild.onclick=function(e){ e.preventDefault(); montre(x==='iphone'?'android':'iphone'); history.replaceState(null,'',(x==='iphone'?'#android':'#iphone')); scrollTo(0,0); };
   }
   montre(mode);
-  /* Bouton ou code QR du site (?go=1) : sur Android, le téléchargement de RAM part tout seul. */
-  if(/[?&]go=1/.test(location.search)){
-    history.replaceState(null,'',location.pathname+location.hash);
-    if(and&&mode==='android'){
-      var n=document.createElement('p'); n.className='alerte'; n.innerHTML='📥 <b>Le téléchargement de RAM a commencé.</b> Suis les étapes ci-dessous. Rien ne se passe ? Touche <b>Télécharger RAM</b>.';
-      A.insertBefore(n,A.querySelector('.bouton'));
-      setTimeout(function(){ location.href='../ram/RAM.apk'; },700);
-    }
-  }
+  /* Bouton ou code QR du site (?go=1) : la page montre la marche de ton appareil. Le téléchargement part seulement quand tu touches « Télécharger RAM »
+     (Simon, 18 déc. 2026 : « je veux pas que le téléchargement parte tout de suite »). */
+  if(/[?&]go=1/.test(location.search)) history.replaceState(null,'',location.pathname+location.hash);
   ch.querySelectorAll('a').forEach(function(a){ a.onclick=function(e){ e.preventDefault(); montre(a.getAttribute('href').slice(1)); }; });
 })();
 </script>
