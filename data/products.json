@@ -1,11 +1,12 @@
 {
- "updated": "2026-12-18T20:40:57.786Z",
+ "updated": "2026-12-18T20:55:42.991Z",
  "products": [
   {
    "id": "510337486",
-   "name": "La ouate a RAM",
+   "name": "Le ouaté RAM ralllye team 2",
    "thumb": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png",
    "pid": 411,
+   "modele": "Cotton Heritage M2480",
    "price": 54,
    "currency": "CAD",
    "sizes": [
@@ -80,9 +81,10 @@
   },
   {
    "id": "510017911",
-   "name": "La ouate à RAM",
+   "name": "Le ouaté RAM rallye team 1",
    "thumb": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png",
    "pid": 411,
+   "modele": "Cotton Heritage M2480",
    "price": 50,
    "currency": "CAD",
    "sizes": [
@@ -157,9 +159,10 @@
   },
   {
    "id": "510016416",
-   "name": "Le crewneck #783",
+   "name": "Le crewneck dl'a #783",
    "thumb": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png",
    "pid": 411,
+   "modele": "Cotton Heritage M2480",
    "price": 50,
    "currency": "CAD",
    "sizes": [
@@ -234,9 +237,10 @@
   },
   {
    "id": "510015572",
-   "name": "Le crewneck #783",
+   "name": "Le crewneck rétro à RAM",
    "thumb": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png",
    "pid": 411,
+   "modele": "Cotton Heritage M2480",
    "price": 50,
    "currency": "CAD",
    "sizes": [
@@ -370,6 +374,7 @@
    "name": "Hoodie officiel R.A.M. Rallye Team",
    "thumb": "https://files.cdn.printful.com/files/dbf/dbf3536cd21e9d94b6140aaec4a47123_preview.png",
    "pid": 692,
+   "modele": "Gildan 18600",
    "price": 50,
    "currency": "CAD",
    "sizes": [
@@ -549,6 +554,7 @@
    "name": "Manches longues officiel R.A.M. Rallye Team",
    "thumb": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png",
    "pid": 356,
+   "modele": "Bella + Canvas 3501 Unisex Long Sleeve Shirt",
    "price": 40,
    "currency": "CAD",
    "sizes": [
@@ -1018,6 +1024,7 @@
    "name": "La tuque à RAM",
    "thumb": "https://files.cdn.printful.com/files/b5d/b5dc47c1e8c8488836af27734b04d067_preview.png",
    "pid": 519,
+   "modele": "Atlantis RIO",
    "price": 34,
    "currency": "CAD",
    "sizes": [],
@@ -1048,6 +1055,7 @@
    "name": "Le t-shirt rétro RAM",
    "thumb": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png",
    "pid": 12,
+   "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
    "price": 30,
    "currency": "CAD",
    "sizes": [
@@ -1229,9 +1237,10 @@
   },
   {
    "id": "510057658",
-   "name": "Le t-shirt rétro RAM",
+   "name": "Le t-shirt RAM rallye team",
    "thumb": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png",
    "pid": 12,
+   "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
    "price": 30,
    "currency": "CAD",
    "sizes": [
@@ -1413,9 +1422,10 @@
   },
   {
    "id": "510009099",
-   "name": "Le t-shirt rétro RAM",
+   "name": "Le t-shirt dl'a #783",
    "thumb": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png",
    "pid": 12,
+   "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
    "price": 30,
    "currency": "CAD",
    "sizes": [
@@ -1656,6 +1666,7 @@
    "name": "Le sticker de la #783",
    "thumb": "https://files.cdn.printful.com/files/7d0/7d052a7c7ef1fe6e488f2ada4cf3496a_preview.png",
    "pid": 358,
+   "modele": "Kiss Cut Stickers",
    "price": 5,
    "currency": "CAD",
    "sizes": [
