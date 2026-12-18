@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:55:42.991Z",
+ "updated": "2026-12-18T21:01:05.891Z",
  "products": [
   {
    "id": "510337486",
@@ -1660,6 +1660,140 @@
     }
    ],
    "promo": "data/img/007dd09b3787112f.png"
+  },
+  {
+   "id": "510351723",
+   "name": "La cam RAM #783",
+   "thumb": "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png",
+   "pid": 248,
+   "modele": "Bella + Canvas 3480 Unisex Jersey Tank with Tear Away Label",
+   "price": 28,
+   "currency": "CAD",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726125272,
+     "vid": 8628,
+     "color": "Black",
+     "size": "XS",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png"
+    },
+    {
+     "sv": 5726125276,
+     "vid": 8629,
+     "color": "Black",
+     "size": "S",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png"
+    },
+    {
+     "sv": 5726125279,
+     "vid": 8630,
+     "color": "Black",
+     "size": "M",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png"
+    },
+    {
+     "sv": 5726125281,
+     "vid": 8631,
+     "color": "Black",
+     "size": "L",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png"
+    },
+    {
+     "sv": 5726125282,
+     "vid": 8632,
+     "color": "Black",
+     "size": "XL",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png"
+    },
+    {
+     "sv": 5726125283,
+     "vid": 8633,
+     "color": "Black",
+     "size": "2XL",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png"
+    },
+    {
+     "sv": 5726125284,
+     "vid": 8646,
+     "color": "Navy",
+     "size": "XS",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/a80/a80a53474b4188200268da0ece8e3a99_preview.png"
+    },
+    {
+     "sv": 5726125285,
+     "vid": 8647,
+     "color": "Navy",
+     "size": "S",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/a80/a80a53474b4188200268da0ece8e3a99_preview.png"
+    },
+    {
+     "sv": 5726125286,
+     "vid": 8648,
+     "color": "Navy",
+     "size": "M",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/a80/a80a53474b4188200268da0ece8e3a99_preview.png"
+    },
+    {
+     "sv": 5726125287,
+     "vid": 8649,
+     "color": "Navy",
+     "size": "L",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/a80/a80a53474b4188200268da0ece8e3a99_preview.png"
+    },
+    {
+     "sv": 5726125288,
+     "vid": 8650,
+     "color": "Navy",
+     "size": "XL",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/a80/a80a53474b4188200268da0ece8e3a99_preview.png"
+    },
+    {
+     "sv": 5726125289,
+     "vid": 8651,
+     "color": "Navy",
+     "size": "2XL",
+     "price": 28,
+     "img": "https://files.cdn.printful.com/files/a80/a80a53474b4188200268da0ece8e3a99_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#131212",
+     "img": [
+      "https://files.cdn.printful.com/files/325/325d5104c727d8a737e64db4cf4b50ae_preview.png"
+     ]
+    },
+    {
+     "sq": "Navy",
+     "n": "Marine",
+     "hex": "#1a2438",
+     "img": [
+      "https://files.cdn.printful.com/files/a80/a80a53474b4188200268da0ece8e3a99_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/3b5e3b09daafe7ba.png"
   },
   {
    "id": "502969273",
