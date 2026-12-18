@@ -1,6 +1,83 @@
 {
- "updated": "2026-12-18T02:37:19.081Z",
+ "updated": "2026-12-18T20:40:57.786Z",
  "products": [
+  {
+   "id": "510337486",
+   "name": "La ouate a RAM",
+   "thumb": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png",
+   "pid": 411,
+   "price": 54,
+   "currency": "CAD",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726082111,
+     "vid": 11254,
+     "color": "Black",
+     "size": "S",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+    },
+    {
+     "sv": 5726082112,
+     "vid": 11255,
+     "color": "Black",
+     "size": "M",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+    },
+    {
+     "sv": 5726082113,
+     "vid": 11256,
+     "color": "Black",
+     "size": "L",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+    },
+    {
+     "sv": 5726082114,
+     "vid": 11257,
+     "color": "Black",
+     "size": "XL",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+    },
+    {
+     "sv": 5726082115,
+     "vid": 11258,
+     "color": "Black",
+     "size": "2XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+    },
+    {
+     "sv": 5726082116,
+     "vid": 13258,
+     "color": "Black",
+     "size": "3XL",
+     "price": 55.5,
+     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#101010",
+     "img": [
+      "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/f0ea0f64f81266d2.png"
+  },
   {
    "id": "510017911",
    "name": "La ouate à RAM",
@@ -157,7 +234,7 @@
   },
   {
    "id": "510015572",
-   "name": "Le retro RAM",
+   "name": "Le crewneck #783",
    "thumb": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png",
    "pid": 411,
    "price": 50,
@@ -1152,7 +1229,7 @@
   },
   {
    "id": "510057658",
-   "name": "Le t-shirt R.A.M. Rallye Team",
+   "name": "Le t-shirt rétro RAM",
    "thumb": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png",
    "pid": 12,
    "price": 30,
@@ -1336,7 +1413,7 @@
   },
   {
    "id": "510009099",
-   "name": "Le t-shirt à RAM",
+   "name": "Le t-shirt rétro RAM",
    "thumb": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png",
    "pid": 12,
    "price": 30,
