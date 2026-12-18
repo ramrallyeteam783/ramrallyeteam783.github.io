@@ -1,7 +1,7 @@
 /* RAM pour iPhone : garde la page de départ, RAM crypté et pdf.js pour marcher sans réseau.
    Avec du réseau : toujours la dernière version (réponse en moins de 4 s, sinon la copie gardée). */
 const C='ram-web-1';
-const PRE=['./','index.html','ram.bin','version.txt','lib/pdf.min.mjs','lib/pdf.worker.min.mjs'];
+const PRE=['./','index.html','ram.bin','demo.bin','version.txt','lib/pdf.min.mjs','lib/pdf.worker.min.mjs'];   /* 503 : la pré-démo */
 const BASE=new URL('./',self.location).pathname;
 self.addEventListener('install',e=>{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c=>Promise.all(PRE.map(u=>c.add(new Request(u,{cache:'no-cache'})).catch(()=>{}))))); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{ for(const k of await caches.keys()) if(k!==C) await caches.delete(k); await self.clients.claim(); })()); });

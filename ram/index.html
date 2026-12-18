@@ -59,7 +59,7 @@ main#lien{padding-bottom:70px}
 <p class="small" style="margin-top:18px">Ou colle le code (ou le lien) de ta passe :</p>
 <textarea id="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle le code ici" aria-label="Code de la passe"></textarea>
 <button id="go" class="g" type="button">Ouvrir RAM</button>
-<p class="small" style="margin:18px 0 0">Pas encore de passe ?</p><button id="achete" class="g" type="button">Acheter une passe</button>
+<p class="small" style="margin:18px 0 0">Pas encore de passe ?</p><button id="achete" class="g" type="button">Acheter une passe</button><button id="demoGo" class="g" type="button">Continuer sans passe (navigation)</button>
 <p class="small">RAM se garde ensuite sur cet appareil et marche sans réseau. Les nouvelles versions arrivent toutes seules quand il y a du réseau.</p>
 </main>
 <main id="achat" hidden><h1>RAM</h1><p class="sub">Acheter une passe</p>
@@ -83,11 +83,11 @@ const put=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
 async function check(code){ try{ const [a,b]=String(code||'').replace(/\s+/g,'').split('.'); if(!a||!b) return null; const data=b64(a), p=JSON.parse(new TextDecoder().decode(data));
   for(const k of KEYS){ const key=await crypto.subtle.importKey('jwk',k,{name:'ECDSA',namedCurve:'P-256'},false,['verify']); if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64(b),data)) return p; } }catch(e){} return null; }
 function ask(m){ $('wait').hidden=true; $('box').hidden=false; $('msg').textContent=m||''; }
-async function openBin(k){
-  let buf; try{ const r=await fetch('ram.bin',{cache:'no-cache'}); if(!r.ok) throw 0; buf=new Uint8Array(await r.arrayBuffer()); }catch(e){ ask(APK?"RAM est abîmée sur cet appareil : réinstalle l'app.":"Pas de réseau : ouvre RAM une première fois avec du réseau."); return; }
-  if(new TextDecoder().decode(buf.slice(0,4))!=='RAM1'){ ask('Fichier de RAM abîmé : réessaie avec du réseau.'); return; }
+async function openBin(k,f,mg){ f=f||'ram.bin'; mg=mg||'RAM1';
+  let buf; try{ const r=await fetch(f,{cache:'no-cache'}); if(!r.ok) throw 0; buf=new Uint8Array(await r.arrayBuffer()); }catch(e){ ask(APK?"RAM est abîmée sur cet appareil : réinstalle l'app.":"Pas de réseau : ouvre RAM une première fois avec du réseau."); return; }
+  if(new TextDecoder().decode(buf.slice(0,4))!==mg){ ask('Fichier de RAM abîmé : réessaie avec du réseau.'); return; }
   let html; try{ const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
-    html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(4,16),additionalData:new TextEncoder().encode('RAM1')},key,buf.slice(16))); }
+    html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(4,16),additionalData:new TextEncoder().encode(mg)},key,buf.slice(16))); }
   catch(e){ ask("Impossible d'ouvrir cette version de RAM sur cet appareil."); return; }
   document.open(); document.write(html); document.close(); }
 /* 426 : la passe s'attache à l'appareil. La 1re fois (réseau), le serveur la lie à cet appareil (cap.devId, même signature que RAM) ;
@@ -129,9 +129,21 @@ async function ouvre(p,c,horsLigneOk){ const r=await cle(c,p);
   if(r.etat==='ok'){ openBin(r.k); return; }
   if(r.etat==='reseau'||r.etat==='inconnue'){ const k=(horsLigneOk&&get('ramweb.act')===p.id)?await kramCache():null; if(k){ openBin(k); return; } } /* 460 : « inconnue » aussi */
   ask(msgEtat(r.etat)); }
+/* 503 (Simon, 18 déc. : « quand tu télécharges, tu installes, t'as la pré-démo avec la nav et les réglages ») : sans passe, RAM ouvre la pré-démo
+   (demo.bin : la navigation et les réglages, le reste sous cadenas ; cryptée avec la clé de démo, qui n'ouvre pas ram.bin). Le serveur /cle-demo la donne
+   sans passe, chiffrée juste pour cet appareil ; gardée chiffrée (cap.kdemo), elle marche ensuite sans réseau. Une passe activée dans la pré-démo : RAM recharge, le vrai RAM s'ouvre. */
+async function cleDemo(){ let b=null; try{ b=JSON.parse(get('cap.kdemo')||'null'); }catch(e){}
+  if(!b){ try{ const dp=await devKey(); const pub=await crypto.subtle.exportKey('jwk',dp.publicKey);
+      const ac=typeof AbortController==='function'?new AbortController():null, to=ac?setTimeout(()=>{ try{ ac.abort(); }catch(e){} },8000):0; let r, j;
+      try{ r=await fetch(SRV+'/cle-demo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({app:devId(),nom:APK?'Android':'iPhone',pub}),signal:ac?ac.signal:undefined});
+        j=await r.json().catch(()=>({})); } finally { clearTimeout(to); }
+      if(r.ok&&j.ok&&j.ct){ b={epub:j.epub,iv:j.iv,ct:j.ct}; put('cap.kdemo',JSON.stringify(b)); } }catch(e){} }
+  if(!b) return null; try{ return await kramDeBlob(b); }catch(e){ put('cap.kdemo',''); return null; } }
+async function openDemo(){ $('box').hidden=true; $('lien').hidden=true; $('wait').hidden=false; const k=await cleDemo();
+  if(!k){ ask("Il faut du réseau la première fois pour ouvrir RAM."); return; } openBin(k,'demo.bin','RAMD'); }
 function passeRam(){ try{ const v=JSON.parse(get('cap.pass')||'""'); return typeof v==='string'?v.replace(/\s+/g,''):''; }catch(e){ return ''; } }
-async function start(){ let c=APK?(passeRam()||get('ramweb.code')):get('ramweb.code'); if(!c){ ask(''); return; } const p=await check(c);
-  if(!p){ if(APK) put('ramweb.code',''); ask(APK?'':'Colle un code de passe valide.'); return; }
+async function start(){ let c=passeRam()||get('ramweb.code'); if(!c){ openDemo(); return; } const p=await check(c);   /* 503 : sans passe, la pré-démo ; la passe achetée dans RAM (cap.pass) aussi sur iPhone */
+  if(!p){ put('ramweb.code',''); openDemo(); return; }
   if(APK) put('ramweb.code',c); $('wait').hidden=false; $('box').hidden=true; ouvre(p,c,true); }
 async function installer(c){ $('lien').hidden=true; $('achat').hidden=true; const p=await check(c);
   if(!p){ ask('Code invalide.'); return; }
@@ -178,7 +190,7 @@ async function achatAttend(){ const id=get('ramweb.achat'); if(!id||aPoll) retur
       if(j.etat==='rembourse'||j.etat==='expire'||j.etat==='inconnu'){ put('ramweb.achat',''); break; } }catch(e){}
     await new Promise(z=>setTimeout(z,2500)); }
   aPoll=0; }
-$('achete').onclick=()=>achatOuvre();
+$('achete').onclick=()=>achatOuvre(); $('demoGo').onclick=()=>openDemo();
 $('aRetour').onclick=()=>{ try{ aCk&&aCk.destroy(); }catch(e){} aCk=null; $('achat').hidden=true; ask(''); };
 $('go').onclick=()=>{ const c=codeDe($('code').value); if(!c){ ask('Colle le code de ta passe.'); return; } installer(c); };
 var RamQR=(function(){
@@ -420,7 +432,7 @@ const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function copier(t,b){ const ok=()=>{ $('lMsg').textContent='Copié.'; }; try{ navigator.clipboard.writeText(t).then(ok,()=>{ prompt('Copie ceci :',t); }); }catch(e){ prompt('Copie ceci :',t); } }
 async function lienVoir(c){ $('wait').hidden=true; $('box').hidden=true; $('lien').hidden=false;
   /* 435 : sans passe (iPhone qui arrive du site) : le même guide, puis l'achat ou la passe se font dans RAM, sur l'écran d'accueil. */
-  if(!c){ $('lSub').textContent='Installe RAM sur ton iPhone'; $('lE3').innerHTML='Ouvre <b>RAM</b> sur ton écran d’accueil : achète ta passe ou entre ton code.'; $('lCopie').hidden=true; }
+  if(!c){ $('lSub').textContent='Installe RAM sur ton iPhone'; $('lE3').innerHTML='Ouvre <b>RAM</b> sur ton écran d’accueil : la navigation et les réglages s’ouvrent tout de suite. Achète ta passe quand tu veux : <b>Menu &gt; Passe</b>.'; $('lCopie').hidden=true; }
   if(!IOS){ $('lAndroid').hidden=false; { const lb=$('lCopieLien2'); if(lb) lb.onclick=()=>copier(location.href); }
     /* 430 : sur Android, le bouton ouvre l'APK 1.42+ (ramrallye://passe/CODE), qui active la passe ; sans RAM (ou trop vieille), Chrome revient ici avec ?pasram=1 */
     if(/Android/i.test(UA)){ const fb=location.origin+location.pathname+'?pasram=1#passe='+encodeURIComponent(c);
@@ -446,7 +458,7 @@ let LA=''; if(APK){ try{ LA=codeDe(CapAndroid.passeLien?String(CapAndroid.passeL
 if(get('ramweb.achat')) achatAttend();
 (async()=>{
   /* 437 (Android) : la passe arrive par le presse-papiers (le bouton « Télécharger RAM » de la page a copié le code). Lu une seule fois, au tout premier démarrage sans passe. */
-  /* presse-papiers retire (11 dec.) */
+  /* presse-papiers retiré (11 déc. : pas fiable sur Android) */
   if(LA){ installer(LA); return; }
   if(!LC){ if(IOS&&!SOLO&&!get('ramweb.code')) lienVoir(''); else start(); return; }
   if(IOS&&SOLO){ try{ history.replaceState(null,'',location.pathname); }catch(e){} if(get('ramweb.lienVu')===LC||(get('ramweb.code')===LC&&get('ramweb.act'))) start(); else installer(LC); return; }
