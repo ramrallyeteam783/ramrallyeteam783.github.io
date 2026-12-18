@@ -1,10 +1,770 @@
 {
- "updated": "2026-12-18T21:13:27.685Z",
+ "updated": "2026-12-18T22:38:03.644Z",
  "products": [
   {
-   "id": "510337486",
+   "id": "510366101",
+   "name": "Le ouaté RAM ralllye team 1",
+   "thumb": "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png",
+   "pid": 411,
+   "modele": "Cotton Heritage M2480",
+   "price": 66,
+   "currency": "CAD",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726180776,
+     "vid": 11254,
+     "color": "Black",
+     "size": "S",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png"
+    },
+    {
+     "sv": 5726180777,
+     "vid": 11255,
+     "color": "Black",
+     "size": "M",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png"
+    },
+    {
+     "sv": 5726180778,
+     "vid": 11256,
+     "color": "Black",
+     "size": "L",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png"
+    },
+    {
+     "sv": 5726180779,
+     "vid": 11257,
+     "color": "Black",
+     "size": "XL",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png"
+    },
+    {
+     "sv": 5726180780,
+     "vid": 11258,
+     "color": "Black",
+     "size": "2XL",
+     "price": 67,
+     "img": "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png"
+    },
+    {
+     "sv": 5726180781,
+     "vid": 13258,
+     "color": "Black",
+     "size": "3XL",
+     "price": 69,
+     "img": "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png"
+    },
+    {
+     "sv": 5726180782,
+     "vid": 11259,
+     "color": "Charcoal Heather",
+     "size": "S",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/8b9/8b92c2d673d56f2921f1ddbc1a115e16_preview.png"
+    },
+    {
+     "sv": 5726180784,
+     "vid": 11260,
+     "color": "Charcoal Heather",
+     "size": "M",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/8b9/8b92c2d673d56f2921f1ddbc1a115e16_preview.png"
+    },
+    {
+     "sv": 5726180785,
+     "vid": 11261,
+     "color": "Charcoal Heather",
+     "size": "L",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/8b9/8b92c2d673d56f2921f1ddbc1a115e16_preview.png"
+    },
+    {
+     "sv": 5726180786,
+     "vid": 11262,
+     "color": "Charcoal Heather",
+     "size": "XL",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/8b9/8b92c2d673d56f2921f1ddbc1a115e16_preview.png"
+    },
+    {
+     "sv": 5726180787,
+     "vid": 11263,
+     "color": "Charcoal Heather",
+     "size": "2XL",
+     "price": 67,
+     "img": "https://files.cdn.printful.com/files/8b9/8b92c2d673d56f2921f1ddbc1a115e16_preview.png"
+    },
+    {
+     "sv": 5726180788,
+     "vid": 13260,
+     "color": "Charcoal Heather",
+     "size": "3XL",
+     "price": 69,
+     "img": "https://files.cdn.printful.com/files/8b9/8b92c2d673d56f2921f1ddbc1a115e16_preview.png"
+    },
+    {
+     "sv": 5726180789,
+     "vid": 11244,
+     "color": "Carbon Grey",
+     "size": "S",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/020/020ddcb04e7fb6415798599a07f0bd53_preview.png"
+    },
+    {
+     "sv": 5726180790,
+     "vid": 11245,
+     "color": "Carbon Grey",
+     "size": "M",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/020/020ddcb04e7fb6415798599a07f0bd53_preview.png"
+    },
+    {
+     "sv": 5726180791,
+     "vid": 11246,
+     "color": "Carbon Grey",
+     "size": "L",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/020/020ddcb04e7fb6415798599a07f0bd53_preview.png"
+    },
+    {
+     "sv": 5726180792,
+     "vid": 11247,
+     "color": "Carbon Grey",
+     "size": "XL",
+     "price": 66,
+     "img": "https://files.cdn.printful.com/files/020/020ddcb04e7fb6415798599a07f0bd53_preview.png"
+    },
+    {
+     "sv": 5726180793,
+     "vid": 11248,
+     "color": "Carbon Grey",
+     "size": "2XL",
+     "price": 67,
+     "img": "https://files.cdn.printful.com/files/020/020ddcb04e7fb6415798599a07f0bd53_preview.png"
+    },
+    {
+     "sv": 5726180794,
+     "vid": 13259,
+     "color": "Carbon Grey",
+     "size": "3XL",
+     "price": 69,
+     "img": "https://files.cdn.printful.com/files/020/020ddcb04e7fb6415798599a07f0bd53_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#101010",
+     "img": [
+      "https://files.cdn.printful.com/files/f49/f49e68f812e22a8ec8f3b0223a75fe79_preview.png"
+     ]
+    },
+    {
+     "sq": "Charcoal Heather",
+     "n": "Charcoal Heather",
+     "hex": "#3a3a38",
+     "img": [
+      "https://files.cdn.printful.com/files/8b9/8b92c2d673d56f2921f1ddbc1a115e16_preview.png"
+     ]
+    },
+    {
+     "sq": "Carbon Grey",
+     "n": "Gris carbone",
+     "hex": "#b2afaa",
+     "img": [
+      "https://files.cdn.printful.com/files/020/020ddcb04e7fb6415798599a07f0bd53_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/8b7f1328c75d62bb.png"
+  },
+  {
+   "id": "510365464",
    "name": "Le ouaté RAM ralllye team 2",
-   "thumb": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png",
+   "thumb": "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png",
+   "pid": 411,
+   "modele": "Cotton Heritage M2480",
+   "price": 62,
+   "currency": "CAD",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726178359,
+     "vid": 11254,
+     "color": "Black",
+     "size": "S",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png"
+    },
+    {
+     "sv": 5726178361,
+     "vid": 11255,
+     "color": "Black",
+     "size": "M",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png"
+    },
+    {
+     "sv": 5726178362,
+     "vid": 11256,
+     "color": "Black",
+     "size": "L",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png"
+    },
+    {
+     "sv": 5726178363,
+     "vid": 11257,
+     "color": "Black",
+     "size": "XL",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png"
+    },
+    {
+     "sv": 5726178364,
+     "vid": 11258,
+     "color": "Black",
+     "size": "2XL",
+     "price": 63,
+     "img": "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png"
+    },
+    {
+     "sv": 5726178366,
+     "vid": 13258,
+     "color": "Black",
+     "size": "3XL",
+     "price": 64.5,
+     "img": "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png"
+    },
+    {
+     "sv": 5726178367,
+     "vid": 11259,
+     "color": "Charcoal Heather",
+     "size": "S",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/624/624f84359188f3242825db1859139d25_preview.png"
+    },
+    {
+     "sv": 5726178368,
+     "vid": 11260,
+     "color": "Charcoal Heather",
+     "size": "M",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/624/624f84359188f3242825db1859139d25_preview.png"
+    },
+    {
+     "sv": 5726178369,
+     "vid": 11261,
+     "color": "Charcoal Heather",
+     "size": "L",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/624/624f84359188f3242825db1859139d25_preview.png"
+    },
+    {
+     "sv": 5726178370,
+     "vid": 11262,
+     "color": "Charcoal Heather",
+     "size": "XL",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/624/624f84359188f3242825db1859139d25_preview.png"
+    },
+    {
+     "sv": 5726178372,
+     "vid": 11263,
+     "color": "Charcoal Heather",
+     "size": "2XL",
+     "price": 63,
+     "img": "https://files.cdn.printful.com/files/624/624f84359188f3242825db1859139d25_preview.png"
+    },
+    {
+     "sv": 5726178373,
+     "vid": 13260,
+     "color": "Charcoal Heather",
+     "size": "3XL",
+     "price": 64.5,
+     "img": "https://files.cdn.printful.com/files/624/624f84359188f3242825db1859139d25_preview.png"
+    },
+    {
+     "sv": 5726178374,
+     "vid": 11244,
+     "color": "Carbon Grey",
+     "size": "S",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/6ec/6ec82fc4f9cc9de192dc3c042010773c_preview.png"
+    },
+    {
+     "sv": 5726178375,
+     "vid": 11245,
+     "color": "Carbon Grey",
+     "size": "M",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/6ec/6ec82fc4f9cc9de192dc3c042010773c_preview.png"
+    },
+    {
+     "sv": 5726178376,
+     "vid": 11246,
+     "color": "Carbon Grey",
+     "size": "L",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/6ec/6ec82fc4f9cc9de192dc3c042010773c_preview.png"
+    },
+    {
+     "sv": 5726178378,
+     "vid": 11247,
+     "color": "Carbon Grey",
+     "size": "XL",
+     "price": 62,
+     "img": "https://files.cdn.printful.com/files/6ec/6ec82fc4f9cc9de192dc3c042010773c_preview.png"
+    },
+    {
+     "sv": 5726178379,
+     "vid": 11248,
+     "color": "Carbon Grey",
+     "size": "2XL",
+     "price": 63,
+     "img": "https://files.cdn.printful.com/files/6ec/6ec82fc4f9cc9de192dc3c042010773c_preview.png"
+    },
+    {
+     "sv": 5726178380,
+     "vid": 13259,
+     "color": "Carbon Grey",
+     "size": "3XL",
+     "price": 64.5,
+     "img": "https://files.cdn.printful.com/files/6ec/6ec82fc4f9cc9de192dc3c042010773c_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#101010",
+     "img": [
+      "https://files.cdn.printful.com/files/bdf/bdfff8797d766657ba2e352b39b06ac1_preview.png"
+     ]
+    },
+    {
+     "sq": "Charcoal Heather",
+     "n": "Charcoal Heather",
+     "hex": "#3a3a38",
+     "img": [
+      "https://files.cdn.printful.com/files/624/624f84359188f3242825db1859139d25_preview.png"
+     ]
+    },
+    {
+     "sq": "Carbon Grey",
+     "n": "Gris carbone",
+     "hex": "#b2afaa",
+     "img": [
+      "https://files.cdn.printful.com/files/6ec/6ec82fc4f9cc9de192dc3c042010773c_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/f5deb03cbea3d249.png"
+  },
+  {
+   "id": "510363597",
+   "name": "Le ouaté dla #783",
+   "thumb": "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png",
+   "pid": 411,
+   "modele": "Cotton Heritage M2480",
+   "price": 58,
+   "currency": "CAD",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726170328,
+     "vid": 11254,
+     "color": "Black",
+     "size": "S",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png"
+    },
+    {
+     "sv": 5726170329,
+     "vid": 11255,
+     "color": "Black",
+     "size": "M",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png"
+    },
+    {
+     "sv": 5726170330,
+     "vid": 11256,
+     "color": "Black",
+     "size": "L",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png"
+    },
+    {
+     "sv": 5726170331,
+     "vid": 11257,
+     "color": "Black",
+     "size": "XL",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png"
+    },
+    {
+     "sv": 5726170332,
+     "vid": 11258,
+     "color": "Black",
+     "size": "2XL",
+     "price": 59,
+     "img": "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png"
+    },
+    {
+     "sv": 5726170333,
+     "vid": 13258,
+     "color": "Black",
+     "size": "3XL",
+     "price": 60,
+     "img": "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png"
+    },
+    {
+     "sv": 5726170334,
+     "vid": 11259,
+     "color": "Charcoal Heather",
+     "size": "S",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/f2d/f2d7f12f84212530e5b85c1477fd8806_preview.png"
+    },
+    {
+     "sv": 5726170335,
+     "vid": 11260,
+     "color": "Charcoal Heather",
+     "size": "M",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/f2d/f2d7f12f84212530e5b85c1477fd8806_preview.png"
+    },
+    {
+     "sv": 5726170336,
+     "vid": 11261,
+     "color": "Charcoal Heather",
+     "size": "L",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/f2d/f2d7f12f84212530e5b85c1477fd8806_preview.png"
+    },
+    {
+     "sv": 5726170337,
+     "vid": 11262,
+     "color": "Charcoal Heather",
+     "size": "XL",
+     "price": 58,
+     "img": "https://files.cdn.printful.com/files/f2d/f2d7f12f84212530e5b85c1477fd8806_preview.png"
+    },
+    {
+     "sv": 5726170338,
+     "vid": 11263,
+     "color": "Charcoal Heather",
+     "size": "2XL",
+     "price": 59,
+     "img": "https://files.cdn.printful.com/files/f2d/f2d7f12f84212530e5b85c1477fd8806_preview.png"
+    },
+    {
+     "sv": 5726170339,
+     "vid": 13260,
+     "color": "Charcoal Heather",
+     "size": "3XL",
+     "price": 60,
+     "img": "https://files.cdn.printful.com/files/f2d/f2d7f12f84212530e5b85c1477fd8806_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#101010",
+     "img": [
+      "https://files.cdn.printful.com/files/e8e/e8e735d7855a7a5f8d6206d9c0031533_preview.png"
+     ]
+    },
+    {
+     "sq": "Charcoal Heather",
+     "n": "Charcoal Heather",
+     "hex": "#3a3a38",
+     "img": [
+      "https://files.cdn.printful.com/files/f2d/f2d7f12f84212530e5b85c1477fd8806_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/57b78afdade2586c.png"
+  },
+  {
+   "id": "510372002",
+   "name": "Le ouaté Officiel R.A.M. ralllye team 2",
+   "thumb": "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png",
+   "pid": 411,
+   "modele": "Cotton Heritage M2480",
+   "price": 55,
+   "currency": "CAD",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726209824,
+     "vid": 11254,
+     "color": "Black",
+     "size": "S",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png"
+    },
+    {
+     "sv": 5726209826,
+     "vid": 11255,
+     "color": "Black",
+     "size": "M",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png"
+    },
+    {
+     "sv": 5726209827,
+     "vid": 11256,
+     "color": "Black",
+     "size": "L",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png"
+    },
+    {
+     "sv": 5726209828,
+     "vid": 11257,
+     "color": "Black",
+     "size": "XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png"
+    },
+    {
+     "sv": 5726209829,
+     "vid": 11258,
+     "color": "Black",
+     "size": "2XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png"
+    },
+    {
+     "sv": 5726209830,
+     "vid": 13258,
+     "color": "Black",
+     "size": "3XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png"
+    },
+    {
+     "sv": 5726209831,
+     "vid": 13252,
+     "color": "Navy Blazer",
+     "size": "S",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/dcd/dcdcbe648302fe2d6b432a1d00efdaf1_preview.png"
+    },
+    {
+     "sv": 5726209832,
+     "vid": 13253,
+     "color": "Navy Blazer",
+     "size": "M",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/dcd/dcdcbe648302fe2d6b432a1d00efdaf1_preview.png"
+    },
+    {
+     "sv": 5726209833,
+     "vid": 13254,
+     "color": "Navy Blazer",
+     "size": "L",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/dcd/dcdcbe648302fe2d6b432a1d00efdaf1_preview.png"
+    },
+    {
+     "sv": 5726209834,
+     "vid": 13255,
+     "color": "Navy Blazer",
+     "size": "XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/dcd/dcdcbe648302fe2d6b432a1d00efdaf1_preview.png"
+    },
+    {
+     "sv": 5726209835,
+     "vid": 13256,
+     "color": "Navy Blazer",
+     "size": "2XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/dcd/dcdcbe648302fe2d6b432a1d00efdaf1_preview.png"
+    },
+    {
+     "sv": 5726209836,
+     "vid": 13257,
+     "color": "Navy Blazer",
+     "size": "3XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/dcd/dcdcbe648302fe2d6b432a1d00efdaf1_preview.png"
+    },
+    {
+     "sv": 5726209837,
+     "vid": 11259,
+     "color": "Charcoal Heather",
+     "size": "S",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/f44/f449d841c5e8d27b07bd073fa1e7ba2c_preview.png"
+    },
+    {
+     "sv": 5726209838,
+     "vid": 11260,
+     "color": "Charcoal Heather",
+     "size": "M",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/f44/f449d841c5e8d27b07bd073fa1e7ba2c_preview.png"
+    },
+    {
+     "sv": 5726209839,
+     "vid": 11261,
+     "color": "Charcoal Heather",
+     "size": "L",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/f44/f449d841c5e8d27b07bd073fa1e7ba2c_preview.png"
+    },
+    {
+     "sv": 5726209840,
+     "vid": 11262,
+     "color": "Charcoal Heather",
+     "size": "XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/f44/f449d841c5e8d27b07bd073fa1e7ba2c_preview.png"
+    },
+    {
+     "sv": 5726209841,
+     "vid": 11263,
+     "color": "Charcoal Heather",
+     "size": "2XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/f44/f449d841c5e8d27b07bd073fa1e7ba2c_preview.png"
+    },
+    {
+     "sv": 5726209842,
+     "vid": 13260,
+     "color": "Charcoal Heather",
+     "size": "3XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/f44/f449d841c5e8d27b07bd073fa1e7ba2c_preview.png"
+    },
+    {
+     "sv": 5726209843,
+     "vid": 20363,
+     "color": "Vintage Black",
+     "size": "S",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/4cb/4cb43d663ec24e1383357f92f8e705cc_preview.png"
+    },
+    {
+     "sv": 5726209844,
+     "vid": 20362,
+     "color": "Vintage Black",
+     "size": "M",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/4cb/4cb43d663ec24e1383357f92f8e705cc_preview.png"
+    },
+    {
+     "sv": 5726209845,
+     "vid": 20361,
+     "color": "Vintage Black",
+     "size": "L",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/4cb/4cb43d663ec24e1383357f92f8e705cc_preview.png"
+    },
+    {
+     "sv": 5726209846,
+     "vid": 20360,
+     "color": "Vintage Black",
+     "size": "XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/4cb/4cb43d663ec24e1383357f92f8e705cc_preview.png"
+    },
+    {
+     "sv": 5726209847,
+     "vid": 20359,
+     "color": "Vintage Black",
+     "size": "2XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/4cb/4cb43d663ec24e1383357f92f8e705cc_preview.png"
+    },
+    {
+     "sv": 5726209848,
+     "vid": 20358,
+     "color": "Vintage Black",
+     "size": "3XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/4cb/4cb43d663ec24e1383357f92f8e705cc_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#101010",
+     "img": [
+      "https://files.cdn.printful.com/files/144/144451801bbe095131d87c6c416dd5a5_preview.png"
+     ]
+    },
+    {
+     "sq": "Navy Blazer",
+     "n": "Navy Blazer",
+     "hex": "#171f2c",
+     "img": [
+      "https://files.cdn.printful.com/files/dcd/dcdcbe648302fe2d6b432a1d00efdaf1_preview.png"
+     ]
+    },
+    {
+     "sq": "Charcoal Heather",
+     "n": "Charcoal Heather",
+     "hex": "#3a3a38",
+     "img": [
+      "https://files.cdn.printful.com/files/f44/f449d841c5e8d27b07bd073fa1e7ba2c_preview.png"
+     ]
+    },
+    {
+     "sq": "Vintage Black",
+     "n": "Vintage Black",
+     "hex": "#43413D",
+     "img": [
+      "https://files.cdn.printful.com/files/4cb/4cb43d663ec24e1383357f92f8e705cc_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/ca940898e27ec414.png"
+  },
+  {
+   "id": "510362228",
+   "name": "Le ouaté rétro RAM",
+   "thumb": "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png",
    "pid": 411,
    "modele": "Cotton Heritage M2480",
    "price": 54,
@@ -19,52 +779,100 @@
    ],
    "variants": [
     {
-     "sv": 5726082111,
+     "sv": 5726164536,
      "vid": 11254,
      "color": "Black",
      "size": "S",
      "price": 54,
-     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+     "img": "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png"
     },
     {
-     "sv": 5726082112,
+     "sv": 5726164537,
      "vid": 11255,
      "color": "Black",
      "size": "M",
      "price": 54,
-     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+     "img": "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png"
     },
     {
-     "sv": 5726082113,
+     "sv": 5726164538,
      "vid": 11256,
      "color": "Black",
      "size": "L",
      "price": 54,
-     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+     "img": "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png"
     },
     {
-     "sv": 5726082114,
+     "sv": 5726164539,
      "vid": 11257,
      "color": "Black",
      "size": "XL",
      "price": 54,
-     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+     "img": "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png"
     },
     {
-     "sv": 5726082115,
+     "sv": 5726164540,
      "vid": 11258,
      "color": "Black",
      "size": "2XL",
      "price": 55,
-     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+     "img": "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png"
     },
     {
-     "sv": 5726082116,
+     "sv": 5726164541,
      "vid": 13258,
      "color": "Black",
      "size": "3XL",
      "price": 55.5,
-     "img": "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+     "img": "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png"
+    },
+    {
+     "sv": 5726164542,
+     "vid": 11259,
+     "color": "Charcoal Heather",
+     "size": "S",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/6e2/6e23d659ffa00af82f5e8248561bcd3e_preview.png"
+    },
+    {
+     "sv": 5726164543,
+     "vid": 11260,
+     "color": "Charcoal Heather",
+     "size": "M",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/6e2/6e23d659ffa00af82f5e8248561bcd3e_preview.png"
+    },
+    {
+     "sv": 5726164544,
+     "vid": 11261,
+     "color": "Charcoal Heather",
+     "size": "L",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/6e2/6e23d659ffa00af82f5e8248561bcd3e_preview.png"
+    },
+    {
+     "sv": 5726164545,
+     "vid": 11262,
+     "color": "Charcoal Heather",
+     "size": "XL",
+     "price": 54,
+     "img": "https://files.cdn.printful.com/files/6e2/6e23d659ffa00af82f5e8248561bcd3e_preview.png"
+    },
+    {
+     "sv": 5726164546,
+     "vid": 11263,
+     "color": "Charcoal Heather",
+     "size": "2XL",
+     "price": 55,
+     "img": "https://files.cdn.printful.com/files/6e2/6e23d659ffa00af82f5e8248561bcd3e_preview.png"
+    },
+    {
+     "sv": 5726164547,
+     "vid": 13260,
+     "color": "Charcoal Heather",
+     "size": "3XL",
+     "price": 55.5,
+     "img": "https://files.cdn.printful.com/files/6e2/6e23d659ffa00af82f5e8248561bcd3e_preview.png"
     }
    ],
    "colors": [
@@ -73,301 +881,479 @@
      "n": "Noir",
      "hex": "#101010",
      "img": [
-      "https://files.cdn.printful.com/files/71e/71e2c26cb6a1ef711a216a740de2147f_preview.png"
+      "https://files.cdn.printful.com/files/2f8/2f86894963a6796bfa57e0ba3a0bc5a5_preview.png"
+     ]
+    },
+    {
+     "sq": "Charcoal Heather",
+     "n": "Charcoal Heather",
+     "hex": "#3a3a38",
+     "img": [
+      "https://files.cdn.printful.com/files/6e2/6e23d659ffa00af82f5e8248561bcd3e_preview.png"
      ]
     }
    ],
-   "promo": "data/img/f0ea0f64f81266d2.png"
+   "promo": "data/img/404641d166ce404a.png"
   },
   {
-   "id": "510017911",
-   "name": "Le ouaté RAM rallye team 1",
-   "thumb": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png",
-   "pid": 411,
-   "modele": "Cotton Heritage M2480",
+   "id": "510380873",
+   "name": "Hoodie rétro RAM",
+   "thumb": "https://files.cdn.printful.com/files/ff1/ff17c0541d3fb5392890522a1a747343_preview.png",
+   "pid": 692,
+   "modele": "Gildan 18600",
    "price": 50,
    "currency": "CAD",
    "sizes": [
     "S",
     "M",
     "L",
-    "XL",
-    "2XL",
-    "3XL"
+    "XL"
    ],
    "variants": [
     {
-     "sv": 5724269264,
-     "vid": 11254,
+     "sv": 5726261449,
+     "vid": 17295,
      "color": "Black",
      "size": "S",
      "price": 50,
-     "img": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png"
+     "img": "https://files.cdn.printful.com/files/ff1/ff17c0541d3fb5392890522a1a747343_preview.png"
     },
     {
-     "sv": 5724269265,
-     "vid": 11255,
+     "sv": 5726261450,
+     "vid": 17296,
      "color": "Black",
      "size": "M",
      "price": 50,
-     "img": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png"
+     "img": "https://files.cdn.printful.com/files/ff1/ff17c0541d3fb5392890522a1a747343_preview.png"
     },
     {
-     "sv": 5724269266,
-     "vid": 11256,
+     "sv": 5726261451,
+     "vid": 17297,
      "color": "Black",
      "size": "L",
      "price": 50,
-     "img": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png"
+     "img": "https://files.cdn.printful.com/files/ff1/ff17c0541d3fb5392890522a1a747343_preview.png"
     },
     {
-     "sv": 5724269267,
-     "vid": 11257,
+     "sv": 5726261452,
+     "vid": 17298,
      "color": "Black",
      "size": "XL",
      "price": 50,
-     "img": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png"
+     "img": "https://files.cdn.printful.com/files/ff1/ff17c0541d3fb5392890522a1a747343_preview.png"
     },
     {
-     "sv": 5724269268,
-     "vid": 11258,
-     "color": "Black",
-     "size": "2XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png"
+     "sv": 5726261453,
+     "vid": 17311,
+     "color": "Navy",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/ab7/ab7458e6bef5c5f8f77cf66cc3f16a0f_preview.png"
     },
     {
-     "sv": 5724269269,
-     "vid": 13258,
-     "color": "Black",
-     "size": "3XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png"
+     "sv": 5726261454,
+     "vid": 17312,
+     "color": "Navy",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/ab7/ab7458e6bef5c5f8f77cf66cc3f16a0f_preview.png"
+    },
+    {
+     "sv": 5726261455,
+     "vid": 17313,
+     "color": "Navy",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/ab7/ab7458e6bef5c5f8f77cf66cc3f16a0f_preview.png"
+    },
+    {
+     "sv": 5726261456,
+     "vid": 17314,
+     "color": "Navy",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/ab7/ab7458e6bef5c5f8f77cf66cc3f16a0f_preview.png"
+    },
+    {
+     "sv": 5726261457,
+     "vid": 32067,
+     "color": "Dark Chocolate",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/18c/18cbb5f93743c3d5c59b4db8107d8f7c_preview.png"
+    },
+    {
+     "sv": 5726261458,
+     "vid": 32073,
+     "color": "Dark Chocolate",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/18c/18cbb5f93743c3d5c59b4db8107d8f7c_preview.png"
+    },
+    {
+     "sv": 5726261459,
+     "vid": 32079,
+     "color": "Dark Chocolate",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/18c/18cbb5f93743c3d5c59b4db8107d8f7c_preview.png"
+    },
+    {
+     "sv": 5726261460,
+     "vid": 32085,
+     "color": "Dark Chocolate",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/18c/18cbb5f93743c3d5c59b4db8107d8f7c_preview.png"
+    },
+    {
+     "sv": 5726261461,
+     "vid": 32070,
+     "color": "Forest Green",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/f2c/f2c92de030266639b76b24c79f6f471c_preview.png"
+    },
+    {
+     "sv": 5726261462,
+     "vid": 32076,
+     "color": "Forest Green",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/f2c/f2c92de030266639b76b24c79f6f471c_preview.png"
+    },
+    {
+     "sv": 5726261463,
+     "vid": 32082,
+     "color": "Forest Green",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/f2c/f2c92de030266639b76b24c79f6f471c_preview.png"
+    },
+    {
+     "sv": 5726261464,
+     "vid": 32088,
+     "color": "Forest Green",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/f2c/f2c92de030266639b76b24c79f6f471c_preview.png"
+    },
+    {
+     "sv": 5726261465,
+     "vid": 17347,
+     "color": "Dark Heather",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ca/4ca4a2c9c762945f182229f085f0437c_preview.png"
+    },
+    {
+     "sv": 5726261466,
+     "vid": 17348,
+     "color": "Dark Heather",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ca/4ca4a2c9c762945f182229f085f0437c_preview.png"
+    },
+    {
+     "sv": 5726261467,
+     "vid": 17349,
+     "color": "Dark Heather",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ca/4ca4a2c9c762945f182229f085f0437c_preview.png"
+    },
+    {
+     "sv": 5726261468,
+     "vid": 17350,
+     "color": "Dark Heather",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ca/4ca4a2c9c762945f182229f085f0437c_preview.png"
+    },
+    {
+     "sv": 5726261469,
+     "vid": 32072,
+     "color": "Purple",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/1dd/1dd9dd972ba0b8ca0b96928385ff27f6_preview.png"
+    },
+    {
+     "sv": 5726261470,
+     "vid": 32078,
+     "color": "Purple",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/1dd/1dd9dd972ba0b8ca0b96928385ff27f6_preview.png"
+    },
+    {
+     "sv": 5726261471,
+     "vid": 32084,
+     "color": "Purple",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/1dd/1dd9dd972ba0b8ca0b96928385ff27f6_preview.png"
+    },
+    {
+     "sv": 5726261472,
+     "vid": 32090,
+     "color": "Purple",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/1dd/1dd9dd972ba0b8ca0b96928385ff27f6_preview.png"
+    },
+    {
+     "sv": 5726261473,
+     "vid": 17319,
+     "color": "Royal",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/087/087c9cf091cc794d5be89348772bcd03_preview.png"
+    },
+    {
+     "sv": 5726261474,
+     "vid": 17320,
+     "color": "Royal",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/087/087c9cf091cc794d5be89348772bcd03_preview.png"
+    },
+    {
+     "sv": 5726261475,
+     "vid": 17321,
+     "color": "Royal",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/087/087c9cf091cc794d5be89348772bcd03_preview.png"
+    },
+    {
+     "sv": 5726261476,
+     "vid": 17322,
+     "color": "Royal",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/087/087c9cf091cc794d5be89348772bcd03_preview.png"
+    },
+    {
+     "sv": 5726261477,
+     "vid": 17336,
+     "color": "Carolina Blue",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/3a0/3a09f657fb3ef85cbf799e2a6d4cafd6_preview.png"
+    },
+    {
+     "sv": 5726261478,
+     "vid": 17338,
+     "color": "Carolina Blue",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/3a0/3a09f657fb3ef85cbf799e2a6d4cafd6_preview.png"
+    },
+    {
+     "sv": 5726261479,
+     "vid": 17340,
+     "color": "Carolina Blue",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/3a0/3a09f657fb3ef85cbf799e2a6d4cafd6_preview.png"
+    },
+    {
+     "sv": 5726261480,
+     "vid": 17342,
+     "color": "Carolina Blue",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/3a0/3a09f657fb3ef85cbf799e2a6d4cafd6_preview.png"
+    },
+    {
+     "sv": 5726261481,
+     "vid": 17303,
+     "color": "Sport Grey",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/30c/30cdba5173a87285dd6538a78bbde77c_preview.png"
+    },
+    {
+     "sv": 5726261482,
+     "vid": 17304,
+     "color": "Sport Grey",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/30c/30cdba5173a87285dd6538a78bbde77c_preview.png"
+    },
+    {
+     "sv": 5726261483,
+     "vid": 17305,
+     "color": "Sport Grey",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/30c/30cdba5173a87285dd6538a78bbde77c_preview.png"
+    },
+    {
+     "sv": 5726261484,
+     "vid": 17306,
+     "color": "Sport Grey",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/30c/30cdba5173a87285dd6538a78bbde77c_preview.png"
+    },
+    {
+     "sv": 5726261485,
+     "vid": 32069,
+     "color": "Ash",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ef/4ef2534e0ff979976ed0a354cc1d93a8_preview.png"
+    },
+    {
+     "sv": 5726261486,
+     "vid": 32075,
+     "color": "Ash",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ef/4ef2534e0ff979976ed0a354cc1d93a8_preview.png"
+    },
+    {
+     "sv": 5726261487,
+     "vid": 32081,
+     "color": "Ash",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ef/4ef2534e0ff979976ed0a354cc1d93a8_preview.png"
+    },
+    {
+     "sv": 5726261488,
+     "vid": 32087,
+     "color": "Ash",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/4ef/4ef2534e0ff979976ed0a354cc1d93a8_preview.png"
+    },
+    {
+     "sv": 5726261489,
+     "vid": 17335,
+     "color": "White",
+     "size": "S",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/dce/dce2088839b72a401ee08644e1043de0_preview.png"
+    },
+    {
+     "sv": 5726261490,
+     "vid": 17337,
+     "color": "White",
+     "size": "M",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/dce/dce2088839b72a401ee08644e1043de0_preview.png"
+    },
+    {
+     "sv": 5726261491,
+     "vid": 17339,
+     "color": "White",
+     "size": "L",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/dce/dce2088839b72a401ee08644e1043de0_preview.png"
+    },
+    {
+     "sv": 5726261492,
+     "vid": 17341,
+     "color": "White",
+     "size": "XL",
+     "price": 50,
+     "img": "https://files.cdn.printful.com/files/dce/dce2088839b72a401ee08644e1043de0_preview.png"
     }
    ],
    "colors": [
     {
      "sq": "Black",
      "n": "Noir",
-     "hex": "#101010",
+     "hex": "#0b0b0b",
      "img": [
-      "https://files.cdn.printful.com/files/fe6/fe6a708c602cdaa31647492289838728_preview.png"
-     ]
-    }
-   ],
-   "promo": "data/img/008243881284ec6e.png"
-  },
-  {
-   "id": "510016416",
-   "name": "Le ouaté dl'a #783",
-   "thumb": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png",
-   "pid": 411,
-   "modele": "Cotton Heritage M2480",
-   "price": 50,
-   "currency": "CAD",
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "variants": [
-    {
-     "sv": 5724256663,
-     "vid": 11254,
-     "color": "Black",
-     "size": "S",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png"
-    },
-    {
-     "sv": 5724256664,
-     "vid": 11255,
-     "color": "Black",
-     "size": "M",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png"
-    },
-    {
-     "sv": 5724256665,
-     "vid": 11256,
-     "color": "Black",
-     "size": "L",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png"
-    },
-    {
-     "sv": 5724256666,
-     "vid": 11257,
-     "color": "Black",
-     "size": "XL",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png"
-    },
-    {
-     "sv": 5724256667,
-     "vid": 11258,
-     "color": "Black",
-     "size": "2XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png"
-    },
-    {
-     "sv": 5724256668,
-     "vid": 13258,
-     "color": "Black",
-     "size": "3XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png"
-    }
-   ],
-   "colors": [
-    {
-     "sq": "Black",
-     "n": "Noir",
-     "hex": "#101010",
-     "img": [
-      "https://files.cdn.printful.com/files/830/8309280816affb395aaaf8355acb1ddd_preview.png"
-     ]
-    }
-   ],
-   "promo": "data/img/ddb05db0fe24e82c.png"
-  },
-  {
-   "id": "510015572",
-   "name": "Le ouaté rétro à RAM",
-   "thumb": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png",
-   "pid": 411,
-   "modele": "Cotton Heritage M2480",
-   "price": 50,
-   "currency": "CAD",
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "2XL",
-    "3XL"
-   ],
-   "variants": [
-    {
-     "sv": 5724248928,
-     "vid": 11254,
-     "color": "Black",
-     "size": "S",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png"
-    },
-    {
-     "sv": 5724248929,
-     "vid": 11255,
-     "color": "Black",
-     "size": "M",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png"
-    },
-    {
-     "sv": 5724248930,
-     "vid": 11256,
-     "color": "Black",
-     "size": "L",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png"
-    },
-    {
-     "sv": 5724248931,
-     "vid": 11257,
-     "color": "Black",
-     "size": "XL",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png"
-    },
-    {
-     "sv": 5724248932,
-     "vid": 11258,
-     "color": "Black",
-     "size": "2XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png"
-    },
-    {
-     "sv": 5724248933,
-     "vid": 13258,
-     "color": "Black",
-     "size": "3XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png"
-    },
-    {
-     "sv": 5724248934,
-     "vid": 13252,
-     "color": "Navy Blazer",
-     "size": "S",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/16c/16c62c06cd6ffc910049e20f05602f7e_preview.png"
-    },
-    {
-     "sv": 5724248935,
-     "vid": 13253,
-     "color": "Navy Blazer",
-     "size": "M",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/16c/16c62c06cd6ffc910049e20f05602f7e_preview.png"
-    },
-    {
-     "sv": 5724248936,
-     "vid": 13254,
-     "color": "Navy Blazer",
-     "size": "L",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/16c/16c62c06cd6ffc910049e20f05602f7e_preview.png"
-    },
-    {
-     "sv": 5724248937,
-     "vid": 13255,
-     "color": "Navy Blazer",
-     "size": "XL",
-     "price": 50,
-     "img": "https://files.cdn.printful.com/files/16c/16c62c06cd6ffc910049e20f05602f7e_preview.png"
-    },
-    {
-     "sv": 5724248938,
-     "vid": 13256,
-     "color": "Navy Blazer",
-     "size": "2XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/16c/16c62c06cd6ffc910049e20f05602f7e_preview.png"
-    },
-    {
-     "sv": 5724248939,
-     "vid": 13257,
-     "color": "Navy Blazer",
-     "size": "3XL",
-     "price": 51,
-     "img": "https://files.cdn.printful.com/files/16c/16c62c06cd6ffc910049e20f05602f7e_preview.png"
-    }
-   ],
-   "colors": [
-    {
-     "sq": "Black",
-     "n": "Noir",
-     "hex": "#101010",
-     "img": [
-      "https://files.cdn.printful.com/files/01d/01d152a2203700384684272a3d5abb8b_preview.png"
+      "https://files.cdn.printful.com/files/ff1/ff17c0541d3fb5392890522a1a747343_preview.png"
      ]
     },
     {
-     "sq": "Navy Blazer",
-     "n": "Navy Blazer",
-     "hex": "#171f2c",
+     "sq": "Navy",
+     "n": "Marine",
+     "hex": "#15263c",
      "img": [
-      "https://files.cdn.printful.com/files/16c/16c62c06cd6ffc910049e20f05602f7e_preview.png"
+      "https://files.cdn.printful.com/files/ab7/ab7458e6bef5c5f8f77cf66cc3f16a0f_preview.png"
+     ]
+    },
+    {
+     "sq": "Dark Chocolate",
+     "n": "Chocolat",
+     "hex": "#483525",
+     "img": [
+      "https://files.cdn.printful.com/files/18c/18cbb5f93743c3d5c59b4db8107d8f7c_preview.png"
+     ]
+    },
+    {
+     "sq": "Forest Green",
+     "n": "Vert forêt",
+     "hex": "#304029",
+     "img": [
+      "https://files.cdn.printful.com/files/f2c/f2c92de030266639b76b24c79f6f471c_preview.png"
+     ]
+    },
+    {
+     "sq": "Dark Heather",
+     "n": "Gris foncé chiné",
+     "hex": "#3c3d44",
+     "img": [
+      "https://files.cdn.printful.com/files/4ca/4ca4a2c9c762945f182229f085f0437c_preview.png"
+     ]
+    },
+    {
+     "sq": "Purple",
+     "n": "Mauve",
+     "hex": "#643285",
+     "img": [
+      "https://files.cdn.printful.com/files/1dd/1dd9dd972ba0b8ca0b96928385ff27f6_preview.png"
+     ]
+    },
+    {
+     "sq": "Royal",
+     "n": "Bleu royal",
+     "hex": "#1d57a5",
+     "img": [
+      "https://files.cdn.printful.com/files/087/087c9cf091cc794d5be89348772bcd03_preview.png"
+     ]
+    },
+    {
+     "sq": "Carolina Blue",
+     "n": "Carolina Blue",
+     "hex": "#9cc4ff",
+     "img": [
+      "https://files.cdn.printful.com/files/3a0/3a09f657fb3ef85cbf799e2a6d4cafd6_preview.png"
+     ]
+    },
+    {
+     "sq": "Sport Grey",
+     "n": "Gris sport",
+     "hex": "#c0c1c5",
+     "img": [
+      "https://files.cdn.printful.com/files/30c/30cdba5173a87285dd6538a78bbde77c_preview.png"
+     ]
+    },
+    {
+     "sq": "Ash",
+     "n": "Ash",
+     "hex": "#f8f8f8",
+     "img": [
+      "https://files.cdn.printful.com/files/4ef/4ef2534e0ff979976ed0a354cc1d93a8_preview.png"
+     ]
+    },
+    {
+     "sq": "White",
+     "n": "Blanc",
+     "hex": "#ffffff",
+     "img": [
+      "https://files.cdn.printful.com/files/dce/dce2088839b72a401ee08644e1043de0_preview.png"
      ]
     }
    ],
-   "promo": "data/img/7c784b2b966ca91d.png"
+   "promo": "data/img/d7001a535959a009.png"
   },
   {
    "id": "488481763",
@@ -552,7 +1538,7 @@
   {
    "id": "503638243",
    "name": "Manches longues officiel R.A.M. Rallye Team",
-   "thumb": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png",
+   "thumb": "https://files.cdn.printful.com/files/a20/a207a7c59508624e6a7f22324f9fcd3a_preview.png",
    "pid": 356,
    "modele": "Bella + Canvas 3501 Unisex Long Sleeve Shirt",
    "price": 40,
@@ -572,7 +1558,7 @@
      "color": "Black Heather",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
+     "img": "https://files.cdn.printful.com/files/ef2/ef23a957ed5bf9162f35f6b8beb855d9_preview.png"
     },
     {
      "sv": 5689264256,
@@ -580,7 +1566,7 @@
      "color": "Black Heather",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
+     "img": "https://files.cdn.printful.com/files/ef2/ef23a957ed5bf9162f35f6b8beb855d9_preview.png"
     },
     {
      "sv": 5689264257,
@@ -588,7 +1574,7 @@
      "color": "Black Heather",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
+     "img": "https://files.cdn.printful.com/files/ef2/ef23a957ed5bf9162f35f6b8beb855d9_preview.png"
     },
     {
      "sv": 5689264258,
@@ -596,7 +1582,7 @@
      "color": "Black Heather",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
+     "img": "https://files.cdn.printful.com/files/ef2/ef23a957ed5bf9162f35f6b8beb855d9_preview.png"
     },
     {
      "sv": 5689264260,
@@ -604,7 +1590,7 @@
      "color": "Black Heather",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
+     "img": "https://files.cdn.printful.com/files/ef2/ef23a957ed5bf9162f35f6b8beb855d9_preview.png"
     },
     {
      "sv": 5689264261,
@@ -612,7 +1598,7 @@
      "color": "Black Heather",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
+     "img": "https://files.cdn.printful.com/files/ef2/ef23a957ed5bf9162f35f6b8beb855d9_preview.png"
     },
     {
      "sv": 5689264262,
@@ -620,7 +1606,7 @@
      "color": "Black",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/2ef/2efa6c158791e255ade73e5c16209f6f_preview.png"
+     "img": "https://files.cdn.printful.com/files/f8d/f8df3627bd69e448d844a93c82afdc4e_preview.png"
     },
     {
      "sv": 5689264264,
@@ -628,7 +1614,7 @@
      "color": "Black",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/2ef/2efa6c158791e255ade73e5c16209f6f_preview.png"
+     "img": "https://files.cdn.printful.com/files/f8d/f8df3627bd69e448d844a93c82afdc4e_preview.png"
     },
     {
      "sv": 5689264265,
@@ -636,7 +1622,7 @@
      "color": "Black",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/2ef/2efa6c158791e255ade73e5c16209f6f_preview.png"
+     "img": "https://files.cdn.printful.com/files/f8d/f8df3627bd69e448d844a93c82afdc4e_preview.png"
     },
     {
      "sv": 5689264266,
@@ -644,7 +1630,7 @@
      "color": "Black",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/2ef/2efa6c158791e255ade73e5c16209f6f_preview.png"
+     "img": "https://files.cdn.printful.com/files/f8d/f8df3627bd69e448d844a93c82afdc4e_preview.png"
     },
     {
      "sv": 5689264267,
@@ -652,7 +1638,7 @@
      "color": "Black",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/2ef/2efa6c158791e255ade73e5c16209f6f_preview.png"
+     "img": "https://files.cdn.printful.com/files/f8d/f8df3627bd69e448d844a93c82afdc4e_preview.png"
     },
     {
      "sv": 5689264269,
@@ -660,7 +1646,7 @@
      "color": "Black",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/2ef/2efa6c158791e255ade73e5c16209f6f_preview.png"
+     "img": "https://files.cdn.printful.com/files/f8d/f8df3627bd69e448d844a93c82afdc4e_preview.png"
     },
     {
      "sv": 5689264270,
@@ -668,7 +1654,7 @@
      "color": "Navy",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/992/992382633eb6081d030b7b08c36ae24d_preview.png"
+     "img": "https://files.cdn.printful.com/files/886/886074c5225597170b5bde7dbe15ecde_preview.png"
     },
     {
      "sv": 5689264271,
@@ -676,7 +1662,7 @@
      "color": "Navy",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/992/992382633eb6081d030b7b08c36ae24d_preview.png"
+     "img": "https://files.cdn.printful.com/files/886/886074c5225597170b5bde7dbe15ecde_preview.png"
     },
     {
      "sv": 5689264273,
@@ -684,7 +1670,7 @@
      "color": "Navy",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/992/992382633eb6081d030b7b08c36ae24d_preview.png"
+     "img": "https://files.cdn.printful.com/files/886/886074c5225597170b5bde7dbe15ecde_preview.png"
     },
     {
      "sv": 5689264274,
@@ -692,7 +1678,7 @@
      "color": "Navy",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/992/992382633eb6081d030b7b08c36ae24d_preview.png"
+     "img": "https://files.cdn.printful.com/files/886/886074c5225597170b5bde7dbe15ecde_preview.png"
     },
     {
      "sv": 5689264277,
@@ -700,7 +1686,7 @@
      "color": "Navy",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/992/992382633eb6081d030b7b08c36ae24d_preview.png"
+     "img": "https://files.cdn.printful.com/files/886/886074c5225597170b5bde7dbe15ecde_preview.png"
     },
     {
      "sv": 5689264278,
@@ -708,7 +1694,7 @@
      "color": "Navy",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/992/992382633eb6081d030b7b08c36ae24d_preview.png"
+     "img": "https://files.cdn.printful.com/files/886/886074c5225597170b5bde7dbe15ecde_preview.png"
     },
     {
      "sv": 5689264279,
@@ -716,7 +1702,7 @@
      "color": "Maroon",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/cff/cff80886174fdb44d97d3dc6c560fc88_preview.png"
+     "img": "https://files.cdn.printful.com/files/3d0/3d0e3bea1e76662da3f446eefe021157_preview.png"
     },
     {
      "sv": 5689264280,
@@ -724,7 +1710,7 @@
      "color": "Maroon",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/cff/cff80886174fdb44d97d3dc6c560fc88_preview.png"
+     "img": "https://files.cdn.printful.com/files/3d0/3d0e3bea1e76662da3f446eefe021157_preview.png"
     },
     {
      "sv": 5689264282,
@@ -732,7 +1718,7 @@
      "color": "Maroon",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/cff/cff80886174fdb44d97d3dc6c560fc88_preview.png"
+     "img": "https://files.cdn.printful.com/files/3d0/3d0e3bea1e76662da3f446eefe021157_preview.png"
     },
     {
      "sv": 5689264284,
@@ -740,7 +1726,7 @@
      "color": "Maroon",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/cff/cff80886174fdb44d97d3dc6c560fc88_preview.png"
+     "img": "https://files.cdn.printful.com/files/3d0/3d0e3bea1e76662da3f446eefe021157_preview.png"
     },
     {
      "sv": 5689264285,
@@ -748,7 +1734,7 @@
      "color": "Maroon",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/cff/cff80886174fdb44d97d3dc6c560fc88_preview.png"
+     "img": "https://files.cdn.printful.com/files/3d0/3d0e3bea1e76662da3f446eefe021157_preview.png"
     },
     {
      "sv": 5689264286,
@@ -756,7 +1742,7 @@
      "color": "Maroon",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/cff/cff80886174fdb44d97d3dc6c560fc88_preview.png"
+     "img": "https://files.cdn.printful.com/files/3d0/3d0e3bea1e76662da3f446eefe021157_preview.png"
     },
     {
      "sv": 5689264287,
@@ -764,7 +1750,7 @@
      "color": "Heather Forest",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
+     "img": "https://files.cdn.printful.com/files/5c8/5c8439377dab282f44f2916689e5c56b_preview.png"
     },
     {
      "sv": 5689264288,
@@ -772,7 +1758,7 @@
      "color": "Heather Forest",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
+     "img": "https://files.cdn.printful.com/files/5c8/5c8439377dab282f44f2916689e5c56b_preview.png"
     },
     {
      "sv": 5689264290,
@@ -780,7 +1766,7 @@
      "color": "Heather Forest",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
+     "img": "https://files.cdn.printful.com/files/5c8/5c8439377dab282f44f2916689e5c56b_preview.png"
     },
     {
      "sv": 5689264291,
@@ -788,7 +1774,7 @@
      "color": "Heather Forest",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
+     "img": "https://files.cdn.printful.com/files/5c8/5c8439377dab282f44f2916689e5c56b_preview.png"
     },
     {
      "sv": 5689264292,
@@ -796,7 +1782,7 @@
      "color": "Heather Forest",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
+     "img": "https://files.cdn.printful.com/files/5c8/5c8439377dab282f44f2916689e5c56b_preview.png"
     },
     {
      "sv": 5689264293,
@@ -804,7 +1790,7 @@
      "color": "Heather Forest",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
+     "img": "https://files.cdn.printful.com/files/5c8/5c8439377dab282f44f2916689e5c56b_preview.png"
     },
     {
      "sv": 5689264294,
@@ -812,7 +1798,7 @@
      "color": "Dark Grey Heather",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
+     "img": "https://files.cdn.printful.com/files/316/316a5a56ac7a3412160f20c89815af19_preview.png"
     },
     {
      "sv": 5689264296,
@@ -820,7 +1806,7 @@
      "color": "Dark Grey Heather",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
+     "img": "https://files.cdn.printful.com/files/316/316a5a56ac7a3412160f20c89815af19_preview.png"
     },
     {
      "sv": 5689264297,
@@ -828,7 +1814,7 @@
      "color": "Dark Grey Heather",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
+     "img": "https://files.cdn.printful.com/files/316/316a5a56ac7a3412160f20c89815af19_preview.png"
     },
     {
      "sv": 5689264298,
@@ -836,7 +1822,7 @@
      "color": "Dark Grey Heather",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
+     "img": "https://files.cdn.printful.com/files/316/316a5a56ac7a3412160f20c89815af19_preview.png"
     },
     {
      "sv": 5689264299,
@@ -844,7 +1830,7 @@
      "color": "Dark Grey Heather",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
+     "img": "https://files.cdn.printful.com/files/316/316a5a56ac7a3412160f20c89815af19_preview.png"
     },
     {
      "sv": 5689264300,
@@ -852,7 +1838,7 @@
      "color": "Dark Grey Heather",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
+     "img": "https://files.cdn.printful.com/files/316/316a5a56ac7a3412160f20c89815af19_preview.png"
     },
     {
      "sv": 5689264302,
@@ -860,7 +1846,7 @@
      "color": "True Royal",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
+     "img": "https://files.cdn.printful.com/files/d81/d8164932d05e48e0ce86e80bb9c988c7_preview.png"
     },
     {
      "sv": 5689264303,
@@ -868,7 +1854,7 @@
      "color": "True Royal",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
+     "img": "https://files.cdn.printful.com/files/d81/d8164932d05e48e0ce86e80bb9c988c7_preview.png"
     },
     {
      "sv": 5689264304,
@@ -876,7 +1862,7 @@
      "color": "True Royal",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
+     "img": "https://files.cdn.printful.com/files/d81/d8164932d05e48e0ce86e80bb9c988c7_preview.png"
     },
     {
      "sv": 5689264305,
@@ -884,7 +1870,7 @@
      "color": "True Royal",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
+     "img": "https://files.cdn.printful.com/files/d81/d8164932d05e48e0ce86e80bb9c988c7_preview.png"
     },
     {
      "sv": 5689264307,
@@ -892,7 +1878,7 @@
      "color": "True Royal",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
+     "img": "https://files.cdn.printful.com/files/d81/d8164932d05e48e0ce86e80bb9c988c7_preview.png"
     },
     {
      "sv": 5689264308,
@@ -900,7 +1886,7 @@
      "color": "True Royal",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
+     "img": "https://files.cdn.printful.com/files/d81/d8164932d05e48e0ce86e80bb9c988c7_preview.png"
     },
     {
      "sv": 5689264309,
@@ -908,7 +1894,7 @@
      "color": "Heather Navy",
      "size": "XS",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
+     "img": "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
     },
     {
      "sv": 5689264310,
@@ -916,7 +1902,7 @@
      "color": "Heather Navy",
      "size": "S",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
+     "img": "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
     },
     {
      "sv": 5689264311,
@@ -924,7 +1910,7 @@
      "color": "Heather Navy",
      "size": "M",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
+     "img": "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
     },
     {
      "sv": 5689264312,
@@ -932,7 +1918,7 @@
      "color": "Heather Navy",
      "size": "L",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
+     "img": "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
     },
     {
      "sv": 5689264314,
@@ -940,7 +1926,7 @@
      "color": "Heather Navy",
      "size": "XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
+     "img": "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
     },
     {
      "sv": 5689264315,
@@ -948,7 +1934,7 @@
      "color": "Heather Navy",
      "size": "2XL",
      "price": 40,
-     "img": "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
+     "img": "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
     }
    ],
    "colors": [
@@ -957,7 +1943,7 @@
      "n": "Noir chiné",
      "hex": "#0e0e0e",
      "img": [
-      "https://files.cdn.printful.com/files/c7b/c7beebaccf196fc3ee295a6c9e112790_preview.png"
+      "https://files.cdn.printful.com/files/ef2/ef23a957ed5bf9162f35f6b8beb855d9_preview.png"
      ]
     },
     {
@@ -965,7 +1951,7 @@
      "n": "Noir",
      "hex": "#131313",
      "img": [
-      "https://files.cdn.printful.com/files/2ef/2efa6c158791e255ade73e5c16209f6f_preview.png"
+      "https://files.cdn.printful.com/files/f8d/f8df3627bd69e448d844a93c82afdc4e_preview.png"
      ]
     },
     {
@@ -973,7 +1959,7 @@
      "n": "Marine",
      "hex": "#161324",
      "img": [
-      "https://files.cdn.printful.com/files/992/992382633eb6081d030b7b08c36ae24d_preview.png"
+      "https://files.cdn.printful.com/files/886/886074c5225597170b5bde7dbe15ecde_preview.png"
      ]
     },
     {
@@ -981,7 +1967,7 @@
      "n": "Bordeaux",
      "hex": "#590a1d",
      "img": [
-      "https://files.cdn.printful.com/files/cff/cff80886174fdb44d97d3dc6c560fc88_preview.png"
+      "https://files.cdn.printful.com/files/3d0/3d0e3bea1e76662da3f446eefe021157_preview.png"
      ]
     },
     {
@@ -989,7 +1975,7 @@
      "n": "Vert forêt chiné",
      "hex": "#28332e",
      "img": [
-      "https://files.cdn.printful.com/files/ac9/ac99068836dcd99cc4a6876b4c71f85c_preview.png"
+      "https://files.cdn.printful.com/files/5c8/5c8439377dab282f44f2916689e5c56b_preview.png"
      ]
     },
     {
@@ -997,7 +1983,7 @@
      "n": "Gris foncé chiné",
      "hex": "#3e3c3d",
      "img": [
-      "https://files.cdn.printful.com/files/8ee/8eeb0f662a1aacb18482b0c7a3b1053f_preview.png"
+      "https://files.cdn.printful.com/files/316/316a5a56ac7a3412160f20c89815af19_preview.png"
      ]
     },
     {
@@ -1005,7 +1991,7 @@
      "n": "Bleu royal",
      "hex": "#0a4690",
      "img": [
-      "https://files.cdn.printful.com/files/b42/b42e794be25d3e664b9eca414f72d346_preview.png"
+      "https://files.cdn.printful.com/files/d81/d8164932d05e48e0ce86e80bb9c988c7_preview.png"
      ]
     },
     {
@@ -1013,11 +1999,11 @@
      "n": "Marine chiné",
      "hex": "#44495b",
      "img": [
-      "https://files.cdn.printful.com/files/996/99652041c8cc886dbba3efa4bcb13673_preview.png"
+      "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
      ]
     }
    ],
-   "promo": "data/img/1882a016a7fead0c.png"
+   "promo": "data/img/b5f8481f0db2fdcc.png"
   },
   {
    "id": "503055549",
@@ -1051,9 +2037,379 @@
    "promo": "data/img/1f414e878ec090b7.png"
   },
   {
+   "id": "510377359",
+   "name": "Le t-shirt officiel R.A.M. rallye team",
+   "thumb": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png",
+   "pid": 12,
+   "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
+   "price": 32.5,
+   "currency": "CAD",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726239441,
+     "vid": 53727,
+     "color": "Black",
+     "size": "XS",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239442,
+     "vid": 474,
+     "color": "Black",
+     "size": "S",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239443,
+     "vid": 505,
+     "color": "Black",
+     "size": "M",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239445,
+     "vid": 536,
+     "color": "Black",
+     "size": "L",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239446,
+     "vid": 567,
+     "color": "Black",
+     "size": "XL",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239447,
+     "vid": 598,
+     "color": "Black",
+     "size": "2XL",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239448,
+     "vid": 629,
+     "color": "Black",
+     "size": "3XL",
+     "price": 37,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239449,
+     "vid": 46499,
+     "color": "Black",
+     "size": "4XL",
+     "price": 43.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239450,
+     "vid": 46500,
+     "color": "Black",
+     "size": "5XL",
+     "price": 46.5,
+     "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+    },
+    {
+     "sv": 5726239451,
+     "vid": 53752,
+     "color": "Navy",
+     "size": "XS",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239452,
+     "vid": 496,
+     "color": "Navy",
+     "size": "S",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239454,
+     "vid": 527,
+     "color": "Navy",
+     "size": "M",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239455,
+     "vid": 558,
+     "color": "Navy",
+     "size": "L",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239456,
+     "vid": 589,
+     "color": "Navy",
+     "size": "XL",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239457,
+     "vid": 620,
+     "color": "Navy",
+     "size": "2XL",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239458,
+     "vid": 651,
+     "color": "Navy",
+     "size": "3XL",
+     "price": 37,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239459,
+     "vid": 53753,
+     "color": "Navy",
+     "size": "4XL",
+     "price": 43.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    },
+    {
+     "sv": 5726239460,
+     "vid": 53754,
+     "color": "Navy",
+     "size": "5XL",
+     "price": 46.5,
+     "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#0e0e0e",
+     "img": [
+      "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
+     ]
+    },
+    {
+     "sq": "Navy",
+     "n": "Marine",
+     "hex": "#0f1830",
+     "img": [
+      "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/c13672e7a10c77e2.png"
+  },
+  {
+   "id": "510376429",
+   "name": "Le t-shirt R.A.M. Rallye Team2",
+   "thumb": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png",
+   "pid": 12,
+   "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
+   "price": 31.5,
+   "currency": "CAD",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL",
+    "5XL"
+   ],
+   "variants": [
+    {
+     "sv": 5726234259,
+     "vid": 53727,
+     "color": "Black",
+     "size": "XS",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234260,
+     "vid": 474,
+     "color": "Black",
+     "size": "S",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234261,
+     "vid": 505,
+     "color": "Black",
+     "size": "M",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234262,
+     "vid": 536,
+     "color": "Black",
+     "size": "L",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234263,
+     "vid": 567,
+     "color": "Black",
+     "size": "XL",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234264,
+     "vid": 598,
+     "color": "Black",
+     "size": "2XL",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234265,
+     "vid": 629,
+     "color": "Black",
+     "size": "3XL",
+     "price": 32,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234266,
+     "vid": 46499,
+     "color": "Black",
+     "size": "4XL",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234267,
+     "vid": 46500,
+     "color": "Black",
+     "size": "5XL",
+     "price": 33,
+     "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+    },
+    {
+     "sv": 5726234268,
+     "vid": 53752,
+     "color": "Navy",
+     "size": "XS",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234269,
+     "vid": 496,
+     "color": "Navy",
+     "size": "S",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234271,
+     "vid": 527,
+     "color": "Navy",
+     "size": "M",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234275,
+     "vid": 558,
+     "color": "Navy",
+     "size": "L",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234278,
+     "vid": 589,
+     "color": "Navy",
+     "size": "XL",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234282,
+     "vid": 620,
+     "color": "Navy",
+     "size": "2XL",
+     "price": 31.5,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234286,
+     "vid": 651,
+     "color": "Navy",
+     "size": "3XL",
+     "price": 32,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234289,
+     "vid": 53753,
+     "color": "Navy",
+     "size": "4XL",
+     "price": 32.5,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    },
+    {
+     "sv": 5726234293,
+     "vid": 53754,
+     "color": "Navy",
+     "size": "5XL",
+     "price": 33,
+     "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+    }
+   ],
+   "colors": [
+    {
+     "sq": "Black",
+     "n": "Noir",
+     "hex": "#0e0e0e",
+     "img": [
+      "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
+     ]
+    },
+    {
+     "sq": "Navy",
+     "n": "Marine",
+     "hex": "#0f1830",
+     "img": [
+      "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
+     ]
+    }
+   ],
+   "promo": "data/img/0d64805e9bfdb212.png"
+  },
+  {
    "id": "510057994",
    "name": "Le t-shirt rétro RAM",
-   "thumb": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png",
+   "thumb": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png",
    "pid": 12,
    "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
    "price": 30,
@@ -1076,7 +2432,7 @@
      "color": "Black",
      "size": "XS",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478365,
@@ -1084,7 +2440,7 @@
      "color": "Black",
      "size": "S",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478366,
@@ -1092,7 +2448,7 @@
      "color": "Black",
      "size": "M",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478367,
@@ -1100,7 +2456,7 @@
      "color": "Black",
      "size": "L",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478368,
@@ -1108,7 +2464,7 @@
      "color": "Black",
      "size": "XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478369,
@@ -1116,7 +2472,7 @@
      "color": "Black",
      "size": "2XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478370,
@@ -1124,7 +2480,7 @@
      "color": "Black",
      "size": "3XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478371,
@@ -1132,7 +2488,7 @@
      "color": "Black",
      "size": "4XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478372,
@@ -1140,7 +2496,7 @@
      "color": "Black",
      "size": "5XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+     "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
      "sv": 5724478373,
@@ -1148,7 +2504,7 @@
      "color": "Navy",
      "size": "XS",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478374,
@@ -1156,7 +2512,7 @@
      "color": "Navy",
      "size": "S",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478375,
@@ -1164,7 +2520,7 @@
      "color": "Navy",
      "size": "M",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478376,
@@ -1172,7 +2528,7 @@
      "color": "Navy",
      "size": "L",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478377,
@@ -1180,7 +2536,7 @@
      "color": "Navy",
      "size": "XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478378,
@@ -1188,7 +2544,7 @@
      "color": "Navy",
      "size": "2XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478379,
@@ -1196,7 +2552,7 @@
      "color": "Navy",
      "size": "3XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478380,
@@ -1204,7 +2560,7 @@
      "color": "Navy",
      "size": "4XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
      "sv": 5724478381,
@@ -1212,7 +2568,7 @@
      "color": "Navy",
      "size": "5XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+     "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     }
    ],
    "colors": [
@@ -1221,7 +2577,7 @@
      "n": "Noir",
      "hex": "#0e0e0e",
      "img": [
-      "https://files.cdn.printful.com/files/765/7656d7db4408a0c3650c30fd0378ecad_preview.png"
+      "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
      ]
     },
     {
@@ -1229,16 +2585,16 @@
      "n": "Marine",
      "hex": "#0f1830",
      "img": [
-      "https://files.cdn.printful.com/files/1c4/1c4e3710d1acf17e10b3b823b77d1e71_preview.png"
+      "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
      ]
     }
    ],
-   "promo": "data/img/1f072d9f2ce4e138.png"
+   "promo": "data/img/14b45dbb1864d026.png"
   },
   {
    "id": "510057658",
    "name": "Le t-shirt RAM rallye team",
-   "thumb": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png",
+   "thumb": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png",
    "pid": 12,
    "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
    "price": 30,
@@ -1261,7 +2617,7 @@
      "color": "Black",
      "size": "XS",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476292,
@@ -1269,7 +2625,7 @@
      "color": "Black",
      "size": "S",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476293,
@@ -1277,7 +2633,7 @@
      "color": "Black",
      "size": "M",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476296,
@@ -1285,7 +2641,7 @@
      "color": "Black",
      "size": "L",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476298,
@@ -1293,7 +2649,7 @@
      "color": "Black",
      "size": "XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476299,
@@ -1301,7 +2657,7 @@
      "color": "Black",
      "size": "2XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476300,
@@ -1309,7 +2665,7 @@
      "color": "Black",
      "size": "3XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476301,
@@ -1317,7 +2673,7 @@
      "color": "Black",
      "size": "4XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476302,
@@ -1325,7 +2681,7 @@
      "color": "Black",
      "size": "5XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+     "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
      "sv": 5724476303,
@@ -1333,7 +2689,7 @@
      "color": "Navy",
      "size": "XS",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476304,
@@ -1341,7 +2697,7 @@
      "color": "Navy",
      "size": "S",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476305,
@@ -1349,7 +2705,7 @@
      "color": "Navy",
      "size": "M",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476307,
@@ -1357,7 +2713,7 @@
      "color": "Navy",
      "size": "L",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476308,
@@ -1365,7 +2721,7 @@
      "color": "Navy",
      "size": "XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476309,
@@ -1373,7 +2729,7 @@
      "color": "Navy",
      "size": "2XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476310,
@@ -1381,7 +2737,7 @@
      "color": "Navy",
      "size": "3XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476311,
@@ -1389,7 +2745,7 @@
      "color": "Navy",
      "size": "4XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
      "sv": 5724476312,
@@ -1397,7 +2753,7 @@
      "color": "Navy",
      "size": "5XL",
      "price": 30,
-     "img": "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+     "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     }
    ],
    "colors": [
@@ -1406,7 +2762,7 @@
      "n": "Noir",
      "hex": "#0e0e0e",
      "img": [
-      "https://files.cdn.printful.com/files/834/834ac02ced09d71cef161d7961ed2e2e_preview.png"
+      "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
      ]
     },
     {
@@ -1414,11 +2770,11 @@
      "n": "Marine",
      "hex": "#0f1830",
      "img": [
-      "https://files.cdn.printful.com/files/b62/b6205b890772291f8be9160a26c57fef_preview.png"
+      "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
      ]
     }
    ],
-   "promo": "data/img/800c0104e1e23e67.png"
+   "promo": "data/img/981945316e5fd13d.png"
   },
   {
    "id": "510009099",
