@@ -79,7 +79,7 @@ jobs:
             // pid = modèle du catalogue Printful (le site met les produits du même modèle dans une seule fiche, avec un choix « Design »)
             const avecPid = vs.find(v => v.product && v.product.product_id);
             out.push({
-              id: String(sp.id || p.id), name: sp.name || p.name || '', thumb: sp.thumbnail_url || p.thumbnail_url || '', pid: avecPid ? avecPid.product.product_id : 0,
+              id: String(sp.id || p.id), name: sp.name || p.name || '', thumb: sp.thumbnail_url || p.thumbnail_url || '', pid: avecPid ? avecPid.product.product_id : 0, modele: avecPid ? String(avecPid.product.name || '').replace(/\s*\([^)]*\)\s*$/, '') : '',
               price: parseFloat(vs[0].retail_price) || 0, currency: vs[0].currency || 'CAD',
               sizes: one(sizes) ? [] : sizes,
               variants,
