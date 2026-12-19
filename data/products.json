@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T01:48:44.613Z",
+ "updated": "2026-12-19T01:52:00.238Z",
  "products": [
   {
    "id": "510372002",
@@ -2353,7 +2353,7 @@
      "vid": 16132,
      "color": "Heather Navy",
      "size": "XS",
-     "price": 40,
+     "price": 45.5,
      "img": "https://files.cdn.printful.com/files/3c9/3c948ca0c1f5d2dc46a649b331beddfa_preview.png"
     },
     {
@@ -2502,7 +2502,7 @@
    "thumb": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png",
    "pid": 12,
    "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
-   "price": 32.5,
+   "price": 31.5,
    "currency": "CAD",
    "sizes": [
     "XS",
@@ -2521,7 +2521,7 @@
      "vid": 53727,
      "color": "Black",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
     },
     {
@@ -2577,7 +2577,7 @@
      "vid": 46499,
      "color": "Black",
      "size": "4XL",
-     "price": 42,
+     "price": 41.5,
      "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
     },
     {
@@ -2585,7 +2585,7 @@
      "vid": 46500,
      "color": "Black",
      "size": "5XL",
-     "price": 45.5,
+     "price": 45,
      "img": "https://files.cdn.printful.com/files/a99/a99fed35fba2cb5c76a62b9ff6c1a5c5_preview.png"
     },
     {
@@ -2593,7 +2593,7 @@
      "vid": 53752,
      "color": "Navy",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
     },
     {
@@ -2649,7 +2649,7 @@
      "vid": 53753,
      "color": "Navy",
      "size": "4XL",
-     "price": 42,
+     "price": 41.5,
      "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
     },
     {
@@ -2657,7 +2657,7 @@
      "vid": 53754,
      "color": "Navy",
      "size": "5XL",
-     "price": 45.5,
+     "price": 45,
      "img": "https://files.cdn.printful.com/files/238/238b338ba4c63f0741d82f236c6f435b_preview.png"
     }
    ],
@@ -2687,7 +2687,7 @@
    "thumb": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png",
    "pid": 12,
    "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
-   "price": 32.5,
+   "price": 31.5,
    "currency": "CAD",
    "sizes": [
     "XS",
@@ -2706,7 +2706,7 @@
      "vid": 53727,
      "color": "Black",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
     },
     {
@@ -2762,7 +2762,7 @@
      "vid": 46499,
      "color": "Black",
      "size": "4XL",
-     "price": 42,
+     "price": 41.5,
      "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
     },
     {
@@ -2770,7 +2770,7 @@
      "vid": 46500,
      "color": "Black",
      "size": "5XL",
-     "price": 45.5,
+     "price": 45,
      "img": "https://files.cdn.printful.com/files/ed8/ed86acafc66d188dad414b79ee3c6e71_preview.png"
     },
     {
@@ -2778,7 +2778,7 @@
      "vid": 53752,
      "color": "Navy",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
     },
     {
@@ -2834,7 +2834,7 @@
      "vid": 53753,
      "color": "Navy",
      "size": "4XL",
-     "price": 42,
+     "price": 41.5,
      "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
     },
     {
@@ -2842,7 +2842,7 @@
      "vid": 53754,
      "color": "Navy",
      "size": "5XL",
-     "price": 45.5,
+     "price": 45,
      "img": "https://files.cdn.printful.com/files/a46/a46833e156869ca625921878b5a8b3ca_preview.png"
     }
    ],
@@ -2872,7 +2872,7 @@
    "thumb": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png",
    "pid": 12,
    "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
-   "price": 32.5,
+   "price": 31.5,
    "currency": "CAD",
    "sizes": [
     "XS",
@@ -2891,7 +2891,7 @@
      "vid": 53727,
      "color": "Black",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
@@ -2931,7 +2931,7 @@
      "vid": 598,
      "color": "Black",
      "size": "2XL",
-     "price": 32,
+     "price": 30,
      "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
@@ -2939,7 +2939,7 @@
      "vid": 629,
      "color": "Black",
      "size": "3XL",
-     "price": 34.5,
+     "price": 32.5,
      "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
@@ -2947,7 +2947,7 @@
      "vid": 46499,
      "color": "Black",
      "size": "4XL",
-     "price": 42,
+     "price": 39,
      "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
@@ -2955,7 +2955,7 @@
      "vid": 46500,
      "color": "Black",
      "size": "5XL",
-     "price": 45.5,
+     "price": 42.5,
      "img": "https://files.cdn.printful.com/files/c73/c7357366fbfff96872c364b80b9ba7aa_preview.png"
     },
     {
@@ -2963,7 +2963,7 @@
      "vid": 53752,
      "color": "Navy",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
@@ -3003,7 +3003,7 @@
      "vid": 620,
      "color": "Navy",
      "size": "2XL",
-     "price": 32,
+     "price": 30,
      "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
@@ -3011,7 +3011,7 @@
      "vid": 651,
      "color": "Navy",
      "size": "3XL",
-     "price": 34.5,
+     "price": 32.5,
      "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
@@ -3019,7 +3019,7 @@
      "vid": 53753,
      "color": "Navy",
      "size": "4XL",
-     "price": 42,
+     "price": 39,
      "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     },
     {
@@ -3027,7 +3027,7 @@
      "vid": 53754,
      "color": "Navy",
      "size": "5XL",
-     "price": 45.5,
+     "price": 42.5,
      "img": "https://files.cdn.printful.com/files/e96/e96dafe89730b128fa0fe29be5894e0e_preview.png"
     }
    ],
@@ -3057,7 +3057,7 @@
    "thumb": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png",
    "pid": 12,
    "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
-   "price": 32.5,
+   "price": 31.5,
    "currency": "CAD",
    "sizes": [
     "XS",
@@ -3076,7 +3076,7 @@
      "vid": 53727,
      "color": "Black",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
@@ -3116,7 +3116,7 @@
      "vid": 598,
      "color": "Black",
      "size": "2XL",
-     "price": 32,
+     "price": 30,
      "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
@@ -3124,7 +3124,7 @@
      "vid": 629,
      "color": "Black",
      "size": "3XL",
-     "price": 34.5,
+     "price": 32.5,
      "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
@@ -3132,7 +3132,7 @@
      "vid": 46499,
      "color": "Black",
      "size": "4XL",
-     "price": 42,
+     "price": 39,
      "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
@@ -3140,7 +3140,7 @@
      "vid": 46500,
      "color": "Black",
      "size": "5XL",
-     "price": 45.5,
+     "price": 42.5,
      "img": "https://files.cdn.printful.com/files/9ae/9aeaa7d7781d52c9fbb299241aa65f4c_preview.png"
     },
     {
@@ -3148,7 +3148,7 @@
      "vid": 53752,
      "color": "Navy",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
@@ -3188,7 +3188,7 @@
      "vid": 620,
      "color": "Navy",
      "size": "2XL",
-     "price": 32,
+     "price": 30,
      "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
@@ -3196,7 +3196,7 @@
      "vid": 651,
      "color": "Navy",
      "size": "3XL",
-     "price": 34.5,
+     "price": 32.5,
      "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
@@ -3204,7 +3204,7 @@
      "vid": 53753,
      "color": "Navy",
      "size": "4XL",
-     "price": 42,
+     "price": 39,
      "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     },
     {
@@ -3212,7 +3212,7 @@
      "vid": 53754,
      "color": "Navy",
      "size": "5XL",
-     "price": 45.5,
+     "price": 42.5,
      "img": "https://files.cdn.printful.com/files/8e0/8e04b6754d5f631fecc52504cbe93298_preview.png"
     }
    ],
@@ -3242,7 +3242,7 @@
    "thumb": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png",
    "pid": 12,
    "modele": "Gildan 64000 | Adult SoftStyle T-Shirt",
-   "price": 32.5,
+   "price": 31.5,
    "currency": "CAD",
    "sizes": [
     "XS",
@@ -3261,7 +3261,7 @@
      "vid": 53727,
      "color": "Black",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png"
     },
     {
@@ -3301,7 +3301,7 @@
      "vid": 598,
      "color": "Black",
      "size": "2XL",
-     "price": 32,
+     "price": 30,
      "img": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png"
     },
     {
@@ -3309,7 +3309,7 @@
      "vid": 629,
      "color": "Black",
      "size": "3XL",
-     "price": 34.5,
+     "price": 32.5,
      "img": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png"
     },
     {
@@ -3317,7 +3317,7 @@
      "vid": 46499,
      "color": "Black",
      "size": "4XL",
-     "price": 42,
+     "price": 39,
      "img": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png"
     },
     {
@@ -3325,7 +3325,7 @@
      "vid": 46500,
      "color": "Black",
      "size": "5XL",
-     "price": 45.5,
+     "price": 42.5,
      "img": "https://files.cdn.printful.com/files/056/056dfaf1e29cb0a0058bb79d8e7bc3ee_preview.png"
     },
     {
@@ -3333,7 +3333,7 @@
      "vid": 53752,
      "color": "Navy",
      "size": "XS",
-     "price": 32.5,
+     "price": 31.5,
      "img": "https://files.cdn.printful.com/files/b4c/b4c185718d443074c4c90c435abb1016_preview.png"
     },
     {
@@ -3373,7 +3373,7 @@
      "vid": 620,
      "color": "Navy",
      "size": "2XL",
-     "price": 32,
+     "price": 30,
      "img": "https://files.cdn.printful.com/files/b4c/b4c185718d443074c4c90c435abb1016_preview.png"
     },
     {
@@ -3381,7 +3381,7 @@
      "vid": 651,
      "color": "Navy",
      "size": "3XL",
-     "price": 34.5,
+     "price": 32.5,
      "img": "https://files.cdn.printful.com/files/b4c/b4c185718d443074c4c90c435abb1016_preview.png"
     },
     {
@@ -3389,7 +3389,7 @@
      "vid": 53753,
      "color": "Navy",
      "size": "4XL",
-     "price": 42,
+     "price": 39,
      "img": "https://files.cdn.printful.com/files/b4c/b4c185718d443074c4c90c435abb1016_preview.png"
     },
     {
@@ -3397,7 +3397,7 @@
      "vid": 53754,
      "color": "Navy",
      "size": "5XL",
-     "price": 45.5,
+     "price": 42.5,
      "img": "https://files.cdn.printful.com/files/b4c/b4c185718d443074c4c90c435abb1016_preview.png"
     },
     {
@@ -3437,7 +3437,7 @@
      "vid": 606,
      "color": "Dark Chocolate",
      "size": "2XL",
-     "price": 32,
+     "price": 30,
      "img": "https://files.cdn.printful.com/files/bc0/bc01a875d825ec30cb97013d1ad5bcd2_preview.png"
     },
     {
@@ -3445,7 +3445,7 @@
      "vid": 637,
      "color": "Dark Chocolate",
      "size": "3XL",
-     "price": 34.5,
+     "price": 32.5,
      "img": "https://files.cdn.printful.com/files/bc0/bc01a875d825ec30cb97013d1ad5bcd2_preview.png"
     }
    ],
