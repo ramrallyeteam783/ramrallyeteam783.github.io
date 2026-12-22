@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Studio Rose's</title>
-<meta name="claude:search" content="Le Studio Rose's est une app de design d'ongles (nail art) pour iPhone. On choisit forme, longueur, couleurs, fini et motif, on importe une image sur l'ongle, on dessine au stylet et on place ses propres déco, ongle par ongle, sur une main dessinée ou sur la photo d'une vraie main. On garde ses designs et on les exporte en image, comme un essai virtuel de manucure.">
+<meta name="claude:search" content="Le Studio Rose's est une app de design d'ongles (nail art) pour iPhone. On choisit forme, longueur, couleurs, fini et motif, on importe une image sur l'ongle, on dessine au stylet et on place ses propres déco, ongle par ongle, sur une main dessinée ou sur la photo d'une vraie main. On garde ses designs et on les exporte en image, comme un essai virtuel de manucure. Un mode Cheveux change la couleur des cheveux sur une photo de face : uni, ombré ou mèches.">
 <meta name="theme-color" content="#fde6ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#27131c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -46,7 +46,7 @@ svg{display:block}
 </svg>
 
 <style>
-#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#app{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
 header{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 6px) max(12px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));background:var(--stage)}
 h1{margin:0;font:400 26px/1.05 "DM Serif Display",Georgia,serif;white-space:nowrap}
 #dn{flex:1;padding-left:6px;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -60,6 +60,23 @@ h1{margin:0;font:400 26px/1.05 "DM Serif Display",Georgia,serif;white-space:nowr
 <button class="ib" id="bu" data-act="undo" aria-label="Annuler" title="Annuler"><svg class="ic"><use href="#i-undo"/></svg></button>
 <button class="ib" id="br" data-act="redo" aria-label="Rétablir" title="Rétablir"><svg class="ic"><use href="#i-redo"/></svg></button>
 </header>
+<nav id="modes" class="seg" role="group" aria-label="Ce que tu essaies"><button data-act="mode" data-v="ongles" class="on" aria-pressed="true">Ongles</button><button data-act="mode" data-v="cheveux" aria-pressed="false">Cheveux</button></nav>
+<style>
+#modes{margin:0 max(12px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));padding:3px}
+#modes button{min-height:34px}
+#hair{display:none;position:absolute;inset:0}
+.hairm #hair{display:block}
+.hairm #art,.hairm .vt,.hairm #phe,.hairm #pho,.hairm #edo,.hairm #tabs,.hairm #bu,.hairm #br,.hairm #dn,.hairm #all,.hairm #bar [data-act=save]{display:none!important}
+.hairm main{grid-template-rows:minmax(200px,56%) minmax(0,1fr)}
+#hcv{position:absolute;border-radius:14px;box-shadow:var(--sh);touch-action:none}
+#hre{position:absolute;inset:0;display:grid;place-items:center;padding:16px}
+#hro{position:absolute;left:max(10px,env(safe-area-inset-left,0px));top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#hst{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:8px 14px;border-radius:18px;background:var(--bg);box-shadow:var(--sh);font-size:14px;font-weight:600;white-space:nowrap}
+#hst:empty{display:none}
+#hre[hidden],#hro[hidden],#hcv[hidden],#hbr[hidden]{display:none}
+#hbr{position:fixed;left:0;top:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #2b1219;pointer-events:none;z-index:30}
+</style>
 
 <style>
 main{display:grid;grid-template-rows:minmax(200px,48%) minmax(0,1fr);min-height:0}
@@ -89,6 +106,10 @@ main.tall{grid-template-rows:minmax(200px,70%) minmax(0,1fr)}
 <main>
 <section id="stage" aria-label="Aperçu de la main">
 <div id="art"></div>
+<div id="hair"><canvas id="hcv" hidden aria-label="Ta photo avec la nouvelle couleur de cheveux"></canvas>
+<div id="hre"><div class="phc"><b>Ta photo pour les cheveux</b><p>De face, cheveux bien visibles, dans une bonne lumière.</p><label class="bt pri bl">Prendre ou choisir une photo<input type="file" accept="image/*" id="fhr1" class="vh"></label></div></div>
+<div id="hro" hidden><label class="chip">Changer la photo<input type="file" accept="image/*" id="fhr2" class="vh"></label><button class="chip" id="hbf" data-act="hbefore" aria-pressed="false">Voir avant</button></div>
+<div id="hst" role="status"></div><div id="hbr" hidden></div></div>
 <div id="phe" hidden><div class="phc"><b>Ta photo de main</b><p>Main à plat, vue de dessus, ongles bien visibles.</p><label class="bt pri bl">Importer une photo<input type="file" accept="image/*" id="fph1" class="vh"></label></div></div>
 <div id="pho" hidden><button class="chip" data-act="phplace">Placer les ongles</button><label class="chip">Changer la photo<input type="file" accept="image/*" id="fph2" class="vh"></label></div>
 <div class="vt" role="group" aria-label="Vue"><button data-act="view" data-v="main">Main</button><button data-act="view" data-v="plan">Gros plan</button><button data-act="view" data-v="photo">Photo</button></div>
@@ -553,7 +574,7 @@ const all5=()=>sel.length===5,cur=()=>D.nails[sel[0]];
 const geoCur=()=>geo(FING[sel[0]].fw,D);
 const colorName=h=>(PAL.find(x=>x[1]===h)||['Couleur perso'])[0];
 const snapD=()=>JSON.stringify(D);
-const saveUI=()=>LS.set('so_ui',{tab,view,pm:pen.pm});
+const saveUI=()=>LS.set('so_ui',{tab,view,pm:pen.pm,md:appMode});
 let dT;const saveDraft=()=>{clearTimeout(dT);dT=setTimeout(()=>LS.set('so_draft',{d:D,curId,curName}),250)};
 const pushHist=()=>{hist.push(snapD());if(hist.length>60)hist.shift();fut=[]};
 function commit(fn){pushHist();fn();changed()}
@@ -565,6 +586,7 @@ let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 /* ---------- affichage ---------- */
 function renderHead(){$('#bu').disabled=!hist.length;$('#br').disabled=!fut.length;$('#dn').textContent=curName}
 function renderStage(){
+  if(appMode==='cheveux'){hairLayout();return}
   const pe=edit==='ph'&&!!D.ph;
   $('#stage').classList.toggle('editing',!!edit);$('main').classList.toggle('tall',pe);$('#edo').hidden=!edit;$('.vt').hidden=!!edit;
   $('#phe').hidden=!(view==='photo'&&!D.ph&&!edit);$('#pho').hidden=!(view==='photo'&&!!D.ph&&!edit);
@@ -577,6 +599,7 @@ function renderStage(){
   else{const F=FING[2],g=geo(F.fw,D),top=Math.floor(F.by-(F.L-F.fw*.12+g.H-g.b)-12);$('#art').innerHTML=handSVG(D,'h',Object.assign(o,{vb:`0 ${top} 400 ${372-top}`}))}
 }
 function renderSel(){
+  if(appMode==='cheveux'){hairStatus();return}
   $('#st').textContent=all5()?'Les 5 ongles':sel.map(i=>FING[i].n).join(', ');
   $('#sh').textContent=all5()?'· touche un ongle pour le choisir':'';
   $('#all').hidden=all5();
@@ -588,6 +611,7 @@ const jChips=(act,on,pid)=>`<div class="jc">${Object.keys(JC).map(k=>`<button da
 const penTools=()=>`${coarse?`<h3>Je dessine avec</h3><div class="seg"><button data-act="pmode" data-v="doigt" class="${pen.pm!=='crayon'?'on':''}">Doigt</button><button data-act="pmode" data-v="crayon" class="${pen.pm==='crayon'?'on':''}">Crayon capacitif</button></div><p class="note">${pen.pm==='crayon'?'Le trait sort juste sous la pointe du crayon. Ta main peut toucher l\'écran pendant que tu dessines.':'Le trait sort au bout du petit stylet, juste au-dessus du doigt.'}</p><h3>Outil</h3>`:''}<div class="seg"><button data-act="ptool" data-v="pen" class="${pen.tool==='pen'?'on':''}">Crayon</button><button data-act="ptool" data-v="er" class="${pen.tool==='er'?'on':''}">Gomme</button></div>${pen.tool==='er'?'<p class="note">La gomme enlève les traits que tu touches.</p>':''}<h3>Grosseur du trait</h3><div class="seg">${PWN.map((x,j)=>`<button data-act="pw" data-v="${j}" class="${pen.w===j?'on':''}">${x}</button>`).join('')}</div><h3>Couleur du trait</h3><div class="pal r1">${PAL.map(([n,x])=>`<button class="sw${x===pen.c?' on':''}" style="--c:${x}" data-act="pc" data-v="${x}" aria-label="${n}" title="${n}"></button>`).join('')}<label class="sw pick" title="Couleur perso"><input type="color" id="ppick" value="${pen.c}" aria-label="Couleur perso du trait"></label></div>`;
 function renderPanel(){
   const c=cur(),pn=$('#panel'),st=pn.scrollTop;let h='';
+  if(appMode==='cheveux'){pn.innerHTML=hairPanel();pn.scrollTop=st;return}
   if(edit==='ph'&&D.ph){pn.innerHTML=phPanel();pn.scrollTop=st;return}
   if(tab==='crea')h=galleryHTML('m');
   else if(tab==='forme')h=`<h3>Forme <small>· les 5 ongles</small></h3><div class="grid">${SHAPES.map((x,j)=>opt('shape',x.id,x.n,D.shape===x.id,oneSVG(c,x.id,'o'+j))).join('')}</div><h3>Longueur · <span id="lnn">${lenName(D.ln)}</span></h3><input type="range" id="rl" min=".1" max="1.6" step=".01" value="${D.ln}" aria-label="Longueur"><h3>Arrondi du bout</h3><input type="range" id="rar" min="-1" max="1" step=".02" value="${D.ar}" aria-label="Arrondi du bout"><div class="rg"><span>Plus carré</span><span>Plus rond</span></div><h3>Finesse du bout</h3><input type="range" id="rfi" min="-1" max="1" step=".02" value="${D.fi}" aria-label="Finesse du bout"><div class="rg"><span>Plus large</span><span>Plus fin</span></div><h3>Largeur de l'ongle</h3><input type="range" id="rlg" min=".8" max="1.15" step=".01" value="${D.lg}" aria-label="Largeur de l'ongle"><div class="rg"><span>Plus mince</span><span>Plus large</span></div>${D.ar||D.fi||D.lg!==1?'<button class="link" data-act="freset">Remettre la forme de base</button>':''}<h3>Teint de la peau</h3><div class="skins">${SKINS.map(x=>`<button class="sw${D.skin===x.id?' on':''}" style="--c:${x.c}" data-act="skin" data-v="${x.id}" aria-label="${x.n}" title="${x.n}" aria-pressed="${D.skin===x.id}"></button>`).join('')}</div>`;
@@ -899,6 +923,220 @@ function placeAt(e){
 }
 document.addEventListener('pointerup',ptrEnd);document.addEventListener('pointercancel',ptrEnd);
 
+
+/* ---------- mode cheveux ---------- */
+const HCOL=[['Noir','#1c1613'],['Brun foncé','#3a271d'],['Châtain','#5b3b27'],['Châtain clair','#7d5738'],['Blond foncé','#9c7448'],['Blond','#c79d62'],['Blond doré','#d9b373'],['Blond platine','#ece0c4'],['Roux','#a5452a'],['Cuivré','#b8632e'],['Auburn','#7a2c22'],['Bourgogne','#5c1828'],['Rose','#e27ba3'],['Lilas','#b49ad8'],['Bleu','#3b5cb5'],['Argent','#c8c9cf']];
+const HSTY=[['uni','Uni'],['ombre','Ombré'],['meches','Mèches']];
+let appMode='ongles';
+const HR=Object.assign({src:'',c1:'#c79d62',c2:'#ece0c4',sty:'uni',int:.85,pos:.5,amt:.35,bs:26,me:false},(()=>{
+  const v=LS.get('so_hair',{})||{},o={};
+  if(typeof v.src==='string'&&v.src&&okSrc(v.src))o.src=v.src;
+  ['c1','c2'].forEach(k=>{if(okHex(v[k]))o[k]=okHex(v[k])});
+  if(HSTY.some(x=>x[0]===v.sty))o.sty=v.sty;
+  [['int',.2,1],['pos',.15,.85],['amt',.1,.7],['bs',10,70]].forEach(([k,a,b])=>{if(typeof v[k]==='number'&&v[k]>=a&&v[k]<=b)o[k]=v[k]});
+  o.me=v.me===true;return o})());
+let hCx=0,hCy=0,hR0=1,hSrcOn='',hW=0,hH=0,hOrig=null,hMask=null,hOut=null,hBox=null,hLh=60,hN=0,hBusy=false,hErr='',hRaf=0,hSegP=null,hBrush='',hBefore=false,hDrag=null,hNz=null,hT=0,hMT=0;
+const saveHair=()=>{clearTimeout(hT);hT=setTimeout(()=>LS.set('so_hair',{src:HR.src,c1:HR.c1,c2:HR.c2,sty:HR.sty,int:HR.int,pos:HR.pos,amt:HR.amt,bs:HR.bs,me:HR.me}),250)};
+const hxRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const hSm=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+const hName=h=>(HCOL.find(x=>x[1]===h)||['Couleur perso'])[0];
+function hairSeg(){
+  if(!hSegP)hSegP=(async()=>{
+    const base=new URL('mp/',document.baseURI).href;
+    const mp=await import(base+'vision_bundle.mjs');
+    const fs=await mp.FilesetResolver.forVisionTasks(base+'wasm');
+    const r=await fetch(base+'cheveux.json');if(!r.ok)throw new Error('modèle');
+    const bin=atob((await r.json()).data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    return await mp.ImageSegmenter.createFromOptions(fs,{baseOptions:{modelAssetBuffer:u8,delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true});
+  })().catch(e=>{hSegP=null;throw e});
+  return hSegP;
+}
+async function hairLoad(){
+  const s=HR.src;if(!s){hOrig=null;hMask=null;hSrcOn='';return false}
+  if(hSrcOn===s&&hOrig)return true;
+  hBusy=true;hErr='';hairUI();
+  try{
+    const url=s.startsWith('idb:')?await IDB.get(s.slice(4)):s;if(!url)throw new Error('photo');
+    const im=await loadImg(url),W=im.naturalWidth||im.width,H=im.naturalHeight||im.height;if(!W||!H)throw new Error('photo');
+    const k=Math.min(1,1200/Math.max(W,H));hW=Math.max(1,Math.round(W*k));hH=Math.max(1,Math.round(H*k));
+    const c=document.createElement('canvas');c.width=hW;c.height=hH;const x=c.getContext('2d');x.drawImage(im,0,0,hW,hH);
+    hOrig=x.getImageData(0,0,hW,hH);hOut=null;hMask=null;hNz=null;hSrcOn=s;
+    const sm=HR.me?LS.get('so_hmask',null):null;
+    if(sm&&sm.src===s&&sm.w===hW&&sm.h===hH&&typeof sm.d==='string'&&sm.d.startsWith('data:image/png')){
+      try{const mi=await loadImg(sm.d),mc=document.createElement('canvas');mc.width=hW;mc.height=hH;const mx=mc.getContext('2d');mx.drawImage(mi,0,0);const md=mx.getImageData(0,0,hW,hH).data;const m=new Uint8ClampedArray(hW*hH);for(let i=0;i<m.length;i++)m[i]=md[4*i];hMask=m}catch(e){hMask=null}
+    }
+  }catch(e){hErr='photo';hBusy=false;hOrig=null;hairUI();return false}
+  hBusy=false;
+  if(hMask){hairStats();hairUI()}else await hairDetect();
+  return true;
+}
+async function hairDetect(){
+  if(!hOrig)return;
+  hBusy=true;hErr='';hairUI();
+  let m=null;
+  try{
+    const seg=await hairSeg();
+    const c=document.createElement('canvas');c.width=hW;c.height=hH;c.getContext('2d').putImageData(hOrig,0,0);
+    const r=seg.segment(c),cm=(r&&r.confidenceMasks)||[];
+    if(cm.length<2)throw new Error('masque');
+    const w=cm[0].width,h=cm[0].height,a=cm[0].getAsFloat32Array(),b=cm[1].getAsFloat32Array(),p=new Uint8ClampedArray(w*h);
+    for(let i=0;i<p.length;i++){const v=1/(1+Math.exp(a[i]-b[i]));p[i]=v<=.3?0:v>=.7?255:(v-.3)*637.5}
+    try{cm.forEach(z=>z.close&&z.close())}catch(e){}
+    m=(w===hW&&h===hH)?p:hResize(p,w,h,hW,hH);
+  }catch(e){hErr='auto'}
+  hMask=m||new Uint8ClampedArray(hW*hH);HR.me=false;saveHair();
+  hBusy=false;hairStats();hairRender();hairUI();
+}
+function hResize(p,w,h,W,H){
+  const o=new Uint8ClampedArray(W*H);
+  for(let j=0;j<H;j++){const y=Math.max(0,(j+.5)*h/H-.5),y0=Math.min(h-1,Math.floor(y)),y1=Math.min(h-1,y0+1),fy=y-y0;
+    for(let i=0;i<W;i++){const x=Math.max(0,(i+.5)*w/W-.5),x0=Math.min(w-1,Math.floor(x)),x1=Math.min(w-1,x0+1),fx=x-x0;
+      o[j*W+i]=(p[y0*w+x0]*(1-fx)+p[y0*w+x1]*fx)*(1-fy)+(p[y1*w+x0]*(1-fx)+p[y1*w+x1]*fx)*fy}}
+  return o;
+}
+function hairStats(){
+  let s=0,n=0,x0=hW,y0=hH,x1=-1,y1=-1;const o=hOrig.data,m=hMask;
+  for(let j=0;j<hH;j++){const r=j*hW;for(let i=0;i<hW;i++){if(m[r+i]>127){const q=4*(r+i);s+=.299*o[q]+.587*o[q+1]+.114*o[q+2];n++;if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}}}
+  hN=n;hLh=n?Math.max(10,s/n):60;hBox=n?[x0,y0,x1,y1]:null;hNz=null;
+  if(n){const hh=Math.max(20,y1-y0);hCx=(x0+x1)/2;hCy=y0-hh*.25;hR0=Math.max(40,hh*1.25)}
+}
+function hNoise(){
+  const w=Math.ceil(Math.PI*hR0)+8,a=new Float32Array(w),bw=hBox?Math.max(40,hBox[2]-hBox[0]):hW,f=Math.PI*2/bw;let sd=7;const rnd=()=>{sd=sd*16807%2147483647;return sd/2147483647};
+  const fr=[[f*9,rnd()*6.3,.45],[f*17,rnd()*6.3,.3],[f*31,rnd()*6.3,.25]];
+  for(let i=0;i<w;i++){let v=0;for(const[k,ph,am]of fr)v+=Math.sin(i*k+ph)*am;a[i]=.5+.5*v}
+  return a;
+}
+function hairCompose(out,ov){
+  const o=hOrig.data,d=out.data,m=hMask,K=HR.int,c1=hxRGB(HR.c1),c2=hxRGB(HR.c2),sty=HR.sty,top=hBox?hBox[1]:0,span=hBox?Math.max(1,hBox[3]-hBox[1]):hH,th=1-HR.amt;
+  if(sty==='meches'&&!hNz)hNz=hNoise();
+  for(let j=0;j<hH;j++){
+    const fo=sty==='ombre'?hSm(HR.pos-.16,HR.pos+.16,(j-top)/span):0,no=hNz?hNz.length/2:0;
+    for(let i=0;i<hW;i++){
+      const p=j*hW+i,q=4*p,a=m[p];
+      if(!a){d[q]=o[q];d[q+1]=o[q+1];d[q+2]=o[q+2];d[q+3]=255;continue}
+      const g=sty==='meches'?hSm(th-.04,th+.04,hNz[Math.min(hNz.length-1,Math.max(0,Math.round(no+Math.atan2(i-hCx,j-hCy)*hR0)))]):fo;
+      const k=Math.pow(Math.max(.05,(.299*o[q]+.587*o[q+1]+.114*o[q+2])/hLh),.85),al=a/255*K;
+      let r=o[q]+((c1[0]+(c2[0]-c1[0])*g)*k-o[q])*al,gg=o[q+1]+((c1[1]+(c2[1]-c1[1])*g)*k-o[q+1])*al,b=o[q+2]+((c1[2]+(c2[2]-c1[2])*g)*k-o[q+2])*al;
+      if(ov){const t=a/255*ov;r+=(255-r)*t;gg+=(60-gg)*t;b+=(140-b)*t}
+      d[q]=r;d[q+1]=gg;d[q+2]=b;d[q+3]=255;
+    }
+  }
+}
+function hairRender(){
+  const cv=$('#hcv');if(!cv||!hOrig)return;
+  if(cv.width!==hW||cv.height!==hH){cv.width=hW;cv.height=hH}
+  const x=cv.getContext('2d');
+  if(hBefore||!hMask){x.putImageData(hOrig,0,0);return}
+  if(!hOut||hOut.width!==hW||hOut.height!==hH)hOut=new ImageData(hW,hH);
+  hairCompose(hOut,hBrush?.32:0);x.putImageData(hOut,0,0);
+}
+function hairLayout(){
+  const st=$('#stage'),cv=$('#hcv');if(!cv)return;
+  if(!hOrig){cv.hidden=true;return}
+  cv.hidden=false;
+  const W=st.clientWidth,H=st.clientHeight,s=Math.min((W-20)/hW,(H-20)/hH),w=Math.round(hW*s),h=Math.round(hH*s);
+  cv.style.width=w+'px';cv.style.height=h+'px';cv.style.left=Math.round((W-w)/2)+'px';cv.style.top=Math.round((H-h)/2)+'px';
+}
+function hairStatus(){
+  $('#st').textContent='Cheveux';
+  $('#sh').textContent=hBusy?'· je cherche tes cheveux…':!HR.src?'· ajoute une photo de toi':hErr==='photo'?'· la photo n\'a pas pu s\'ouvrir':hErr==='auto'?'· peins tes cheveux avec Retouche':hN?'· trouvés':'· pas trouvés : utilise Retouche';
+  $('#all').hidden=true;
+}
+function hairUI(){
+  if(appMode!=='cheveux')return;
+  $('#hre').hidden=!!HR.src;$('#hro').hidden=!HR.src;
+  const b=$('#hbf');if(b)b.setAttribute('aria-pressed',hBefore);
+  $('#hst').textContent=hBusy?'Je cherche tes cheveux…':'';
+  hairLayout();hairStatus();
+}
+const hSw=(act,x,n,on)=>`<button class="sw${on?' on':''}" style="--c:${x}" data-act="${act}" data-v="${x}" aria-label="${n}" title="${n}"></button>`;
+function hairPanel(){
+  if(!HR.src)return`<p class="hint">Prends ou choisis une photo de toi, de face, avec tes cheveux bien visibles. L'app trouve tes cheveux toute seule, puis tu essaies des couleurs.</p>`;
+  const k2=HR.sty==='ombre'?'Couleur des pointes':'Couleur des mèches';
+  let h=`<h3>Couleur · <span id="hcn">${esc(hName(HR.c1))}</span></h3><div class="pal">${HCOL.map(([n,x])=>hSw('hc',x,n,HR.c1===x)).join('')}<label class="sw pick" title="Couleur perso"><input type="color" id="hpick" value="${HR.c1}" aria-label="Couleur perso des cheveux"></label></div>`;
+  h+=`<h3>Intensité</h3><input type="range" id="hint" min=".2" max="1" step=".01" value="${HR.int}" aria-label="Intensité de la couleur"><div class="rg"><span>Léger</span><span>Fort</span></div>`;
+  h+=`<h3>Style</h3><div class="seg">${HSTY.map(([v,n])=>`<button data-act="hsty" data-v="${v}" class="${HR.sty===v?'on':''}">${n}</button>`).join('')}</div>`;
+  if(HR.sty!=='uni'){
+    h+=`<h3>${k2} · <span id="hcn2">${esc(hName(HR.c2))}</span></h3><div class="pal">${HCOL.map(([n,x])=>hSw('hc2',x,n,HR.c2===x)).join('')}<label class="sw pick" title="Couleur perso"><input type="color" id="hpick2" value="${HR.c2}" aria-label="${k2} perso"></label></div>`;
+    h+=HR.sty==='ombre'?`<h3>Début du dégradé</h3><input type="range" id="hpos" min=".15" max=".85" step=".01" value="${HR.pos}" aria-label="Début du dégradé"><div class="rg"><span>Plus haut</span><span>Plus bas</span></div>`:`<h3>Quantité de mèches</h3><input type="range" id="hamt" min=".1" max=".7" step=".01" value="${HR.amt}" aria-label="Quantité de mèches"><div class="rg"><span>Peu</span><span>Beaucoup</span></div>`;
+  }
+  h+=`<h3>Retouche</h3><p class="note">Si l'app a oublié des cheveux ou en a trop pris, corrige au doigt. Pendant la retouche, tes cheveux sont en rose.</p><div class="seg"><button data-act="hbrush" data-v="add" class="${hBrush==='add'?'on':''}">Ajouter</button><button data-act="hbrush" data-v="rem" class="${hBrush==='rem'?'on':''}">Enlever</button></div>`;
+  if(hBrush){
+    if(coarse)h+=`<div class="seg"><button data-act="pmode" data-v="doigt" class="${pen.pm!=='crayon'?'on':''}">Doigt</button><button data-act="pmode" data-v="crayon" class="${pen.pm==='crayon'?'on':''}">Crayon capacitif</button></div>`;
+    h+=`<h3>Grosseur du pinceau</h3><input type="range" id="hbs" min="10" max="70" step="1" value="${HR.bs}" aria-label="Grosseur du pinceau"><div class="row"><button class="bt" data-act="hbrush" data-v="">Terminé</button><button class="bt" data-act="hredo">Refaire la détection</button></div>`;
+  }else h+=`<div class="row"><button class="bt" data-act="hredo">Refaire la détection</button></div>`;
+  return h+`<p class="note">La détection des cheveux se fait directement dans l'app (MediaPipe de Google, licence Apache 2.0).</p>`;
+}
+function hairInput(t){
+  const id=t.id,v=+t.value;
+  if(id==='hint')HR.int=v;else if(id==='hpos')HR.pos=v;else if(id==='hamt')HR.amt=v;
+  else if(id==='hbs'){HR.bs=v;saveHair();return true}
+  else if(id==='hpick'||id==='hpick2'){const c=okHex(t.value);if(!c)return true;HR[id==='hpick'?'c1':'c2']=c;const n=$(id==='hpick'?'#hcn':'#hcn2');if(n)n.textContent=hName(c)}
+  else return false;
+  saveHair();if(!hRaf)hRaf=requestAnimationFrame(()=>{hRaf=0;hairRender()});return true;
+}
+async function hairFile(inp){
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  toast('Chargement de la photo…');
+  try{
+    const r=await readImg(f,1200),src=await storeImg(r);
+    HR.src=src;HR.me=false;LS.set('so_hmask',null);hSrcOn='';hBefore=false;hBrush='';saveHair();
+    hairUI();renderPanel();await hairLoad();hairRender();hairUI();renderPanel();
+  }catch(e){toast('Cette photo n\'a pas pu être ouverte')}
+}
+function setMode(v){
+  appMode=v==='cheveux'?'cheveux':'ongles';
+  if(appMode==='cheveux'){edit=null;ssel=null;hidePen()}else{hBrush='';hBefore=false}
+  saveUI();applyMode();
+}
+function applyMode(){
+  const h=appMode==='cheveux';$('#app').classList.toggle('hairm',h);
+  document.querySelectorAll('#modes button').forEach(b=>{const on=b.dataset.v===appMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  if(h)hairOpen();else{renderStage();renderSel();renderTabs();renderPanel()}
+}
+async function hairOpen(){
+  hairUI();renderPanel();requestAnimationFrame(hairLayout);
+  if(HR.src&&await hairLoad()){hairLayout();hairRender()}
+  hairUI();renderPanel();
+}
+function hPaint(e){
+  const sp=tipOf(e),cv=$('#hcv'),r=cv.getBoundingClientRect();if(!r.width)return;
+  const k=hW/r.width,x=(sp.x-r.left)*k,y=(sp.y-r.top)*k,R=HR.bs*k,br=$('#hbr');
+  br.hidden=false;br.style.width=br.style.height=(2*HR.bs)+'px';br.style.transform=`translate(${sp.x-HR.bs}px,${sp.y-HR.bs}px)`;
+  const L=hDrag.last||[x,y],n=Math.max(1,Math.ceil(Math.hypot(x-L[0],y-L[1])/(R*.35)));
+  for(let s=1;s<=n;s++)hDab(L[0]+(x-L[0])*s/n,L[1]+(y-L[1])*s/n,R);
+  hDrag.last=[x,y];
+  if(!hRaf)hRaf=requestAnimationFrame(()=>{hRaf=0;hairRender()});
+}
+function hDab(cx,cy,R){
+  const add=hBrush==='add',m=hMask,x0=Math.max(0,Math.floor(cx-R)),x1=Math.min(hW-1,Math.ceil(cx+R)),y0=Math.max(0,Math.floor(cy-R)),y1=Math.min(hH-1,Math.ceil(cy+R));
+  for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){const d=Math.hypot(i-cx,j-cy)/R;if(d>=1)continue;const f=d<.6?1:(1-d)/.4,p=j*hW+i;if(add){const v=255*f;if(m[p]<v)m[p]=v}else{const v=255*(1-f);if(m[p]>v)m[p]=v}}
+}
+function saveHairMask(){
+  clearTimeout(hMT);hMT=setTimeout(()=>{try{const c=document.createElement('canvas');c.width=hW;c.height=hH;const x=c.getContext('2d'),id=x.createImageData(hW,hH);for(let i=0;i<hMask.length;i++){const v=hMask[i],q=4*i;id.data[q]=v;id.data[q+1]=v;id.data[q+2]=v;id.data[q+3]=255}x.putImageData(id,0,0);LS.set('so_hmask',{src:HR.src,w:hW,h:hH,d:c.toDataURL('image/png')})}catch(e){}},600);
+}
+document.addEventListener('pointerdown',e=>{
+  if(appMode!=='cheveux'||!hBrush||sheet||!hMask||!e.target.closest('#hcv'))return;
+  e.preventDefault();if(hDrag)return;
+  try{$('#hcv').setPointerCapture(e.pointerId)}catch(_){}
+  hDrag={id:e.pointerId,last:null};hPaint(e);
+},{passive:false});
+document.addEventListener('pointermove',e=>{if(hDrag&&e.pointerId===hDrag.id){e.preventDefault();hPaint(e)}},{passive:false});
+const hEnd=e=>{if(!hDrag||e.pointerId!==hDrag.id)return;hDrag=null;$('#hbr').hidden=true;HR.me=true;saveHair();hairStats();hairRender();hairStatus();saveHairMask()};
+document.addEventListener('pointerup',hEnd);document.addEventListener('pointercancel',hEnd);
+addEventListener('resize',()=>{if(appMode==='cheveux')hairLayout()});
+async function hairPNG(){
+  if(!hOrig||!hMask)throw new Error('photo');
+  const band=Math.round(Math.max(64,hW*.11)),cv=document.createElement('canvas');cv.width=hW;cv.height=hH+band;const x=cv.getContext('2d');
+  const im=new ImageData(hW,hH);hairCompose(im,0);x.putImageData(im,0,0);
+  x.fillStyle='#fde6ec';x.fillRect(0,hH,hW,band);
+  const SF='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',fs=Math.round(band*.3);
+  const t=HR.sty==='ombre'?hName(HR.c1)+' → '+hName(HR.c2):HR.sty==='meches'?hName(HR.c1)+' avec mèches '+hName(HR.c2):hName(HR.c1);
+  x.fillStyle='#2b1219';x.font=`600 ${fs}px ${SF}`;x.textBaseline='middle';x.fillText(fitT(x,t,hW*.62),Math.round(band*.3),hH+band/2);
+  x.fillStyle='#7a5a66';x.font=`${Math.round(fs*.9)}px Georgia,serif`;x.textAlign='right';x.fillText("Le Studio Rose's",hW-Math.round(band*.3),hH+band/2);
+  return await new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(new Error('png')),'image/png'));
+}
+
 /* ---------- image exportée ---------- */
 const imgCache={};
 async function resolveImgs(Dx){
@@ -910,6 +1148,7 @@ async function resolveImgs(Dx){
 function fitT(x,t,mw){if(x.measureText(t).width<=mw)return t;while(t.length>1&&x.measureText(t+'…').width>mw)t=t.slice(0,-1);return t+'…'}
 function usedColors(){const s=[];D.nails.forEach(n=>{[n.c1].concat(n.mot!=='uni'?[n.c2]:[]).forEach(c=>{if(!s.includes(c))s.push(c)})});return s}
 async function makePNG(){
+  if(appMode==='cheveux')return hairPNG();
   const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const x=cv.getContext('2d'),SF='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif',map=await resolveImgs(D);
   x.fillStyle='#fde6ec';x.fillRect(0,0,W,H);
@@ -930,7 +1169,7 @@ async function buildPNG(){
 }
 async function download(){
   if(!png)return;
-  const fn=((curName||'design-ongles').replace(/[\\/:*?"<>|]/g,'').trim()||'design-ongles')+'.png';
+  const fn=((appMode==='cheveux'?'mes-cheveux':(curName||'design-ongles')).replace(/[\\/:*?"<>|]/g,'').trim()||'design-ongles')+'.png';
   if(dl){try{await dl.save({filename:fn,data:png})}catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'Un instant, puis réessaie':'Maintiens ton doigt sur l\'image pour l\'enregistrer')}return}
   try{const f=new File([png],fn,{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}}catch(e){}
   try{const a=document.createElement('a');a.href=pngUrl;a.download=fn;document.body.appendChild(a);a.click();a.remove()}catch(e){toast('Maintiens ton doigt sur l\'image pour l\'enregistrer')}
@@ -975,6 +1214,13 @@ document.addEventListener('click',e=>{
     case 'dundo':if(sheet==='ddraw'){dd.pop();renderDD()}else{const l=(cur().dr||[]).slice(-1)[0];if(l)commit(()=>forSel(n=>{if(n.dr)n.dr=n.dr.filter(s=>s.i!==l.i)}))}break;
     case 'dclr':if(sheet==='ddraw'){dd=[];renderDD()}else if(sel.some(i=>(D.nails[i].dr||[]).length))commit(()=>forSel(n=>{delete n.dr}));break;
     case 'ptool':pen.tool=v;renderTools();break;
+    case 'mode':setMode(v);break;
+    case 'hc':HR.c1=v;saveHair();hairRender();renderPanel();break;
+    case 'hc2':HR.c2=v;saveHair();hairRender();renderPanel();break;
+    case 'hsty':HR.sty=v;hNz=null;saveHair();hairRender();renderPanel();break;
+    case 'hbrush':hBrush=hBrush===v?'':v;hairRender();renderPanel();break;
+    case 'hredo':if(hOrig&&!hBusy){HR.me=false;LS.set('so_hmask',null);hairDetect().then(()=>renderPanel())}break;
+    case 'hbefore':hBefore=!hBefore;hairRender();hairUI();break;
     case 'pmode':pen.pm=v==='crayon'?'crayon':'doigt';saveUI();renderTools();break;
     case 'pw':pen.w=+v;renderTools();break;
     case 'pc':pen.c=v;pen.tool='pen';renderTools();break;
@@ -995,6 +1241,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   const id=e.target.id;
+  if(id&&id[0]==='h'&&hairInput(e.target))return;
   if(id==='rs'||id==='rr'){const t=gestTarget();if(!t)return;if(!editing){pushHist();editing=true}const v={x:t.x,y:t.y,s:t.s,r:t.r};if(id==='rs')v.s=+e.target.value;else v.r=+e.target.value;applyT(v);return}
   if(id==='ppick'){const v=okHex(e.target.value);if(v){pen.c=v;pen.tool='pen'}return}
   if(id==='jpick'){const v=okHex(e.target.value);if(v)jcol=v;return}
@@ -1016,6 +1263,7 @@ document.addEventListener('change',e=>{
   if(id==='ppick'){renderTools();return}
   if(id==='jpick'||id==='jcpick'){editing=false;renderPanel();return}
   if(id==='ftx'||id==='fdi'||id.startsWith('fph'))onFile(e.target);
+  if(id.startsWith('fhr'))hairFile(e.target);
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(sheet){closeSheet();return}if(edit){edit=null;ssel=null;renderStage();renderPanel();return}}
@@ -1047,13 +1295,14 @@ function start(data){
   if(TABS.some(t=>t[0]===ui.tab))tab=ui.tab;
   if(ui.view==='plan'||ui.view==='photo')view=ui.view;
   if(ui.pm==='crayon')pen.pm='crayon';
+  if(ui.md==='cheveux')appMode='cheveux';
   const dr=data&&data.d?data:LS.get('so_draft',null);
   D=clean(dr&&dr.d?dr.d:PRE[0].d);
   if(dr&&dr.d){curId=typeof dr.curId==='string'?dr.curId:null;curName=typeof dr.curName==='string'?dr.curName.slice(0,40):''}
   if(data&&TABS.some(t=>t[0]===data.tab))tab=data.tab;
   if(data&&['plan','main','photo'].includes(data.view))view=data.view;
   renderStage();renderSel();renderTabs();renderPanel();renderHead();
-  initCloud();showInst();
+  initCloud();showInst();applyMode();
 }
 try{window.claude?.hot?.snapshot?.(()=>({d:D,curId,curName,tab,view}))}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
