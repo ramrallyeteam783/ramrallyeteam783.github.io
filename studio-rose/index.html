@@ -52,11 +52,16 @@ h1{margin:0;font:400 26px/1.05 "DM Serif Display",Georgia,serif;white-space:nowr
 #dn{flex:1;padding-left:6px;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;padding:0}
 .ib:disabled{opacity:.3;cursor:default}
+#bmaj{margin-left:auto}#bmaj[hidden]{display:none}
+#bmaj i{width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--bg);animation:maj 1.8s ease-in-out infinite}
+#bmaj.calme i{animation:none;width:11px;height:11px;opacity:.7}
+@keyframes maj{50%{opacity:.25;transform:scale(.8)}}
 </style>
 <div id="app">
 <header>
 <h1>Le Studio Rose's</h1>
 <span id="dn"></span>
+<button class="ib" id="bmaj" data-act="maj" aria-label="Mise à jour disponible" title="Mise à jour disponible" hidden><i></i></button>
 <button class="ib" id="bu" data-act="undo" aria-label="Annuler" title="Annuler"><svg class="ic"><use href="#i-undo"/></svg></button>
 <button class="ib" id="br" data-act="redo" aria-label="Rétablir" title="Rétablir"><svg class="ic"><use href="#i-redo"/></svg></button>
 </header>
@@ -671,6 +676,7 @@ function renderSheet(){
   if(sheet==='gallery'){t.textContent='Mes créations';b.innerHTML=galleryHTML('g')}
   else if(sheet==='save'){t.textContent='Enregistrer';const nm=curName||('Création du '+new Date().toLocaleDateString('fr-CA',{day:'numeric',month:'long'}));b.innerHTML=`<label class="lb" for="nm">Nom de la création</label><input class="in" id="nm" maxlength="40" autocomplete="off" enterkeyhint="done" value="${esc(nm)}"><div class="row">${curId?'<button class="bt pri" data-act="upd">Mettre à jour</button><button class="bt" data-act="new">Enregistrer une copie</button>':'<button class="bt pri" data-act="new">Enregistrer</button>'}</div><p class="note">${cloud?'Gardé dans ton compte Claude : tu le retrouves sur tes autres appareils.':'Gardé sur cet appareil.'}</p>`}
   else if(sheet==='export'){t.textContent='Exporter';b.innerHTML=`<img class="ex" id="exi" alt="Image du design"><div class="row"><button class="bt pri" id="dlb" data-act="dl" disabled>Enregistrer l'image</button></div><p class="note">Tu peux aussi maintenir ton doigt sur l'image pour l'enregistrer dans Photos.</p>`}
+  else if(sheet==='maj'){t.textContent='Mise à jour prête';b.innerHTML=majHTML()}
   else if(sheet==='install'){t.textContent="Installer l'app";b.innerHTML=instHTML()}
   else if(sheet==='ddraw'){t.textContent='Dessiner une déco';b.innerHTML=`<div class="dz chk"><svg id="dsv" viewBox="0 0 1000 1000" aria-label="Zone de dessin de la déco"><g id="dsg"></g></svg></div><div class="row"><button class="bt" data-act="dundo">Annuler le trait</button><button class="bt" data-act="dclr">Tout effacer</button></div><div id="dtools"></div><div class="row"><button class="bt pri" data-act="dsave">Enregistrer dans Mes déco</button></div><p class="note">Le fond à carreaux reste transparent.</p>`;renderDD();renderTools()}
 }
@@ -1206,6 +1212,9 @@ document.addEventListener('click',e=>{
     case 'upd':doSave(true);break;
     case 'dl':download();break;
     case 'install':openSheet('install');break;
+    case 'maj':if(maj)openSheet('maj');break;
+    case 'majnow':majNow(b);break;
+    case 'majlater':LS.set('so_maj',maj?maj.ver:0);closeSheet();showMaj();break;
     case 'bip':if(bip){bip.prompt();bip.userChoice.then(()=>{bip=null;showInst();closeSheet()}).catch(()=>{})}break;
     case 'emode':edit=v;ssel=null;tab='motif';renderTabs();renderStage();renderPanel();$('#panel').scrollTop=0;break;
     case 'done':edit=null;ssel=null;hidePen();renderStage();renderPanel();break;
@@ -1280,6 +1289,24 @@ let bip=null;
 function showInst(){const b=$('#binst');if(b)b.hidden=!(!window.claude&&!standalone()&&(isIOS||isAnd||bip))}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;showInst()});
 window.addEventListener('appinstalled',()=>{bip=null;showInst()});
+/* ---------- mise à jour : la bulle (lien seulement ; Claude recharge l'app lui-même). À chaque mise en ligne : APP_VER + 1, et version.json pareil ---------- */
+const APP_VER=1;
+let maj=null,majT=0;
+async function checkMaj(){
+  if(window.claude||!/^https?:$/.test(location.protocol)||Date.now()-majT<60000)return;majT=Date.now();
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();
+    maj=Number.isInteger(v.ver)&&v.ver>APP_VER?{ver:v.ver,nouv:(Array.isArray(v.nouv)?v.nouv:[]).filter(x=>typeof x==='string').slice(0,5)}:null;showMaj()}catch(e){}
+}
+function showMaj(){const b=$('#bmaj');b.hidden=!maj;b.classList.toggle('calme',!!maj&&LS.get('so_maj',0)===maj.ver)}
+const majHTML=()=>`${maj.nouv.length?`<p class="hint">Quoi de neuf :</p><ul>${maj.nouv.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="hint">Une nouvelle version de l\'app est prête.</p>'}<div class="row"><button class="bt" data-act="majlater">Plus tard</button><button class="bt pri" data-act="majnow">Installer maintenant</button></div><p class="note">Ça prend quelques secondes. Tes créations restent là.</p>`;
+async function majNow(b){
+  b.disabled=true;b.textContent='Installation…';
+  try{const w=new Promise(r=>setTimeout(r,900)),r=await fetch(location.pathname,{cache:'reload'}),h=await r.text();await w;
+    const m=h.match(/const APP_VER=(\d+)/);if(!r.ok||!m||+m[1]<=APP_VER)throw 0;location.reload()}
+  catch(e){b.disabled=false;b.textContent='Installer maintenant';toast('Pas encore prête, réessaie dans quelques minutes')}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkMaj()});
+setInterval(()=>{if(!document.hidden)checkMaj()},18e5);
 function instHTML(){
   const st=(ic,b,sm)=>`<li><span class="si">${ic}</span><div><b>${b}</b><small>${sm}</small></div></li>`,sh='<svg class="ic"><use href="#i-share"/></svg>',ad='<svg class="ic"><use href="#i-add"/></svg>',me='<b style="font-size:22px;line-height:1">⋮</b>',im='<img src="icone-180.png" alt="">';
   let h=inApp?`<p class="warn"><b>Ouvre d'abord ce lien dans ${isIOS?'Safari':'Chrome'} :</b> touche ⋯ ou le menu, puis « Ouvrir dans ${isIOS?'Safari':'le navigateur'} ».</p>`:'';
@@ -1302,7 +1329,7 @@ function start(data){
   if(data&&TABS.some(t=>t[0]===data.tab))tab=data.tab;
   if(data&&['plan','main','photo'].includes(data.view))view=data.view;
   renderStage();renderSel();renderTabs();renderPanel();renderHead();
-  initCloud();showInst();applyMode();
+  initCloud();showInst();applyMode();checkMaj();
 }
 try{window.claude?.hot?.snapshot?.(()=>({d:D,curId,curName,tab,view}))}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
