@@ -548,12 +548,12 @@ function renderPhoto(o){
 
 /* ---------- état ---------- */
 let phSel=0,tap=null,D=clean(null),sel=[0,1,2,3,4],tab='crea',ct=1,view='main',hist=[],fut=[],curId=null,curName='',list=[],decos=[],cloud=null,dl=null,assetsNS=null,sheet=null,pend=null,pendK=null,png=null,pngUrl=null,editing=false,saving=false,edit=null,ssel=null,jcol='cristal',dd=[];
-const pen={c:'#ffffff',w:1,tool:'pen'},lastJ={};
+const pen={c:'#ffffff',w:1,tool:'pen',pm:'doigt'},lastJ={};
 const all5=()=>sel.length===5,cur=()=>D.nails[sel[0]];
 const geoCur=()=>geo(FING[sel[0]].fw,D);
 const colorName=h=>(PAL.find(x=>x[1]===h)||['Couleur perso'])[0];
 const snapD=()=>JSON.stringify(D);
-const saveUI=()=>LS.set('so_ui',{tab,view});
+const saveUI=()=>LS.set('so_ui',{tab,view,pm:pen.pm});
 let dT;const saveDraft=()=>{clearTimeout(dT);dT=setTimeout(()=>LS.set('so_draft',{d:D,curId,curName}),250)};
 const pushHist=()=>{hist.push(snapD());if(hist.length>60)hist.shift();fut=[]};
 function commit(fn){pushHist();fn();changed()}
@@ -585,7 +585,7 @@ function renderTabs(){$('#tabs').innerHTML=TABS.map(([id,n])=>`<button role="tab
 const opt=(a,v,label,on,svg)=>`<button class="opt${on?' on':''}" data-act="${a}" data-v="${v}" aria-pressed="${on}">${svg}<span>${label}</span></button>`;
 const fileLbl=(cls,id,txt)=>`<label class="${cls}"><input type="file" accept="image/*" id="${id}" class="vh">${txt}</label>`;
 const jChips=(act,on,pid)=>`<div class="jc">${Object.keys(JC).map(k=>`<button data-act="${act}" data-v="${k}" class="${k===on?'on':''}" style="background:radial-gradient(circle at 35% 30%,${JC[k][0]},${JC[k][1]} 55%,${JC[k][2]})" aria-label="${JCN[k]}" title="${JCN[k]}" aria-pressed="${k===on}"></button>`).join('')}<label class="jwh${okHex(on)?' on':''}" style="--c:${okHex(on)||'#ffffff'}" title="Couleur perso"><input type="color" id="${pid}" value="${okHex(on)||'#d3165c'}" aria-label="Couleur perso du bijou"></label></div>`;
-const penTools=()=>`<div class="seg"><button data-act="ptool" data-v="pen" class="${pen.tool==='pen'?'on':''}">Crayon</button><button data-act="ptool" data-v="er" class="${pen.tool==='er'?'on':''}">Gomme</button></div>${pen.tool==='er'?'<p class="note">La gomme enlève les traits que tu touches.</p>':''}<h3>Grosseur du trait</h3><div class="seg">${PWN.map((x,j)=>`<button data-act="pw" data-v="${j}" class="${pen.w===j?'on':''}">${x}</button>`).join('')}</div><h3>Couleur du trait</h3><div class="pal r1">${PAL.map(([n,x])=>`<button class="sw${x===pen.c?' on':''}" style="--c:${x}" data-act="pc" data-v="${x}" aria-label="${n}" title="${n}"></button>`).join('')}<label class="sw pick" title="Couleur perso"><input type="color" id="ppick" value="${pen.c}" aria-label="Couleur perso du trait"></label></div>`;
+const penTools=()=>`${coarse?`<h3>Je dessine avec</h3><div class="seg"><button data-act="pmode" data-v="doigt" class="${pen.pm!=='crayon'?'on':''}">Doigt</button><button data-act="pmode" data-v="crayon" class="${pen.pm==='crayon'?'on':''}">Crayon capacitif</button></div><p class="note">${pen.pm==='crayon'?'Le trait sort juste sous la pointe du crayon. Ta main peut toucher l\'écran pendant que tu dessines.':'Le trait sort au bout du petit stylet, juste au-dessus du doigt.'}</p><h3>Outil</h3>`:''}<div class="seg"><button data-act="ptool" data-v="pen" class="${pen.tool==='pen'?'on':''}">Crayon</button><button data-act="ptool" data-v="er" class="${pen.tool==='er'?'on':''}">Gomme</button></div>${pen.tool==='er'?'<p class="note">La gomme enlève les traits que tu touches.</p>':''}<h3>Grosseur du trait</h3><div class="seg">${PWN.map((x,j)=>`<button data-act="pw" data-v="${j}" class="${pen.w===j?'on':''}">${x}</button>`).join('')}</div><h3>Couleur du trait</h3><div class="pal r1">${PAL.map(([n,x])=>`<button class="sw${x===pen.c?' on':''}" style="--c:${x}" data-act="pc" data-v="${x}" aria-label="${n}" title="${n}"></button>`).join('')}<label class="sw pick" title="Couleur perso"><input type="color" id="ppick" value="${pen.c}" aria-label="Couleur perso du trait"></label></div>`;
 function renderPanel(){
   const c=cur(),pn=$('#panel'),st=pn.scrollTop;let h='';
   if(edit==='ph'&&D.ph){pn.innerHTML=phPanel();pn.scrollTop=st;return}
@@ -605,7 +605,7 @@ function motifPanel(c){
   if(edit==='tx'||edit==='draw'){
     let h=`<div class="seg"><button data-act="emode" data-v="tx" class="${edit==='tx'?'on':''}">Image</button><button data-act="emode" data-v="draw" class="${edit==='draw'?'on':''}">Dessin</button></div>`;
     if(edit==='tx'){const t=c.tx;h+=t?`<p class="hint">Glisse pour bouger l'image. Pince avec 2 doigts pour la grossir et la tourner.</p><h3>Grosseur</h3><input type="range" id="rs" min=".15" max="8" step=".01" value="${t.s}" aria-label="Grosseur de l'image"><h3>Rotation</h3><input type="range" id="rr" min="-180" max="180" step="1" value="${Math.round(t.r)}" aria-label="Rotation de l'image"><div class="row"><button class="bt" data-act="txc">Centrer</button>${fileLbl('bt bl','ftx','Changer d\'image')}<button class="bt" data-act="rmtx">Retirer</button></div>`:`<p class="hint">Cet ongle n'a pas encore d'image.</p><div class="acts one">${fileLbl('bt2','ftx','Importer une image')}</div>`}
-    else h+=`<p class="hint">${coarse?'Dessine avec ton doigt : le trait sort au bout du stylet, juste au-dessus du doigt.':'Dessine sur l\'ongle avec la souris ou le crayon.'}</p><div class="row"><button class="bt" data-act="dundo">Annuler le trait</button><button class="bt" data-act="dclr">Tout effacer</button></div>${penTools()}`;
+    else h+=`<p class="hint">${coarse?'Dessine sur l\'ongle avec ton doigt ou un crayon capacitif.':'Dessine sur l\'ongle avec la souris ou le crayon.'}</p><div class="row"><button class="bt" data-act="dundo">Annuler le trait</button><button class="bt" data-act="dclr">Tout effacer</button></div>${penTools()}`;
     return h;
   }
   return`<div class="acts">${fileLbl('bt2','ftx','Importer une image')}<button class="bt2" data-act="emode" data-v="draw">Dessiner sur l'ongle</button></div>${c.tx?'<div class="row"><button class="bt" data-act="emode" data-v="tx">Ajuster l\'image</button><button class="bt" data-act="rmtx">Retirer l\'image</button></div>':''}<h3>Motif</h3><div class="grid">${MOTS.map((x,j)=>opt('mot',x.id,x.n,c.mot===x.id,oneSVG(Object.assign({},c,{mot:x.id}),D.shape,'o'+j))).join('')}</div>${c.mot!=='uni'?`<h3>Grosseur du motif</h3><input type="range" id="ms" min=".4" max="2.5" step=".01" value="${c.ms||1}" aria-label="Grosseur du motif"><div class="rg"><span>Plus petit</span><span>Plus gros</span></div><h3>Orientation du motif</h3><input type="range" id="mr" min="-180" max="180" step="1" value="${Math.round(c.mr||0)}" aria-label="Orientation du motif"><div class="rg"><span>Vers la gauche</span><span>Vers la droite</span></div>${(c.ms&&c.ms!==1)||c.mr?'<button class="link" data-act="mreset">Remettre le motif comme avant</button>':''}`:''}<button class="link" data-act="go2"><i class="dot" style="background:${c.c2}"></i>Changer la couleur du motif</button>`;
@@ -648,7 +648,7 @@ function renderSheet(){
   else if(sheet==='save'){t.textContent='Enregistrer';const nm=curName||('Création du '+new Date().toLocaleDateString('fr-CA',{day:'numeric',month:'long'}));b.innerHTML=`<label class="lb" for="nm">Nom de la création</label><input class="in" id="nm" maxlength="40" autocomplete="off" enterkeyhint="done" value="${esc(nm)}"><div class="row">${curId?'<button class="bt pri" data-act="upd">Mettre à jour</button><button class="bt" data-act="new">Enregistrer une copie</button>':'<button class="bt pri" data-act="new">Enregistrer</button>'}</div><p class="note">${cloud?'Gardé dans ton compte Claude : tu le retrouves sur tes autres appareils.':'Gardé sur cet appareil.'}</p>`}
   else if(sheet==='export'){t.textContent='Exporter';b.innerHTML=`<img class="ex" id="exi" alt="Image du design"><div class="row"><button class="bt pri" id="dlb" data-act="dl" disabled>Enregistrer l'image</button></div><p class="note">Tu peux aussi maintenir ton doigt sur l'image pour l'enregistrer dans Photos.</p>`}
   else if(sheet==='install'){t.textContent="Installer l'app";b.innerHTML=instHTML()}
-  else if(sheet==='ddraw'){t.textContent='Dessiner une déco';b.innerHTML=`<div class="dz chk"><svg id="dsv" viewBox="0 0 1000 1000" aria-label="Zone de dessin de la déco"><g id="dsg"></g></svg></div><div class="row"><button class="bt" data-act="dundo">Annuler le trait</button><button class="bt" data-act="dclr">Tout effacer</button></div><div id="dtools"></div><div class="row"><button class="bt pri" data-act="dsave">Enregistrer dans Mes déco</button></div><p class="note">Le fond à carreaux reste transparent.${coarse?' Le trait sort au bout du stylet, juste au-dessus du doigt.':''}</p>`;renderDD();renderTools()}
+  else if(sheet==='ddraw'){t.textContent='Dessiner une déco';b.innerHTML=`<div class="dz chk"><svg id="dsv" viewBox="0 0 1000 1000" aria-label="Zone de dessin de la déco"><g id="dsg"></g></svg></div><div class="row"><button class="bt" data-act="dundo">Annuler le trait</button><button class="bt" data-act="dclr">Tout effacer</button></div><div id="dtools"></div><div class="row"><button class="bt pri" data-act="dsave">Enregistrer dans Mes déco</button></div><p class="note">Le fond à carreaux reste transparent.</p>`;renderDD();renderTools()}
 }
 function renderDD(){const g=$('#dsg');if(g)g.innerHTML=dd.map(s=>`<path d="${sPath(s.p)}" fill="none" stroke="${s.c}" stroke-width="${r1(s.w*1000)}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
 function renderTools(){if(sheet==='ddraw'){const d=$('#dtools');if(d)d.innerHTML=penTools()}else renderPanel()}
@@ -794,7 +794,7 @@ function saveDD(){
 
 /* ---------- stylet, dessin et gestes ---------- */
 const ptrs=new Map();let gst=null,live=null,erasing=null,raf=0;
-const tipOf=e=>{const t=e.pointerType==='touch';return{x:e.clientX+(t?OFF.x:0),y:e.clientY+(t?OFF.y:0),t:e.pointerType}};
+const tipOf=e=>{const t=e.pointerType==='touch'&&pen.pm!=='crayon';return{x:e.clientX+(t?OFF.x:0),y:e.clientY+(t?OFF.y:0),t:t?'touch':e.pointerType}};
 function toLocal(g,x,y){if(!g||!g.getScreenCTM)return null;const m=g.getScreenCTM();if(!m)return null;const svg=g.ownerSVGElement||g,pt=svg.createSVGPoint();pt.x=x;pt.y=y;const r=pt.matrixTransform(m.inverse());return[r.x,r.y]}
 const drawG=mode=>mode==='dd'?$('#dsg'):$('#eg');
 function showPen(sp,mode){
@@ -878,8 +878,9 @@ document.addEventListener('pointerdown',e=>{
   if(!onArt&&!onDd)return;
   e.preventDefault();
   try{(onArt?$('#art'):$('#dsv')).setPointerCapture(e.pointerId)}catch(_){}
-  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   const mode=onDd?'dd':edit;
+  if((mode==='draw'||mode==='dd')&&pen.pm==='crayon'&&(live||erasing))return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(mode==='draw'||mode==='dd'){if(ptrs.size>1){cancelLive();erasing=null;return}startDraw(e,mode);return}
   if(edit==='st'&&ptrs.size===1){const sk=e.target.closest('[data-sk]');if(sk&&sk.dataset.sk!==ssel){ssel=sk.dataset.sk;renderStage();renderPanel()}}
   if(edit==='ph')tap=ptrs.size===1?{x:e.clientX,y:e.clientY,nail:false}:null;
@@ -974,6 +975,7 @@ document.addEventListener('click',e=>{
     case 'dundo':if(sheet==='ddraw'){dd.pop();renderDD()}else{const l=(cur().dr||[]).slice(-1)[0];if(l)commit(()=>forSel(n=>{if(n.dr)n.dr=n.dr.filter(s=>s.i!==l.i)}))}break;
     case 'dclr':if(sheet==='ddraw'){dd=[];renderDD()}else if(sel.some(i=>(D.nails[i].dr||[]).length))commit(()=>forSel(n=>{delete n.dr}));break;
     case 'ptool':pen.tool=v;renderTools();break;
+    case 'pmode':pen.pm=v==='crayon'?'crayon':'doigt';saveUI();renderTools();break;
     case 'pw':pen.w=+v;renderTools();break;
     case 'pc':pen.c=v;pen.tool='pen';renderTools();break;
     case 'newdd':openSheet('ddraw');break;
@@ -1044,6 +1046,7 @@ function start(data){
   const ui=LS.get('so_ui',{})||{};
   if(TABS.some(t=>t[0]===ui.tab))tab=ui.tab;
   if(ui.view==='plan'||ui.view==='photo')view=ui.view;
+  if(ui.pm==='crayon')pen.pm='crayon';
   const dr=data&&data.d?data:LS.get('so_draft',null);
   D=clean(dr&&dr.d?dr.d:PRE[0].d);
   if(dr&&dr.d){curId=typeof dr.curId==='string'?dr.curId:null;curName=typeof dr.curName==='string'?dr.curName.slice(0,40):''}
