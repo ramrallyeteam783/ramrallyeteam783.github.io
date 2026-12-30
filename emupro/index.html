@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Émupro</title>
+<meta name="description" content="Émupro pour iPhone : ta bibliothèque de jeux rétro, avec les boutons à l'écran. Aucun jeu dedans : tu mets les tiens.">
+<meta name="theme-color" content="#0e0f11">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Émupro pour iPhone">
+<meta property="og:description" content="Joue à tes vieux jeux sur ton iPhone, avec les boutons à l'écran. Tu mets tes propres jeux.">
+<meta property="og:image" content="https://ramrallyeteam783.github.io/emupro/apercu.png">
+<meta property="og:url" content="https://ramrallyeteam783.github.io/emupro/">
+<meta property="og:locale" content="fr_CA">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Émupro">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="emupro.css">
+</head>
+<body>
+<header>
+  <img src="icone-192.png" alt="" width="38" height="38">
+  <h1>Émupro</h1>
+  <button id="b-regl" class="rond" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></button>
+  <button id="b-plus" class="plein">Ajouter</button>
+</header>
+
+<div id="avis" hidden></div>
+<nav id="puces" aria-label="Consoles" hidden></nav>
+<main>
+  <label id="cherche" hidden><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="q" type="search" placeholder="Chercher un jeu" autocomplete="off" autocorrect="off" enterkeyhint="search"></label>
+  <section id="vide" hidden>
+    <svg class="manette" viewBox="35 80 186 128" aria-hidden="true"><g fill="#ff8a1f"><path d="M76 82H180A34 34 0 0 1 214 116V160H42V116A34 34 0 0 1 76 82Z"/><ellipse cx="72" cy="155" rx="35" ry="51"/><ellipse cx="184" cy="155" rx="35" ry="51"/></g><g fill="#0e0f11"><rect x="54" y="126" width="41" height="15" rx="3"/><rect x="67" y="113" width="15" height="41" rx="3"/><circle cx="175" cy="112" r="9.500"/><circle cx="156" cy="130" r="9.500"/><circle cx="194" cy="130" r="9.500"/><circle cx="175" cy="148" r="9.500"/></g></svg>
+    <div id="v-ajoute">
+      <h2>Mets ton premier jeu</h2>
+      <p>Touche <b>Ajouter</b>, puis choisis tes jeux ou ton dossier <b>Téléchargements</b>. Émupro trouve la console et range tout, tout seul.</p>
+      <p class="pale">Tes jeux sont sur ton ordi? Envoie-les à ton iPhone par iCloud Drive, AirDrop ou courriel, puis choisis « Enregistrer dans Fichiers ».</p>
+    </div>
+    <div id="v-installe" hidden>
+      <h2>Tes vieux jeux, dans ton iPhone</h2>
+      <p>Avec les boutons à l’écran, debout ou couché. Tu reprends toujours où tu étais.</p>
+    </div>
+    <p class="pale">Il n’y a aucun jeu dans Émupro : tu mets tes propres copies. Elles restent dans ton iPhone.</p>
+    <ul id="liste-cons"></ul>
+  </section>
+  <div id="grille"></div>
+</main>
+
+<div id="voile" hidden></div>
+<div id="feuille" role="dialog" aria-modal="true" hidden></div>
+<div id="toast" role="status" hidden></div>
+<input id="choix" type="file" multiple hidden>
+<input id="dossier" type="file" webkitdirectory hidden>
+
+<div id="joueur" hidden>
+  <div id="ecran"></div>
+  <div id="pad"></div>
+  <div id="barre">
+    <button id="j-retour" type="button" aria-label="Quitter le jeu"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <b id="j-titre"></b>
+    <button id="j-menu" type="button" aria-label="Menu du jeu"><svg viewBox="0 0 24 24" class="points"><circle cx="5" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="19" cy="12" r="2.200"/></svg></button>
+  </div>
+  <div id="attente">
+    <img id="j-img" alt="" hidden>
+    <b id="j-nom"></b>
+    <p id="j-etape" role="status"></p>
+    <div id="j-prog" hidden><i></i></div>
+    <button id="j-touche" class="plein" type="button" hidden>Commencer</button>
+    <button id="j-autre" class="plein" type="button" hidden>Essayer l’autre moteur</button>
+    <button id="j-rate" class="doux" type="button" hidden>Revenir à mes jeux</button>
+  </div>
+  <div id="bords"></div>
+</div>
+
+<script src="commun.js"></script>
+<script src="manette.js"></script>
+<script src="jeu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
