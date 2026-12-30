@@ -37,7 +37,11 @@
    v8 (22 nov.) : l'orange devient le jaune or de RAM (#ffc21a), aussi le trait des spéciales (Simon : « change l'orange pour le jaune or de l'app, la même partout »).
    v11 (14 déc. 2026) : zoom fluide (Simon : « le zoom de la map est vraiment pas fluide ») ; pastilles des autos plus petites (28 px, l'auto choisie 31 px ;
    Simon : « un peu grosse, à plusieurs ça risque d'être dégueu ») ; sur le cell, la liste des équipes s'ouvre par un onglet à droite de la carte,
-   comme la liste des SS d'un GPX dans RAM (Simon : « mets ça à droite dans un bouton ») ; sur un grand écran couché, la colonne de droite reste. */
+   comme la liste des SS d'un GPX dans RAM (Simon : « mets ça à droite dans un bouton ») ; sur un grand écran couché, la colonne de droite reste.
+   v12 (29 déc. 2026, Simon : « le suivi de l'auto à plusieurs équipes, ça semble être laborieux et mal fonctionner ») :
+   le zoom et la place de la carte restent où le fan les met (◎ = revenir) ; bouton « Toutes les équipes » ; les pastilles une par-dessus l'autre s'écartent
+   (un petit trait va à la vraie place) ; la liste garde toujours le même ordre (par numéro) ; une équipe sans réseau ou entre 2 spéciales reste dans la liste
+   (serveur v25) ; à la souris, cliquer une auto sur la carte la choisit (Chrome donnait le clic à la carte) ; une seule demande au serveur pour la liste et l'auto suivie. */
 :root{--bg:#0d0f10;--panel:#171a1c;--line:#2a2f33;--fg:#f2f2f2;--muted:#9aa3a8;--teal:#1fb5a6;--orange:#ffc21a}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.35 Barlow,system-ui,sans-serif}
@@ -71,12 +75,19 @@ header h1 b{color:var(--orange)}
 #cars .mk.ss{background:var(--orange)}
 #cars .mk.vieux{background:#8a9399}
 #cars .mk[hidden]{display:none}
+#cars .mk.perdu{opacity:.8}
+#car{z-index:3}
+#ctl{z-index:4}
+#liens{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+#tous{position:absolute;left:10px;top:10px;z-index:4;min-height:44px;padding:0 14px 0 10px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;border:2px solid var(--orange);background:#171a1ce6;color:var(--orange);font:italic 800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+#tous[hidden]{display:none}
 #liste{overflow:auto;max-height:42vh;border-top:1px solid var(--line);padding:6px 10px 10px}
 #liste h2{font:italic 800 18px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:6px 4px 8px;color:var(--muted)}
 #liste a.eq{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}
 #liste a.eq i{flex:none;width:12px;height:12px;border-radius:50%;background:#3aa0ff}
 #liste a.eq.ss i{background:var(--orange)}
 #liste a.eq.vieux i{background:#8a9399}
+#liste a.eq.vieux b{color:var(--muted)}
 #liste a.eq.sel{border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange)}
 #liste a.eq b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #liste a.eq small{color:var(--muted);white-space:nowrap}
@@ -86,6 +97,10 @@ header h1 b{color:var(--orange)}
 /* 13 déc. (Simon : « les écrits sortent du champ ») : la fiche (pilote, copilote, auto) passe à la ligne dans sa case. */
 #liste a.eq small.fi{white-space:normal;overflow-wrap:anywhere}
 #liste{overflow-x:hidden}
+/* v12 : l'état (En spéciale · SS2, Signal perdu…) sous le nom : avant, il prenait la place du nom de l'équipe (« #224 Écurie du … »). */
+#liste a.eq .etat{white-space:normal;color:var(--fg);font-size:13px}
+#liste a.eq.ss .etat{color:var(--orange)}
+#liste a.eq.vieux .etat{color:var(--muted)}
 #liste p{color:var(--muted);margin:8px 4px}
 #car{position:absolute;min-width:31px;height:31px;transform:translate(-50%,-50%);padding:0 5px;border-radius:16px;background:var(--orange);border:2px solid #fff;box-shadow:0 1px 6px #000a;display:grid;place-items:center;font:italic 800 14px/1 "Barlow Condensed",sans-serif;color:#111;pointer-events:none}
 #car[hidden]{display:none}
@@ -145,7 +160,9 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   <div id="tiles"></div>
   <svg id="over" aria-hidden="true"><path id="trailL" fill="none" stroke="#3aa0ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".85" d=""/><path id="trailS" fill="none" stroke="#ffc21a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".95" d=""/></svg>
   <div id="car" hidden></div>
+  <svg id="liens" aria-hidden="true"><path id="lienP" fill="none" stroke="#fff" stroke-width="1.5" opacity=".9" d=""/><path id="lienR" fill="#fff" d=""/></svg>
   <div id="cars"></div>
+  <button id="tous" type="button" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Toutes les équipes</button>
   <button id="eqTab" type="button" hidden aria-expanded="false" aria-label="Ouvrir la liste des équipes"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="eqTabT">Équipes</span></button>
   <div id="ctl"><button id="zin" type="button" aria-label="Zoomer">+</button><button id="zout" type="button" aria-label="Dézoomer">−</button><button id="follow" type="button" class="on" aria-label="Suivre l'auto" title="Suivre l'auto">◎</button></div>
   <div id="empty">La position de l'auto s'affiche ici quand l'équipe active le suivi.</div>
@@ -180,7 +197,7 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   function setNom(n,nu){ if(!AUTO){ nomVu=''; $('nom').textContent=''; document.title="RAM · Suivre l'auto"; return; } n=String(n||AUTO); nu=String(nu||'').replace(/^#/,'').trim().slice(0,8); const kk=n+'|'+nu; if(kk===nomVu) return; nomVu=kk; const aff=(nu&&!/#/.test(n)?'#'+nu+' ':'')+n; $('nom').textContent=aff; document.getElementById('car').textContent=nu||(n.match(/#\s*([A-Za-z0-9]+)/)||[])[1]||AUTO.slice(0,6); n=aff; document.title=`Suivre l'auto ${n} · RAM`; }
   const TILE=(z,x,y)=>`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
   const $=id=>document.getElementById(id), map=$('map'), tiles=$('tiles'), trailL=$('trailL'), trailS=$('trailS'), car=$('car');
-  let z=8, cx=0, cy=0, follow=true, pts=[], etat=null, since=0, lastSince=null, srvSkew=0, dragAt=0;
+  let zAuto=!!AUTO, z=8, cx=0, cy=0, follow=true, pts=[], etat=null, since=0, lastSince=null, srvSkew=0, dragAt=0;
   /* Mercator en pixels du monde au zoom z. */
   const wx=(lon,zz)=>(lon+180)/360*256*2**zz;
   const wy=(lat,zz)=>{ const s=Math.sin(lat*Math.PI/180); return (.5-Math.log((1+s)/(1-s))/(4*Math.PI))*256*2**zz; };
@@ -210,9 +227,23 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
     trailL.setAttribute('d',dL.trim()); trailS.setAttribute('d',dS.trim());
     const last=pts[pts.length-1]||(etat&&etat.lat!=null?[etat.t,etat.lat,etat.lon,etat.v]:null);
     car.hidden=!AUTO||!last; if(last&&AUTO){ car.style.left=sx(last[2])+'px'; car.style.top=sy(last[1])+'px'; }
-    for(const m of $('cars').children){ m.hidden=!!(AUTO&&last&&m.dataset.a===AUTO); m.style.left=sx(+m.dataset.lon)+'px'; m.style.top=sy(+m.dataset.lat)+'px'; }
+    /* v12 : les pastilles une par-dessus l'autre (parc de service) s'écartent juste assez pour se lire et se toucher ; l'auto suivie ne bouge pas. */
+    const B=[]; if(last&&AUTO) B.push({x:sx(last[2]),y:sy(last[1]),w:car.offsetWidth||34,h:33,fixe:true});
+    for(const m of $('cars').children){ m.hidden=!!(AUTO&&last&&m.dataset.a===AUTO); if(m.hidden) continue; const x=sx(+m.dataset.lon), y=sy(+m.dataset.lat);
+      const o={m,x,y,w:m._w||(m._w=m.offsetWidth||30),h:30}; if(x>-60&&y>-60&&x<W+60&&y<H+60) B.push(o); else { m.style.left=x+'px'; m.style.top=y+'px'; } }
+    ecarter(B); let dl='', dr='';
+    for(const o of B){ if(!o.m) continue; o.m.style.left=o.px+'px'; o.m.style.top=o.py+'px';
+      if(Math.hypot(o.px-o.x,o.py-o.y)>9){ dl+=`M${o.x.toFixed(1)},${o.y.toFixed(1)}L${o.px.toFixed(1)},${o.py.toFixed(1)}`; dr+=`M${(o.x-2.5).toFixed(1)},${o.y.toFixed(1)}a2.5,2.5 0 1,0 5,0a2.5,2.5 0 1,0 -5,0`; } }
+    $('lienP').setAttribute('d',dl); $('lienR').setAttribute('d',dr);
     $('empty').hidden=EQ.length>0||!!last;
   }
+  /* v12 : chaque paire qui se touche se repousse du côté le plus court, jusqu'à ce que tout soit lisible. Toujours pareil pour la même image (pas de hasard). */
+  function ecarter(B){ const n=B.length; B.forEach((o,i)=>{ const a=i*2.39996, r=o.fixe?0:.6*Math.sqrt(i+1); o.px=o.x+r*Math.cos(a); o.py=o.y+r*Math.sin(a); });
+    let bouge=false; for(let k=0;k<60;k++){ let touche=false;
+      for(let i=0;i<n;i++) for(let j=i+1;j<n;j++){ const p=B[i], q=B[j], dx=q.px-p.px, dy=q.py-p.py, ox=(p.w+q.w)/2+2-Math.abs(dx), oy=(p.h+q.h)/2+2-Math.abs(dy); if(ox<=.5||oy<=.5) continue;
+        touche=true; const a=p.fixe?0:q.fixe?1:.5, b=1-a; if(ox<oy){ const s=dx<0?-ox:ox; p.px-=s*a; q.px+=s*b; } else { const s=dy<0?-oy:oy; p.py-=s*a; q.py+=s*b; } }
+      if(!touche) break; bouge=true; }
+    if(!bouge) for(const o of B){ o.px=o.x; o.py=o.y; } else for(const o of B) if(Math.hypot(o.px-o.x,o.py-o.y)<3){ o.px=o.x; o.py=o.y; } }
   /* v11 (Simon : « le zoom de la map est vraiment pas fluide ») : zoomAt change le zoom tout de suite (pincer) autour du point (fx, fy) ;
      zoomTo glisse vers le zoom voulu en quelques images (boutons, molette, retour à un niveau entier après pincer). */
   function zoomAt(nz,fx,fy){ nz=Math.max(4,Math.min(18,nz)); const W=map.clientWidth,H=map.clientHeight; fx=fx??W/2; fy=fy??H/2;
@@ -221,25 +252,33 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   function zoomTo(nz,fx,fy){ zT=Math.max(4,Math.min(18,nz)); zF=[fx,fy]; if(!zRaf) zRaf=requestAnimationFrame(zStep); }
   function zStep(){ zRaf=0; if(zT==null) return; const d=zT-z; if(Math.abs(d)<0.01){ zoomAt(zT,zF[0],zF[1]); zT=null; return; }
     zoomAt(z+d*0.3,zF[0],zF[1]); zRaf=requestAnimationFrame(zStep); }
+  /* v12 : le fan prend la carte en main (zoom, glisser). Toutes les équipes : la carte arrête de se recadrer toute seule ; une équipe : elle suit encore son auto, au zoom choisi. */
+  function main(){ zAuto=false; if(!AUTO&&follow) setFollow(false); }
   function setFollow(on){ follow=on; $('follow').classList.toggle('on',on); if(on) recenter(); }
   function recenter(){ if(!AUTO){ cadrer(); return; } const last=pts[pts.length-1]||(etat&&etat.lat!=null?[0,etat.lat,etat.lon]:null); if(last){ center(last[1],last[2]); } draw(); }
-  $('zin').onclick=()=>zoomTo(Math.round(zT??z)+1); $('zout').onclick=()=>zoomTo(Math.round(zT??z)-1); $('follow').onclick=()=>setFollow(true);
+  $('zin').onclick=()=>{ main(); zoomTo(Math.round(zT??z)+1); }; $('zout').onclick=()=>{ main(); zoomTo(Math.round(zT??z)-1); }; $('follow').onclick=()=>setFollow(true);
   /* v11 : la molette (un cran = un niveau) et le pavé tactile (en continu) glissent ; un niveau entier 0,25 s après le dernier mouvement. */
   let wheelT=0;
   map.addEventListener('wheel',e=>{ if(e.target.closest('#liste')) return; e.preventDefault(); const r=map.getBoundingClientRect(), fx=e.clientX-r.left, fy=e.clientY-r.top;
-    const dy=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*800:e.deltaY;
+    main(); const dy=e.deltaMode===1?e.deltaY*40:e.deltaMode===2?e.deltaY*800:e.deltaY;
     zoomTo((zT??z)-dy/100,fx,fy); clearTimeout(wheelT); wheelT=setTimeout(()=>zoomTo(Math.round(zT??z),fx,fy),250); },{passive:false});
   /* Glisser (1 doigt ou souris) et pincer (2 doigts). */
   const ptr=new Map(); let pinch=null;
-  map.addEventListener('pointerdown',e=>{ if(e.target.closest('#ctl,#eqTab,#liste')) return; map.setPointerCapture(e.pointerId); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); map.classList.add('drag');
-    if(ptr.size===2){ const [a,b]=[...ptr.values()]; zT=null; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}; } });
+  /* v12 : toucher (sans glisser) une auto la choisit ; le clic n'arrive plus à la pastille à la souris (pointeur gardé par la carte). À côté de moins de 20 px : la plus proche. */
+  let tap=null;
+  function toucher(e){ const T=tap; tap=null; if(!T||e.type!=='pointerup'||Date.now()-T.t>700) return; let a=T.a; if(!a){ const r=map.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top; let d=20;
+      for(const m of $('cars').children){ if(m.hidden) continue; const k=Math.max(0,Math.abs(parseFloat(m.style.left)-x)-(m._w||30)/2)+Math.max(0,Math.abs(parseFloat(m.style.top)-y)-15); if(k<d){ d=k; a=m.dataset.a; } } }
+    if(a) choisir(a); }
+  map.addEventListener('pointerdown',e=>{ if(e.target.closest('#ctl,#eqTab,#liste,#tous,#attr')) return; const mk=e.target.closest('.mk'); tap=ptr.size||e.button>0?null:{x:e.clientX,y:e.clientY,t:Date.now(),a:mk?mk.dataset.a:''}; map.setPointerCapture(e.pointerId); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); map.classList.add('drag');
+    if(ptr.size===2){ main(); const [a,b]=[...ptr.values()]; zT=null; pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}; } });
   map.addEventListener('pointermove',e=>{ const p=ptr.get(e.pointerId); if(!p) return;
+    if(tap){ if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<8) return; tap=null; }   /* un doigt qui tremble n'est pas un glissement */
     /* v11 : pincer en continu (avant : par niveau entier) ; la carte suit aussi le milieu des 2 doigts. */
     if(ptr.size===2&&pinch){ ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); const [a,b]=[...ptr.values()]; const d=Math.hypot(a.x-b.x,a.y-b.y), mx=(a.x+b.x)/2, my=(a.y+b.y)/2, r=map.getBoundingClientRect();
       cx-=mx-pinch.mx; cy-=my-pinch.my; pinch.mx=mx; pinch.my=my; dragAt=Date.now();
       zoomAt(pinch.z+Math.log2(d/pinch.d),mx-r.left,my-r.top); return; }
     cx-=e.clientX-p.x; cy-=e.clientY-p.y; ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); if(follow) setFollow(false); dragAt=Date.now(); draw(); });
-  const up=e=>{ ptr.delete(e.pointerId); if(ptr.size<2&&pinch){ const r=map.getBoundingClientRect(); zoomTo(Math.round(z),pinch.mx-r.left,pinch.my-r.top); pinch=null; } if(!ptr.size) map.classList.remove('drag'); };
+  const up=e=>{ if(ptr.has(e.pointerId)) toucher(e); ptr.delete(e.pointerId); if(ptr.size<2&&pinch){ const r=map.getBoundingClientRect(); zoomTo(Math.round(z),pinch.mx-r.left,pinch.my-r.top); pinch=null; } if(!ptr.size) map.classList.remove('drag'); };
   map.addEventListener('pointerup',up); map.addEventListener('pointercancel',up);
   addEventListener('resize',draw);
   const hm=t=>new Date(t*1000).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'});
@@ -255,26 +294,31 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
     if(etat.st==='ss'){ chip.className='on'; T.textContent=`En spéciale · ${etat.ss||'SS'}`; } else { chip.className='lia'; T.textContent='En route'; }
     I.innerHTML=`Dernière position <b>${ago(age)}</b>${v!=null?` · <b>${v} km/h</b>`:''}`;
   }
-  async function poll(){
-    const A=AUTO; if(!A) return;
-    try{
-      const r=await fetch(API+`?auto=${AUTO}`+(since?`&since=${since}`:''),{cache:'no-store'}); if(!r.ok&&r.status!==404) throw 0; const d=await r.json(); if(A!==AUTO) return;
+  /* v12 : une seule demande (GET /autos?auto=…&since=…, serveur v25) rend la liste et l'auto suivie ; avec un serveur plus vieux, 2 demandes comme avant. */
+  function suivre(d){
       err=d.err||''; setNom(d.nom||AUTO,d.num); vid=d.vid||null;
-      if(d.now) srvSkew=d.now-Date.now()/1000;
       etat=d.etat;
       /* Nouveau suivi (ou 1re lecture) : on repart à zéro ; la réponse contient déjà le trajet depuis le début du suivi. */
       if(etat&&etat.since!==lastSince){ pts=[]; lastSince=etat.since; }
       if(d.pts&&d.pts.length){ pts=pts.concat(d.pts).slice(-6000); since=pts[pts.length-1][0]; }
       if(follow&&!(Date.now()-dragAt<15000)) recenter(); else draw();
-      if(etat&&pts.length&&z<12&&follow){ zoomTo(14); recenter(); }
-      vidUpd();
-    }catch(e){ $('info').textContent='Connexion au serveur impossible pour le moment, on réessaie…'; }
-    status();
-  }
-  /* Aux 15 s en spéciale, aux 60 s sinon ; rien quand l'onglet est caché (on reprend tout de suite en revenant). */
-  let timer=0; function next(){ clearTimeout(timer); timer=setTimeout(loop,etat&&etat.st==='ss'?15000:60000); }
-  async function loop(){ clearTimeout(timer); if(document.hidden||!AUTO) return; await poll(); next(); }
-  document.addEventListener('visibilitychange',()=>{ if(!AUTO) return; if(!document.hidden) loop(); else clearTimeout(timer); });
+      /* v12 : le zoom de départ (page ouverte avec ?auto=) se fait une seule fois ; après, le zoom est au fan */
+      if(zAuto&&etat&&etat.lat!=null){ zAuto=false; if(z<12&&follow){ zoomTo(14); recenter(); } }
+      vidUpd(); }
+  let timer=0, enCours=false, encore=false;
+  /* une demande sans réponse après 15 s est abandonnée (sinon la page attendait pour toujours) */
+  async function dem(u){ const c=new AbortController(), k=setTimeout(()=>c.abort(),15000); try{ const r=await fetch(u,{cache:'no-store',signal:c.signal}); if(!r.ok&&r.status!==404) throw 0; return await r.json(); } finally{ clearTimeout(k); } }
+  /* Aux 15 s quand l'auto suivie est en spéciale, aux 30 s sinon (aux 60 s quand personne n'est en direct) ; rien quand l'onglet est caché (on reprend tout de suite en revenant). */
+  function next(){ clearTimeout(timer); timer=setTimeout(loop,AUTO&&etat&&etat.st==='ss'?15000:AUTO||EQ.length?30000:60000); }
+  async function loop(){ clearTimeout(timer); if(document.hidden) return; if(enCours){ encore=true; return; } enCours=true;
+    const A=AUTO, S=since;
+    try{ const q=A?`auto=${A}`+(S?`&since=${S}`:''):'', d=await dem(WURL+'/autos'+(q?'?'+q:''));
+      if(d.now) srvSkew=d.now-Date.now()/1000;
+      let s=null; if(A){ s=d.suivi; if(s===undefined) s=await dem(API+'?'+q); }
+      liste(d.autos); if(A&&A===AUTO) suivre(s); }
+    catch(e){ $('info').textContent='Connexion au serveur impossible pour le moment, on réessaie…'; enCours=false; if(encore){ encore=false; return loop(); } next(); return; }
+    enCours=false; status(); if(encore){ encore=false; return loop(); } next(); }
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loop(); else clearTimeout(timer); });
   /* v9 : la liste des équipes en direct (celles qui ont choisi d'être visibles ; GET /autos), sur la carte et en liste. */
   let EQ=[], dejaCadre=false;
   const court=n=>(String(n).match(/#\s*([A-Za-z0-9]+)/)||[])[1]||String(n).slice(0,6);
@@ -287,42 +331,49 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
     pts=[]; since=0; lastSince=null; etat=null; err=''; vid=null; nomVu=''; vidUpd();
     const e=EQ.find(x=>x.auto===a); setNom(e?(e.nom||a):a, e?numEq(e):'');
     $('leg').style.display=''; follow=true; $('follow').classList.add('on'); $('follow').title="Suivre l'auto"; $('follow').setAttribute('aria-label',"Suivre l'auto");
-    zT=null; if(e){ if(z<12) z=14; center(e.lat,e.lon); } if(!LARGE.matches) ouvrirListe(false);
+    zT=null; zAuto=!e||e.lat==null; if(e&&e.lat!=null){ if(z<12) z=14; center(e.lat,e.lon); } if(!LARGE.matches) ouvrirListe(false); $('tous').hidden=false;
     peindreListe(Date.now()/1000+srvSkew); draw(); $('chipT').textContent='Recherche…'; $('chip').className=''; $('info').textContent='';
     loop(); }
-  function cadrer(){ zT=null; if(!EQ.length){ center(46.8,-71.5); z=Math.min(z,7); draw(); return; }
-    const W=map.clientWidth-90, H=map.clientHeight-90; let nz=14;
-    for(;nz>4;nz--){ const xs=EQ.map(e=>wx(e.lon,nz)), ys=EQ.map(e=>wy(e.lat,nz)); if(Math.max(...xs)-Math.min(...xs)<=W&&Math.max(...ys)-Math.min(...ys)<=H) break; }
-    z=nz; const xs=EQ.map(e=>wx(e.lon,z)), ys=EQ.map(e=>wy(e.lat,z)); cx=(Math.max(...xs)+Math.min(...xs))/2; cy=(Math.max(...ys)+Math.min(...ys))/2; draw(); }
+  /* v12 : retour à toutes les équipes, sans changer de page (et l'app installée se rouvre sur toutes les équipes). */
+  function toutes(){ if(!AUTO) return; if(vidOpen) vidClose(); $('vidBox').hidden=true; AUTO=''; try{ localStorage.removeItem('suivi.auto'); }catch(e){} try{ history.replaceState(null,'','suivi.html'); }catch(e){}
+    PASS=''; pts=[]; since=0; lastSince=null; etat=null; err=''; vid=null; zAuto=false; setNom(''); vidUpd(); $('tous').hidden=true; $('leg').style.display='none';
+    follow=true; $('follow').classList.add('on'); $('follow').title='Voir toutes les équipes'; $('follow').setAttribute('aria-label','Voir toutes les équipes'); $('info').textContent='';
+    liste(null); cadrer(); loop(); }
+  $('tous').onclick=e=>{ e.stopPropagation(); toutes(); };
+  /* v12 : doux = rafraîchissement : la carte bouge seulement si une équipe sort de l'écran, ou si tout tiendrait un niveau plus proche. */
+  const ici=()=>EQ.filter(e=>e.lat!=null&&e.lon!=null);
+  function cadrer(doux){ const P=ici(); if(!P.length){ if(doux===true) return draw(); zT=null; center(46.8,-71.5); z=Math.min(z,7); draw(); return; }
+    const mW=map.clientWidth, mH=map.clientHeight, niveau=m=>{ let nz=14; for(;nz>4;nz--){ const xs=P.map(e=>wx(e.lon,nz)), ys=P.map(e=>wy(e.lat,nz)); if(Math.max(...xs)-Math.min(...xs)<=mW-m&&Math.max(...ys)-Math.min(...ys)<=mH-m) break; } return nz; }, nz=niveau(90);
+    if(doux===true&&niveau(170)<=z&&P.every(e=>{ const x=wx(e.lon,z)-cx+mW/2, y=wy(e.lat,z)-cy+mH/2; return x>30&&x<mW-30&&y>30&&y<mH-30; })) return draw();
+    zT=null; z=nz; const xs=P.map(e=>wx(e.lon,z)), ys=P.map(e=>wy(e.lat,z)); cx=(Math.max(...xs)+Math.min(...xs))/2; cy=(Math.max(...ys)+Math.min(...ys))/2; draw(); }
   const numEq=e=>e&&(e.num||(String(e.nom||'').match(/#\s*([A-Za-z0-9]+)/)||[])[1]||'');
+  /* v12 : par numéro, puis par nom ; toujours le même ordre. */
+  const ordre=(a,b)=>{ const x=parseInt(numEq(a),10), y=parseInt(numEq(b),10); return (isNaN(x)?1e9:x)-(isNaN(y)?1e9:y)||String(a.nom||a.auto).localeCompare(String(b.nom||b.auto),'fr')||(a.auto<b.auto?-1:1); };
+  const LG=new Map(), PA=new Map(), mets=(el,k,v)=>{ if(el[k]!==v) el[k]=v; };
+  const enDirect=(e,now)=>e.st!=='off'&&e.lat!=null&&now-(e.t||0)<900;
   function peindreListe(now){
-    const L=$('liste'), C=$('cars'); L.textContent=''; C.textContent='';
-    const h=document.createElement('h2'); h.textContent=EQ.length?`Équipes en direct (${EQ.length})`:'Équipes en direct'; L.appendChild(h);
-    $('eqTabT').textContent=EQ.length?'Équipes · '+EQ.length:'Équipes';
-    if(!EQ.length){ const p=document.createElement('p'); p.textContent='Aucune équipe n\u2019est suivie en direct en ce moment. Les équipes apparaissent ici pendant un rallye, quand leur suivi est actif.'; L.appendChild(p); }
-    for(const e of EQ){ const age=now-(e.t||0), vieux=age>(e.st==='ss'?120:240), cl=vieux?'vieux':e.st==='ss'?'ss':'';
-      const etatT=vieux?`Signal perdu · ${ago(age)}`:e.st==='ss'?`En spéciale · ${e.ss||'SS'}`:'En route';
-      const num=numEq(e), nomEq=e.nom||e.auto;
-      const fiche=[e.pil&&('Pilote : '+e.pil), e.cop&&('Copilote : '+e.cop), e.typ].filter(Boolean).join(' · ');
-      const a=document.createElement('a'); a.className='eq '+cl+(e.auto===AUTO?' sel':''); a.href=lienEq(e.auto); a.onclick=ev=>{ ev.preventDefault(); choisir(e.auto); };
-      const i=document.createElement('i'), col=document.createElement('div'), b=document.createElement('b'), s=document.createElement('small');
-      col.className='eqCol'; b.textContent=(num?'#'+num+' ':'')+nomEq; col.appendChild(b);
-      if(fiche){ const f=document.createElement('small'); f.className='fi'; f.textContent=fiche; col.appendChild(f); }
-      s.textContent=etatT; a.append(i,col,s); L.appendChild(a);
-      const m=document.createElement('div'); m.className='mk '+cl; m.textContent=num||court(nomEq); m.title=(num?'#'+num+' ':'')+nomEq+' · '+etatT; m.dataset.lat=e.lat; m.dataset.lon=e.lon; m.dataset.a=e.auto;
-      m.onclick=()=>{ choisir(e.auto); }; C.appendChild(m); } }
-  async function pollListe(){
-    try{ const r=await fetch(WURL+'/autos',{cache:'no-store'}); if(!r.ok) throw 0; const d=await r.json();
-      if(d.now) srvSkew=d.now-Date.now()/1000;
-      EQ=(d.autos||[]).filter(e=>e&&e.auto&&e.lat!=null&&e.lon!=null);
-      const now=Date.now()/1000+srvSkew; peindreListe(now);
-      if(!AUTO){ $('chip').className=EQ.length?'on':''; $('chipT').textContent=EQ.length?`${EQ.length} en direct`:'Personne en direct';
-        $('info').textContent=EQ.length?'Touche une équipe pour suivre son auto.':'';
-        if(!dejaCadre||follow){ dejaCadre=true; cadrer(); } else draw(); }
-      else { const e=EQ.find(x=>x.auto===AUTO); if(e&&!nomVu) setNom(e.nom||AUTO,numEq(e)); draw(); }
-    }catch(e){ $('info').textContent='Connexion au serveur impossible pour le moment, on réessaie…'; }
-  }
-  let timerL=0; async function loopListe(){ clearTimeout(timerL); if(document.hidden) return; await pollListe(); timerL=setTimeout(loopListe,30000); }
+    const L=$('liste'), C=$('cars'), nb=EQ.filter(e=>enDirect(e,now)).length;
+    let h=L.querySelector('h2'); if(!h){ h=document.createElement('h2'); L.prepend(h); } mets(h,'textContent',!EQ.length?'Équipes en direct':nb===EQ.length?`Équipes en direct (${nb})`:`Équipes (${EQ.length}) · ${nb} en direct`);
+    mets($('eqTabT'),'textContent',EQ.length?'Équipes · '+EQ.length:'Équipes');
+    let p=L.querySelector(':scope>p'); if(EQ.length){ if(p) p.remove(); } else if(!p){ p=document.createElement('p'); p.textContent='Aucune équipe n\u2019est suivie en direct en ce moment. Les équipes apparaissent ici pendant un rallye, quand leur suivi est actif.'; L.appendChild(p); }
+    let av=h; const vus=new Set();
+    for(const e of EQ){ vus.add(e.auto); const age=now-(e.t||0), off=e.st==='off'||e.lat==null, vieux=off||age>(e.st==='ss'?120:240), cl=vieux?'vieux':e.st==='ss'?'ss':'';
+      const etatT=off?`Pas en direct · ${e.ss||'SS'} finie ${ago(age)}`:vieux?`Signal perdu · ${ago(age)}`:e.st==='ss'?`En spéciale · ${e.ss||'SS'}`:'En route';
+      const num=numEq(e), nomEq=e.nom||e.auto, fiche=[e.pil&&('Pilote : '+e.pil), e.cop&&('Copilote : '+e.cop), e.typ].filter(Boolean).join(' · ');
+      let g=LG.get(e.auto); if(!g){ const a=document.createElement('a'), i=document.createElement('i'), col=document.createElement('div'), b=document.createElement('b'), f=document.createElement('small'), s=document.createElement('small');
+        a.href=lienEq(e.auto); a.onclick=ev=>{ ev.preventDefault(); choisir(e.auto); }; col.className='eqCol'; f.className='fi'; s.className='etat'; col.append(b,s,f); a.append(i,col); g={a,b,f,s}; LG.set(e.auto,g); }
+      mets(g.a,'className','eq '+cl+(e.auto===AUTO?' sel':'')); mets(g.b,'textContent',(num?'#'+num+' ':'')+nomEq); mets(g.f,'textContent',fiche); mets(g.f,'hidden',!fiche); mets(g.s,'textContent',etatT);
+      if(av.nextSibling!==g.a) av.after(g.a); av=g.a;
+      let m=PA.get(e.auto); if(off){ if(m){ m.remove(); PA.delete(e.auto); } continue; }
+      if(!m){ m=document.createElement('div'); m.dataset.a=e.auto; C.appendChild(m); PA.set(e.auto,m); }
+      mets(m,'className','mk '+cl+(vieux?' perdu':'')); const tx=num||court(nomEq); if(m.textContent!==tx){ m.textContent=tx; m._w=0; } mets(m,'title',(num?'#'+num+' ':'')+nomEq+' · '+etatT); m.dataset.lat=e.lat; m.dataset.lon=e.lon; }
+    for(const [k,g] of LG) if(!vus.has(k)){ g.a.remove(); LG.delete(k); } for(const [k,m] of PA) if(!vus.has(k)){ m.remove(); PA.delete(k); } }
+  function liste(L){ if(L) EQ=L.filter(e=>e&&e.auto&&(e.st==='off'||e.lat!=null&&e.lon!=null)).sort(ordre);
+    const now=Date.now()/1000+srvSkew; peindreListe(now);
+    if(!AUTO){ const nb=EQ.filter(e=>enDirect(e,now)).length; $('chip').className=nb?'on':''; $('chipT').textContent=nb?`${nb} en direct`:'Personne en direct';
+      $('info').textContent=EQ.length?'Touche une équipe pour suivre son auto.':'';
+      if(!dejaCadre||follow){ cadrer(dejaCadre); dejaCadre=true; } else draw(); }
+    else { const e=EQ.find(x=>x.auto===AUTO); if(e&&!nomVu) setNom(e.nom||AUTO,numEq(e)); draw(); } }
   /* le lien du haut : la #783 retourne à son site ; une autre équipe (ou l'app installée) va à toutes les équipes */
   const back=$('back');
   if(AUTO==='783'&&!SOLO()&&!Q.has('app')){ back.hidden=false; }
@@ -337,16 +388,15 @@ footer{padding:8px 14px 12px;color:var(--muted);font-size:13px;border-top:1px so
   try{ LARGE.addEventListener('change',placerListe); }catch(e){ try{ LARGE.addListener(placerListe); }catch(e2){} }
   placerListe();
   if(!AUTO){ $('nom').textContent=''; $('leg').style.display='none'; $('follow').title='Voir toutes les équipes'; $('follow').setAttribute('aria-label','Voir toutes les équipes'); }
-  else setNom(AUTO==='783'?'#783':AUTO);
-  center(46.8,-71.5); z=7; draw(); loopListe(); if(AUTO) loop(); setInterval(status,5000);
-  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) loopListe(); else clearTimeout(timerL); });
+  else { setNom(AUTO==='783'?'#783':AUTO); $('tous').hidden=false; }
+  center(46.8,-71.5); z=7; draw(); loop(); setInterval(status,5000);
   /* ----- v5 : Voir l'intérieur ----- */
   const money=c=>(c/100).toFixed(2).replace('.',',')+' $';
   function vidUpd(){ const b=$('vidBtn'), on=!!(vid&&vid.on)&&!err;
     b.hidden=!on; if(!on){ if(vidOpen) vidClose(); return; }
     /* 17 déc. 2026 (Simon : « le direct dispo seulement dans les SS ») : hors spéciale (position de moins de 10 min, pas « en spéciale »), le direct se ferme ;
        il revient tout seul à la prochaine spéciale pour un fan qui le regardait. L'accès équipe voit toujours. */
-    const horsSS=!ADM&&!!etat&&(Date.now()/1000+srvSkew-(etat.t||0))<600&&etat.st!=='ss';
+    const horsSS=!ADM&&(vid.hors!=null?!!vid.hors:!!etat&&(Date.now()/1000+srvSkew-(etat.t||0))<600&&etat.st!=='ss');   /* 28 déc. : le serveur le dit (vid.hors), même quand l'auto ne montre pas sa position */
     if(horsSS){ if(vidOpen){ vidClose(); vidAuto=true; return; } b.classList.remove('on'); b.disabled=true; b.innerHTML='🎥 Direct pendant les spéciales'; return; }
     b.disabled=false; if(vidAuto&&!vidOpen&&!vidBusy){ vidAuto=false; vidGo(false); }
     b.classList.toggle('on',vidOpen); b.setAttribute('aria-pressed',vidOpen?'true':'false');
