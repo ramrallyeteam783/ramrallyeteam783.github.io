@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Émupro",
+  "short_name": "Émupro",
+  "description": "Ta bibliothèque de jeux rétro, avec les boutons à l'écran. Aucun jeu dedans : tu mets les tiens.",
+  "lang": "fr-CA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0f11",
+  "theme_color": "#0e0f11",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
